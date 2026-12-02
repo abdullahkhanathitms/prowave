@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" fill="none">
+  <rect width="1200" height="750" fill="#F8FAFC"/>
+  <rect x="40" y="36" width="1120" height="678" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="10 8"/>
+  <rect x="40" y="36" width="1120" height="64" rx="20" fill="#0D1F3C"/>
+  <rect x="40" y="80" width="1120" height="20" fill="#0D1F3C"/>
+  <circle cx="78" cy="68" r="6" fill="#38BDF8"/>
+  <circle cx="100" cy="68" r="6" fill="#84CC16"/>
+  <circle cx="122" cy="68" r="6" fill="#64748B"/>
+  <text x="150" y="73" font-family="Manrope, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#E2E8F0">ProWave Editable Showcase Frame — Replace with Final Screenshot</text>
+  <rect x="480" y="180" width="240" height="32" rx="16" fill="#0EA5E9" fill-opacity="0.12"/>
+  <text x="600" y="201" text-anchor="middle" font-family="Manrope, Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="1" fill="#0284C7">SOFTWARE DRAFT</text>
+  <text x="600" y="264" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#0D1F3C">Editable Software Preview</text>
+  <text x="600" y="302" text-anchor="middle" font-family="Manrope, Segoe UI, sans-serif" font-size="15" fill="#64748B">Prepared for approved software screenshots and module details</text>
+  <!-- Wireframe Skeleton Cards -->
+  <rect x="140" y="356" width="280" height="140" rx="14" fill="#F1F5F9" stroke="#E2E8F0"/>
+  <rect x="164" y="384" width="90" height="10" rx="5" fill="#0EA5E9" fill-opacity="0.45"/>
+  <rect x="164" y="410" width="180" height="18" rx="6" fill="#CBD5E1"/>
+  <rect x="164" y="446" width="130" height="10" rx="5" fill="#CBD5E1"/>
+  <rect x="460" y="356" width="280" height="140" rx="14" fill="#F1F5F9" stroke="#E2E8F0"/>
+  <rect x="484" y="384" width="90" height="10" rx="5" fill="#84CC16" fill-opacity="0.65"/>
+  <rect x="484" y="410" width="190" height="18" rx="6" fill="#CBD5E1"/>
+  <rect x="484" y="446" width="140" height="10" rx="5" fill="#CBD5E1"/>
+  <rect x="780" y="356" width="280" height="140" rx="14" fill="#F1F5F9" stroke="#E2E8F0"/>
+  <rect x="804" y="384" width="90" height="10" rx="5" fill="#0D1F3C" fill-opacity="0.35"/>
+  <rect x="804" y="410" width="170" height="18" rx="6" fill="#CBD5E1"/>
+  <rect x="804" y="446" width="120" height="10" rx="5" fill="#CBD5E1"/>
+  <rect x="140" y="524" width="920" height="130" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="600" y="595" text-anchor="middle" font-family="Manrope, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#64748B">Swap image path in portfolio_projects.cover_image to display live client UI</text>
+</svg>
