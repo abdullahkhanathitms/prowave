@@ -26,6 +26,9 @@
             @elseif ($project->client)
                 <span class="badge badge--lime">{{ $project->client->name }}</span>
             @endif
+            @if ($project->project_url)
+                <span class="badge badge--live">● Live</span>
+            @endif
         </div>
 
         <{{ $headingTag }} class="project-title">{{ $project->title }}</{{ $headingTag }}>
@@ -43,11 +46,24 @@
             </div>
         @endif
 
-        <div class="project-card-footer">
+        <div class="project-card-footer" style="display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;">
             <a href="{{ route('portfolio.show', $project->slug) }}" class="link-arrow">
                 {{ $ctaLabel }}
                 <x-icon name="arrow-right" size="16" />
             </a>
+            @if ($project->project_url)
+                <button type="button"
+                        class="btn btn--primary btn--sm"
+                        data-live-preview="{{ $project->project_url }}"
+                        data-live-title="{{ $project->title }}">
+                    <x-icon name="eye" size="15" />
+                    Live Preview
+                </button>
+                <a href="{{ $project->project_url }}" target="_blank" rel="noopener noreferrer" class="link-arrow" style="font-size: 0.85rem;">
+                    Visit Site
+                    <x-icon name="external-link" size="14" />
+                </a>
+            @endif
         </div>
     </div>
 </article>

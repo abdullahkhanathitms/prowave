@@ -29,45 +29,50 @@
         </div>
     </section>
 
-    {{-- Category Quick Navigation --}}
-    <section class="section" style="padding-bottom: 0;">
+    @php
+        $allServices = $servicesByCategory->flatten(1)->values();
+        $marqueeHalf = $allServices;
+        if ($allServices->isNotEmpty()) {
+            while ($marqueeHalf->count() < 6) {
+                $marqueeHalf = $marqueeHalf->concat($allServices);
+            }
+        }
+    @endphp
+
+    {{-- Horizontal Marquee of All Services --}}
+    <section class="section">
         <div class="container">
-            <div class="filter-bar" aria-label="Service categories">
-                @foreach ($categoryOrder as $categoryName => $categoryDesc)
-                    <a href="#{{ \Illuminate\Support\Str::slug($categoryName) }}" class="filter-tab {{ $loop->first ? 'is-active' : '' }}">
-                        {{ $categoryName }}
-                    </a>
-                @endforeach
+            <div class="section-header reveal">
+                <div>
+                    <span class="section-eyebrow">What We Offer</span>
+                    <h2 class="section-heading section-heading--wide">Explore Our Software &amp; Digital Services.</h2>
+                    <p class="section-lead">
+                        Hover over any service card to pause the marquee and explore its capabilities.
+                    </p>
+                </div>
             </div>
         </div>
-    </section>
 
-    {{-- Categorized Service Sections --}}
-    @foreach ($categoryOrder as $categoryName => $categoryDesc)
-        @php
-            $items = $servicesByCategory->get($categoryName, collect());
-        @endphp
-
-        @if ($items->isNotEmpty())
-            <section id="{{ \Illuminate\Support\Str::slug($categoryName) }}" class="section {{ $loop->even ? 'section-subtle' : '' }}">
-                <div class="container">
-                    <div class="section-header reveal">
-                        <div>
-                            <span class="section-eyebrow">Category {{ chr(64 + $loop->iteration) }}</span>
-                            <h2 class="section-heading section-heading--wide">{{ $categoryName }}</h2>
-                            <p class="section-lead">{{ $categoryDesc }}</p>
-                        </div>
-                    </div>
-
-                    <div class="services-grid-2 reveal">
-                        @foreach ($items as $service)
-                            <x-service-card :service="$service" ctaLabel="Explore Service" />
-                        @endforeach
-                    </div>
+        @if ($allServices->isNotEmpty())
+            <div class="services-marquee" aria-label="Services showcase marquee">
+                <div class="services-marquee-track">
+                    @foreach ($marqueeHalf as $service)
+                        <x-service-card :service="$service" ctaLabel="Explore Service" />
+                    @endforeach
+                    @foreach ($marqueeHalf as $service)
+                        <x-service-card :service="$service" ctaLabel="Explore Service" />
+                    @endforeach
                 </div>
-            </section>
+            </div>
+        @else
+            <div class="container">
+                <div class="detail-card" style="text-align: center;">
+                    <h3>No Services Published Yet</h3>
+                    <p style="margin-top: 0.5rem;">Services added and published from the admin panel will appear here.</p>
+                </div>
+            </div>
         @endif
-    @endforeach
+    </section>
 
     <x-cta-banner
         heading="Need a Tailored Combination of Software & Digital Services?"

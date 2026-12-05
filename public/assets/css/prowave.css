@@ -93,6 +93,37 @@ html {
     overflow-x: clip;
 }
 
+/* Custom Theme Scrollbar (Entire Website) */
+@supports not selector(::-webkit-scrollbar) {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--cyan-500) var(--bg-subtle);
+    }
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-subtle);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--cyan-500), var(--cyan-600));
+    border-radius: 9999px;
+    border: 2px solid var(--bg-subtle);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--cyan-400), var(--cyan-500));
+}
+
+::-webkit-scrollbar-corner {
+    background: var(--bg-subtle);
+}
+
 body {
     margin: 0;
     padding: 0;
@@ -593,24 +624,48 @@ p {
     top: 38%;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    border: 1px solid rgba(34, 211, 238, 0.12);
+    border: 1.5px dashed rgba(34, 211, 238, 0.28);
+    will-change: transform;
+}
+
+.hero-orbit::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 16px 4px rgba(56, 189, 248, 0.65);
+    transform: translateX(-50%);
 }
 
 .hero-orbit--1 {
     width: 660px;
     height: 660px;
+    border-color: rgba(56, 189, 248, 0.35);
+    border-top-color: rgba(56, 189, 248, 0.75);
 }
 
 .hero-orbit--2 {
     width: 940px;
     height: 940px;
-    border-color: rgba(132, 204, 22, 0.1);
+    border-color: rgba(132, 204, 22, 0.24);
+    border-bottom-color: rgba(132, 204, 22, 0.6);
+}
+
+.hero-orbit--2::after {
+    background: #84cc16;
+    box-shadow: 0 0 16px 4px rgba(132, 204, 22, 0.6);
+    top: auto;
+    bottom: -5px;
 }
 
 .hero-orbit--3 {
     width: 1220px;
     height: 1220px;
-    border-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.14);
 }
 
 .hero-content {
@@ -1117,6 +1172,11 @@ p {
     gap: 1.5rem;
 }
 
+.services-grid-2 .service-card--featured,
+.services-grid-2 .service-card--standard {
+    grid-column: span 1;
+}
+
 .grid-2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1133,7 +1193,13 @@ p {
     background-color: var(--bg-card);
     border: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-xs);
+    overflow: hidden;
     transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.service-card > * {
+    position: relative;
+    z-index: 2;
 }
 
 .service-card:hover {
@@ -2230,6 +2296,388 @@ p {
     gap: 1rem;
     font-size: 0.85rem;
     color: #94a3b8;
+}
+
+/* ==========================================================================
+   Services Marquee (Right to Left, Pause on Hover)
+   ========================================================================== */
+.services-marquee {
+    position: relative;
+    overflow: hidden;
+    padding: 1rem 0 1.5rem;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+
+.services-marquee-track {
+    display: flex;
+    align-items: stretch;
+    gap: 1.5rem;
+    width: max-content;
+    animation: servicesMarquee 55s linear infinite;
+    will-change: transform;
+}
+
+.services-marquee:hover .services-marquee-track,
+.services-marquee:focus-within .services-marquee-track {
+    animation-play-state: paused;
+}
+
+.services-marquee-track .service-card {
+    flex: 0 0 340px;
+    width: 340px;
+    height: auto;
+    min-height: 260px;
+}
+
+@keyframes servicesMarquee {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@media (max-width: 640px) {
+    .services-marquee-track .service-card {
+        flex: 0 0 290px;
+        width: 290px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .services-marquee-track {
+        animation: none;
+        flex-wrap: wrap;
+        width: auto;
+    }
+}
+
+.badge--live {
+    background: rgba(22, 163, 74, 0.14);
+    color: #15803d;
+    border: 1px solid rgba(22, 163, 74, 0.28);
+}
+
+html[data-theme="dark"] .badge--live {
+    color: #4ade80;
+}
+
+.live-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+}
+
+.live-modal[hidden] {
+    display: none;
+}
+
+.live-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(6px);
+}
+
+.live-modal-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(1160px, 100%);
+    height: min(84vh, 820px);
+    background: var(--surface, #fff);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 28px 64px rgba(2, 6, 23, 0.45);
+}
+
+.live-modal-bar {
+    padding: 0.75rem 1.1rem;
+    border-bottom: 1px solid var(--border, #e2e8f0);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: var(--surface-subtle, #f8fafc);
+}
+
+.live-modal-frame-wrap {
+    flex: 1;
+    background: #fff;
+}
+
+.live-modal-frame-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+/* ==========================================================================
+   GSAP Cursor-Following Blur Box
+   ========================================================================== */
+.cursor-blur-box {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 260px;
+    border-radius: 34%;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+        circle,
+        rgba(15, 23, 42, 0.45) 0%,
+        rgba(2, 132, 199, 0.36) 42%,
+        rgba(14, 165, 233, 0.16) 68%,
+        transparent 84%
+    );
+    filter: blur(22px);
+    will-change: transform, opacity;
+}
+
+html[data-theme="dark"] .cursor-blur-box {
+    background: radial-gradient(
+        circle,
+        rgba(56, 189, 248, 0.42) 0%,
+        rgba(99, 102, 241, 0.28) 45%,
+        rgba(14, 165, 233, 0.12) 70%,
+        transparent 84%
+    );
+}
+
+@property --card-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes cardBorderSpin {
+    to {
+        --card-angle: 360deg;
+    }
+}
+
+.split-grid {
+    overflow-x: clip;
+}
+
+.service-card,
+.project-card,
+.project-row,
+.testimonial-card,
+.client-card,
+.client-logo-card,
+.why-card,
+.feature-card,
+.stat-card,
+.value-card,
+.process-step-card,
+.pillar-item {
+    position: relative;
+    overflow: hidden;
+    will-change: transform, opacity;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.35s ease, backdrop-filter 0.35s ease;
+}
+
+.service-card > *,
+.project-card > *,
+.project-row > *,
+.testimonial-card > *,
+.client-card > *,
+.client-logo-card > *,
+.why-card > *,
+.feature-card > *,
+.stat-card > *,
+.value-card > *,
+.process-step-card > *,
+.pillar-item > * {
+    position: relative;
+    z-index: 2;
+}
+
+.gsap-ready .service-card,
+.gsap-ready .project-card,
+.gsap-ready .project-row,
+.gsap-ready .testimonial-card,
+.gsap-ready .client-card,
+.gsap-ready .client-logo-card,
+.gsap-ready .why-card,
+.gsap-ready .feature-card,
+.gsap-ready .stat-card,
+.gsap-ready .value-card,
+.gsap-ready .process-step,
+.gsap-ready .process-step-card,
+.gsap-ready .pillar-item,
+.gsap-ready .faq-item {
+    transition: border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease, backdrop-filter 0.35s ease !important;
+}
+
+.gsap-ready .reveal {
+    transition: none !important;
+}
+
+.service-card::before,
+.project-card::before,
+.project-row::before,
+.testimonial-card::before,
+.client-card::before,
+.client-logo-card::before,
+.why-card::before,
+.feature-card::before,
+.stat-card::before,
+.value-card::before,
+.process-step-card::before,
+.pillar-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: conic-gradient(
+        from var(--card-angle),
+        #0284c7,
+        #38bdf8,
+        #84cc16,
+        #6366f1,
+        #0284c7
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+    transition: opacity 0.25s ease;
+}
+
+.service-card:hover::before,
+.project-card:hover::before,
+.project-row:hover::before,
+.testimonial-card:hover::before,
+.client-card:hover::before,
+.client-logo-card:hover::before,
+.why-card:hover::before,
+.feature-card:hover::before,
+.stat-card:hover::before,
+.value-card:hover::before,
+.process-step-card:hover::before,
+.pillar-item:hover::before {
+    opacity: 1;
+    animation: cardBorderSpin 2.2s linear infinite;
+}
+
+.service-card::after,
+.project-card::after,
+.project-row::after,
+.testimonial-card::after,
+.client-card::after,
+.client-logo-card::after,
+.why-card::after,
+.feature-card::after,
+.stat-card::after,
+.value-card::after,
+.process-step-card::after,
+.pillar-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cg stroke='rgba(255,255,255,0.42)' stroke-width='1.1' fill='none'%3E%3Cpath d='M0 45 L95 110 L185 75 L270 145 L400 95'/%3E%3Cpath d='M95 110 L65 215 L150 265 L230 300'/%3E%3Cpath d='M185 75 L220 0'/%3E%3Cpath d='M270 145 L325 235 L400 260'/%3E%3Cpath d='M185 75 L155 185 L65 215'/%3E%3Cpath d='M155 185 L270 145'/%3E%3Cpath d='M325 235 L220 300'/%3E%3C/g%3E%3Cg fill='rgba(255,255,255,0.06)'%3E%3Cpolygon points='95,110 185,75 155,185'/%3E%3Cpolygon points='185,75 270,145 155,185'/%3E%3Cpolygon points='270,145 400,95 325,235'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.24), transparent 52%),
+        radial-gradient(circle at 82% 80%, rgba(132, 204, 22, 0.18), transparent 52%),
+        linear-gradient(125deg, rgba(2, 132, 199, 0.16), rgba(99, 102, 241, 0.18), rgba(56, 189, 248, 0.16));
+    background-size: 100% 100%, 220% 220%, 220% 220%, 220% 220%;
+    background-position: center, 0% 50%, 0% 50%, 0% 50%;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity 0.35s ease;
+}
+
+.service-card:hover::after,
+.project-card:hover::after,
+.project-row:hover::after,
+.testimonial-card:hover::after,
+.client-card:hover::after,
+.client-logo-card:hover::after,
+.why-card:hover::after,
+.feature-card:hover::after,
+.stat-card:hover::after,
+.value-card:hover::after,
+.process-step-card:hover::after,
+.pillar-item:hover::after {
+    opacity: 1;
+    animation: serviceCardBgFlow 3.5s ease infinite;
+}
+
+@keyframes serviceCardBgFlow {
+    0% {
+        background-position: center, 0% 50%, 0% 50%, 0% 50%;
+    }
+    50% {
+        background-position: center, 100% 50%, 100% 50%, 100% 50%;
+    }
+    100% {
+        background-position: center, 0% 50%, 0% 50%, 0% 50%;
+    }
+}
+
+.service-card:hover,
+.project-card:hover,
+.project-row:hover,
+.testimonial-card:hover,
+.client-card:hover,
+.client-logo-card:hover,
+.why-card:hover,
+.feature-card:hover,
+.stat-card:hover,
+.value-card:hover,
+.process-step-card:hover,
+.pillar-item:hover {
+    border-color: transparent;
+    background-color: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    backdrop-filter: blur(18px) saturate(165%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        0 20px 42px -12px rgba(2, 132, 199, 0.28),
+        0 8px 18px -6px rgba(15, 23, 42, 0.16);
+}
+
+[data-theme="dark"] .service-card:hover,
+[data-theme="dark"] .project-card:hover,
+[data-theme="dark"] .project-row:hover,
+[data-theme="dark"] .testimonial-card:hover,
+[data-theme="dark"] .client-card:hover,
+[data-theme="dark"] .client-logo-card:hover,
+[data-theme="dark"] .why-card:hover,
+[data-theme="dark"] .feature-card:hover,
+[data-theme="dark"] .stat-card:hover,
+[data-theme="dark"] .value-card:hover,
+[data-theme="dark"] .process-step-card:hover,
+[data-theme="dark"] .pillar-item:hover {
+    background-color: rgba(11, 27, 52, 0.58);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.22),
+        0 20px 44px -12px rgba(2, 132, 199, 0.34),
+        0 10px 22px -6px rgba(0, 0, 0, 0.45);
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .cursor-blur-box {
+        display: none !important;
+    }
 }
 
 /* ==========================================================================

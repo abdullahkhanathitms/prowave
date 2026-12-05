@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Faq;
 use App\Models\PortfolioProject;
 use App\Models\Service;
+use App\Models\Testimonial;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -18,21 +20,28 @@ class HomeController extends Controller
             ->take(6)
             ->get();
 
-        $primarySlugs = [
-            'custom-software-development',
-            'erp-development',
-            'web-application-development',
-            'mobile-application-development',
-        ];
-
         $primaryServices = Service::query()
             ->published()
-            ->whereIn('slug', $primarySlugs)
             ->ordered()
             ->get();
 
-        $testimonials = config('prowave.testimonials', []);
-        $faqs = config('prowave.faqs', []);
+        $testimonials = Testimonial::query()
+            ->published()
+            ->ordered()
+            ->get();
+
+        if ($testimonials->isEmpty()) {
+            $testimonials = config('prowave.testimonials', []);
+        }
+
+        $faqs = Faq::query()
+            ->published()
+            ->ordered()
+            ->get();
+
+        if ($faqs->isEmpty()) {
+            $faqs = config('prowave.faqs', []);
+        }
 
         return view('home.index', compact(
             'featuredProjects',

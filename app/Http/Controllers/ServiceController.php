@@ -24,6 +24,12 @@ class ServiceController extends Controller
             'Technical Support' => 'Dependable hosting environments, ongoing maintenance, and responsive technical assistance.',
         ];
 
+        foreach ($servicesByCategory->keys() as $dynamicCategory) {
+            if (! array_key_exists($dynamicCategory, $categoryOrder)) {
+                $categoryOrder[$dynamicCategory] = 'Specialized solutions and digital services tailored around '.$dynamicCategory.'.';
+            }
+        }
+
         return view('services.index', compact('servicesByCategory', 'categoryOrder'));
     }
 

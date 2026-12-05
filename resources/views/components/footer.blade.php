@@ -46,12 +46,9 @@
             <div>
                 <h3 class="footer-heading">Core Services</h3>
                 <ul class="footer-links">
-                    <li><a href="{{ route('services.show', 'custom-software-development') }}">Custom Software Development</a></li>
-                    <li><a href="{{ route('services.show', 'erp-development') }}">ERP &amp; Business Systems</a></li>
-                    <li><a href="{{ route('services.show', 'web-application-development') }}">Web Application Development</a></li>
-                    <li><a href="{{ route('services.show', 'mobile-application-development') }}">Mobile App Development</a></li>
-                    <li><a href="{{ route('services.show', 'pos-systems') }}">POS &amp; Inventory Systems</a></li>
-                    <li><a href="{{ route('services.show', 'hrms-development') }}">CRM &amp; HRMS Solutions</a></li>
+                    @foreach (\App\Models\Service::query()->published()->ordered()->take(6)->get() as $footerService)
+                        <li><a href="{{ route('services.show', $footerService->slug) }}">{{ $footerService->title }}</a></li>
+                    @endforeach
                 </ul>
             </div>
 

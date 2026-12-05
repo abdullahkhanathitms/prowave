@@ -43,6 +43,13 @@
                         <x-icon name="arrow-right" size="17" />
                     </a>
                     @if ($project->project_url)
+                        <button type="button"
+                                class="btn btn--outline"
+                                data-live-preview="{{ $project->project_url }}"
+                                data-live-title="{{ $project->title }}">
+                            <x-icon name="eye" size="16" />
+                            Live Preview
+                        </button>
                         <a href="{{ $project->project_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
                             Visit Live Project
                             <x-icon name="external-link" size="16" />

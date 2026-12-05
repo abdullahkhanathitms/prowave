@@ -168,7 +168,7 @@
                 </a>
             </div>
 
-            <div class="reveal">
+            <div data-slide-right>
                 <x-device-mockup
                     image="assets/images/projects/erp-overview.svg"
                     alt="ProWave Enterprise Business Management Software Preview"
@@ -196,10 +196,15 @@
                 </a>
             </div>
 
-            <div class="services-grid-2 reveal">
-                @foreach ($primaryServices as $service)
-                    <x-service-card :service="$service" />
-                @endforeach
+            <div class="services-marquee" aria-label="Our Services">
+                <div class="services-marquee-track">
+                    @foreach ($primaryServices as $service)
+                        <x-service-card :service="$service" />
+                    @endforeach
+                    @foreach ($primaryServices as $service)
+                        <x-service-card :service="$service" />
+                    @endforeach
+                </div>
             </div>
         </div>
     </section>

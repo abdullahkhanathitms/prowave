@@ -34,6 +34,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <link rel="stylesheet" href="{{ asset('assets/css/prowave.css') }}">
 </head>
 <body>
@@ -45,6 +46,31 @@
 
     <x-footer />
 
+    <div class="live-modal" id="livePreviewModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="livePreviewTitle">
+        <div class="live-modal-backdrop" data-live-close></div>
+        <div class="live-modal-dialog">
+            <div class="live-modal-bar">
+                <div style="display: flex; align-items: center; gap: 0.65rem; min-width: 0;">
+                    <span class="hero-panel-dots"><span></span><span></span><span></span></span>
+                    <strong id="livePreviewTitle" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Live Project Preview</strong>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <a id="livePreviewExternal" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
+                        Open in New Tab
+                        <x-icon name="external-link" size="14" />
+                    </a>
+                    <button type="button" class="btn btn--primary btn--sm" data-live-close aria-label="Close preview">Close</button>
+                </div>
+            </div>
+            <div class="live-modal-frame-wrap">
+                <iframe id="livePreviewFrame" src="about:blank" title="Live Project Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
     <script src="{{ asset('assets/js/prowave.js') }}" defer></script>
 </body>
 </html>

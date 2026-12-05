@@ -71,7 +71,7 @@
                 @endforeach
             </div>
 
-            <div class="detail-card" data-portfolio-empty hidden style="text-align: center; margin-top: 2rem;">
+            <div class="detail-card" data-portfolio-empty {{ $visibleIndex > 0 ? 'hidden' : '' }} style="text-align: center; margin-top: 2rem;">
                 <h3>No Projects Found in This Category</h3>
                 <p style="margin-top: 0.5rem;">Try selecting another category filter or view all projects.</p>
             </div>
