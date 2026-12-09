@@ -6,8 +6,8 @@ return [
     'secondary_tagline' => 'Building Smarter Businesses Through Technology.',
     'contact' => [
         'email' => env('PROWAVE_CONTACT_EMAIL', 'info@prowavetechnologies.com'),
-        'phone' => env('PROWAVE_CONTACT_PHONE', '+92 300 0000000'),
-        'address' => env('PROWAVE_CONTACT_ADDRESS', 'Office Address Placeholder — Update in config/prowave.php or .env'),
+        'phone' => env('PROWAVE_CONTACT_PHONE', '03259385085'),
+        'address' => env('PROWAVE_CONTACT_ADDRESS', 'Latifabad Unit No. 7, Near Black Brown Bakers, Star Heights Plaza, Office No. 3'),
         'hours' => env('PROWAVE_OFFICE_HOURS', 'Monday – Saturday · 9:00 AM – 6:00 PM'),
     ],
     'social' => [

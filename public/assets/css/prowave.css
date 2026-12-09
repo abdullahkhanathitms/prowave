@@ -6,20 +6,20 @@
 
 :root,
 [data-theme="light"] {
-    --bg-page: #ffffff;
-    --bg-subtle: #f8fafc;
-    --bg-muted: #f1f5f9;
+    --bg-page: #eef3f9;
+    --bg-subtle: #e3ecf7;
+    --bg-muted: #dbe6f4;
     --bg-card: #ffffff;
     --bg-elevated: #ffffff;
-    --bg-nav: rgba(255, 255, 255, 0.94);
+    --bg-nav: rgba(244, 248, 253, 0.88);
 
     --text-primary: #081427;
     --text-secondary: #334155;
     --text-muted: #64748b;
     --text-on-dark: #f8fafc;
 
-    --border-subtle: #e2e8f0;
-    --border-strong: #cbd5e1;
+    --border-subtle: rgba(15, 42, 82, 0.11);
+    --border-strong: rgba(15, 42, 82, 0.22);
 
     --navy-950: #050d1a;
     --navy-900: #081427;
@@ -36,10 +36,10 @@
     --lime-600: #65a30d;
     --lime-soft: rgba(132, 204, 22, 0.12);
 
-    --shadow-xs: 0 1px 2px rgba(8, 20, 39, 0.04);
-    --shadow-sm: 0 4px 14px rgba(8, 20, 39, 0.06);
-    --shadow-md: 0 12px 32px rgba(8, 20, 39, 0.08);
-    --shadow-lg: 0 24px 54px rgba(8, 20, 39, 0.14);
+    --shadow-xs: 0 2px 6px rgba(8, 20, 39, 0.05);
+    --shadow-sm: 0 8px 22px rgba(8, 20, 39, 0.08);
+    --shadow-md: 0 16px 38px rgba(8, 20, 39, 0.11);
+    --shadow-lg: 0 26px 58px rgba(8, 20, 39, 0.16);
 
     --radius-sm: 8px;
     --radius-md: 14px;
@@ -50,7 +50,7 @@
     --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-    --container-max: 1240px;
+    --container-max: 100%;
     --nav-height: 76px;
     --transition-base: 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -189,16 +189,32 @@ p {
     width: 100%;
     max-width: var(--container-max);
     margin-inline: auto;
-    padding-inline: 1.5rem;
+    padding-inline: clamp(1.25rem, 3.5vw, 4rem);
 }
 
 .section {
+    position: relative;
     padding-block: 5.5rem;
+    background:
+        radial-gradient(680px 320px at 92% 12%, rgba(14, 165, 233, 0.07), transparent 70%),
+        radial-gradient(540px 280px at 8% 88%, rgba(132, 204, 22, 0.06), transparent 70%),
+        var(--bg-page);
 }
 
 .section-subtle {
-    background-color: var(--bg-subtle);
-    border-block: 1px solid var(--border-subtle);
+    background:
+        radial-gradient(720px 340px at 10% 15%, rgba(14, 165, 233, 0.11), transparent 70%),
+        radial-gradient(580px 300px at 90% 85%, rgba(132, 204, 22, 0.09), transparent 70%),
+        linear-gradient(180deg, #e4edf8 0%, #ebf2fb 50%, #e4edf8 100%);
+    border-block: 1px solid rgba(14, 165, 233, 0.16);
+}
+
+[data-theme="dark"] .section-subtle {
+    background:
+        radial-gradient(720px 340px at 10% 15%, rgba(34, 211, 238, 0.08), transparent 70%),
+        radial-gradient(580px 300px at 90% 85%, rgba(163, 230, 53, 0.06), transparent 70%),
+        linear-gradient(180deg, #081427 0%, #0b1c36 50%, #081427 100%);
+    border-block: 1px solid rgba(34, 211, 238, 0.14);
 }
 
 .section-eyebrow {
@@ -591,22 +607,23 @@ p {
    Hero Banner (Catalis-Inspired Framed Composition)
    ========================================================================== */
 .hero-shell {
-    padding: clamp(1rem, 2.2vw, 2.25rem) clamp(1rem, 2.2vw, 2.25rem) 0;
+    padding: 0;
     background-color: var(--bg-page);
 }
 
 .hero-canvas {
     position: relative;
     width: 100%;
-    border-radius: var(--radius-xl);
+    border-radius: 0;
     overflow: hidden;
     background:
         radial-gradient(950px 520px at 50% -10%, rgba(14, 165, 233, 0.28), transparent 65%),
         radial-gradient(560px 360px at 85% 20%, rgba(132, 204, 22, 0.12), transparent 60%),
         linear-gradient(175deg, #061224 0%, #0b2246 48%, #0f3264 100%);
-    border: 1px solid rgba(34, 211, 238, 0.16);
+    border-block: 1px solid rgba(34, 211, 238, 0.16);
+    border-inline: 0;
     box-shadow: var(--shadow-lg);
-    padding: 4.5rem 1.5rem 0;
+    padding: 4.5rem 0 2.75rem;
     color: #ffffff;
 }
 
@@ -671,8 +688,9 @@ p {
 .hero-content {
     position: relative;
     z-index: 2;
-    max-width: 820px;
+    max-width: 960px;
     margin-inline: auto;
+    padding-inline: clamp(1.25rem, 3.5vw, 4rem);
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -732,19 +750,19 @@ p {
     align-items: center;
     justify-content: center;
     gap: 0.85rem;
-    margin-bottom: 3.5rem;
+    margin-bottom: 2.75rem;
 }
 
 /* Multi-panel software showcase anchored cleanly at the bottom edge */
 .hero-showcase {
     position: relative;
     z-index: 2;
-    max-width: 1120px;
+    max-width: 1440px;
     margin-inline: auto;
     display: grid;
     grid-template-columns: 0.9fr 1.35fr 0.9fr;
     align-items: end;
-    gap: 1.25rem;
+    gap: 1.5rem;
     padding-inline: 0.5rem;
 }
 
@@ -781,11 +799,24 @@ p {
     transform-origin: bottom left;
 }
 
-.hero-canvas:hover .hero-panel--left {
+.platform-showcase-frame {
+    margin-top: 3rem;
+    padding: 2.75rem 1.5rem 0;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background:
+        radial-gradient(820px 420px at 50% -15%, rgba(14, 165, 233, 0.24), transparent 65%),
+        radial-gradient(500px 320px at 85% 20%, rgba(132, 204, 22, 0.12), transparent 60%),
+        linear-gradient(175deg, #061224 0%, #0b2246 52%, #0f3264 100%);
+    border: 1px solid rgba(34, 211, 238, 0.18);
+    box-shadow: var(--shadow-lg);
+}
+
+.platform-showcase-frame:hover .hero-panel--left {
     transform: translateY(16px) rotate(-1.2deg);
 }
 
-.hero-canvas:hover .hero-panel--right {
+.platform-showcase-frame:hover .hero-panel--right {
     transform: translateY(16px) rotate(1.2deg);
 }
 
@@ -1184,6 +1215,7 @@ p {
 }
 
 .service-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1192,9 +1224,31 @@ p {
     border-radius: var(--radius-lg);
     background-color: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-xs);
+    box-shadow: var(--shadow-sm);
     overflow: hidden;
     transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--cyan-500), var(--lime-500));
+    opacity: 0.7;
+    transition: opacity var(--transition-base);
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(14, 165, 233, 0.45);
+    box-shadow: 0 18px 36px rgba(14, 165, 233, 0.12), var(--shadow-md);
+}
+
+.service-card:hover::before {
+    opacity: 1;
 }
 
 .service-card > * {
@@ -1630,16 +1684,20 @@ p {
 }
 
 .feature-card {
-    padding: 1.65rem;
+    position: relative;
+    padding: 1.75rem;
     border-radius: var(--radius-lg);
     background-color: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    transition: border-color var(--transition-base), transform var(--transition-base);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: border-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
 }
 
 .feature-card:hover {
-    border-color: var(--cyan-500);
-    transform: translateY(-3px);
+    border-color: rgba(14, 165, 233, 0.45);
+    transform: translateY(-5px);
+    box-shadow: 0 16px 34px rgba(14, 165, 233, 0.12), var(--shadow-md);
 }
 
 .feature-card-icon {
@@ -1842,6 +1900,7 @@ p {
 }
 
 .testimonial-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1850,14 +1909,26 @@ p {
     border-radius: var(--radius-lg);
     background-color: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-xs);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
     transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
+.testimonial-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--cyan-500), var(--lime-500));
+    opacity: 0.65;
+}
+
 .testimonial-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--cyan-500);
-    box-shadow: var(--shadow-md);
+    transform: translateY(-5px);
+    border-color: rgba(14, 165, 233, 0.45);
+    box-shadow: 0 18px 36px rgba(14, 165, 233, 0.12), var(--shadow-md);
 }
 
 .testimonial-head {
@@ -1913,19 +1984,25 @@ p {
    FAQ Accordion Section
    ========================================================================== */
 .faq-list {
-    max-width: 880px;
-    margin-inline: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
+    width: 100%;
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+    align-items: start;
 }
 
 .faq-item {
     border-radius: var(--radius-md);
     background-color: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-xs);
-    transition: border-color var(--transition-base), box-shadow var(--transition-base);
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.faq-item:hover {
+    border-color: rgba(14, 165, 233, 0.35);
+    transform: translateY(-2px);
 }
 
 .faq-item.is-open {
@@ -2010,7 +2087,7 @@ p {
     position: relative;
     overflow: hidden;
     border-radius: var(--radius-xl);
-    padding: 4rem 2.5rem;
+    padding: 4rem clamp(1.75rem, 4vw, 4rem);
     background:
         radial-gradient(600px 260px at 90% 10%, rgba(34, 211, 238, 0.22), transparent 65%),
         radial-gradient(400px 200px at 10% 90%, rgba(132, 204, 22, 0.14), transparent 65%),
@@ -2796,7 +2873,8 @@ html[data-theme="dark"] .cursor-blur-box {
 @media (max-width: 768px) {
     .services-grid-2,
     .grid-2,
-    .testimonials-grid {
+    .testimonials-grid,
+    .faq-list {
         grid-template-columns: 1fr;
     }
 }
@@ -2807,7 +2885,7 @@ html[data-theme="dark"] .cursor-blur-box {
     }
 
     .hero-canvas {
-        border-radius: 20px;
+        border-radius: 0;
         padding: 3.25rem 1rem 0;
     }
 
@@ -2870,5 +2948,402 @@ html[data-theme="dark"] .cursor-blur-box {
 
     .form-card {
         padding: 1.5rem;
+    }
+}
+
+/* ==========================================================================
+   Hero Customer Reviews Marquee (Animated Glassmorphic Cards)
+   ========================================================================== */
+.hero-reviews-band {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.15rem;
+}
+
+.hero-reviews-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.42rem 1rem;
+    border-radius: var(--radius-pill);
+    background: rgba(8, 22, 46, 0.72);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(2, 8, 23, 0.35);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.hero-reviews-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #84cc16;
+    box-shadow: 0 0 0 0 rgba(132, 204, 22, 0.65);
+    animation: heroPulseGlow 2.2s infinite;
+}
+
+.hero-reviews-stars-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: #fbbf24;
+}
+
+.hero-reviews-stars-mini svg {
+    width: 13px;
+    height: 13px;
+    filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.45));
+}
+
+.hero-reviews-score {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.hero-reviews-sep {
+    color: rgba(148, 163, 184, 0.6);
+}
+
+.hero-reviews-marquee {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 0.65rem 0 0.9rem;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.hero-reviews-track {
+    display: flex;
+    align-items: stretch;
+    gap: 1.25rem;
+    width: max-content;
+    animation: heroReviewsMarquee 42s linear infinite;
+    will-change: transform;
+}
+
+.hero-reviews-marquee:hover .hero-reviews-track,
+.hero-reviews-marquee:focus-within .hero-reviews-track {
+    animation-play-state: paused;
+}
+
+.hero-review-card {
+    position: relative;
+    flex: 0 0 350px;
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 1.25rem 1.3rem 1.15rem;
+    border-radius: 18px;
+    background: linear-gradient(155deg, rgba(15, 39, 76, 0.86) 0%, rgba(8, 22, 46, 0.92) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow:
+        0 14px 32px rgba(2, 8, 23, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    transition:
+        transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 300ms ease,
+        box-shadow 340ms ease;
+}
+
+.hero-review-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 75%;
+    height: 100%;
+    background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.08) 45%,
+        rgba(56, 189, 248, 0.14) 50%,
+        transparent 60%
+    );
+    transform: skewX(-18deg);
+    transition: left 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.hero-review-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.45), rgba(132, 204, 22, 0.25), transparent 65%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.35;
+    transition: opacity 300ms ease;
+    pointer-events: none;
+}
+
+.hero-review-card:hover {
+    transform: translateY(-6px) scale(1.015);
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow:
+        0 20px 40px rgba(2, 8, 23, 0.55),
+        0 0 28px rgba(56, 189, 248, 0.18);
+}
+
+.hero-review-card:hover::before {
+    left: 145%;
+}
+
+.hero-review-card:hover::after {
+    opacity: 1;
+}
+
+.hero-review-card--lime:hover {
+    border-color: rgba(163, 230, 53, 0.55);
+    box-shadow:
+        0 20px 40px rgba(2, 8, 23, 0.55),
+        0 0 28px rgba(132, 204, 22, 0.18);
+}
+
+.hero-review-card--amber:hover {
+    border-color: rgba(251, 191, 36, 0.55);
+    box-shadow:
+        0 20px 40px rgba(2, 8, 23, 0.55),
+        0 0 28px rgba(251, 191, 36, 0.16);
+}
+
+.hero-review-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.hero-review-author-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.72rem;
+    min-width: 0;
+}
+
+.hero-review-avatar {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #061224;
+    background: linear-gradient(135deg, #38bdf8 0%, #84cc16 100%);
+    box-shadow: 0 6px 16px rgba(56, 189, 248, 0.28);
+}
+
+.hero-review-card--lime .hero-review-avatar {
+    background: linear-gradient(135deg, #a3e635 0%, #22d3ee 100%);
+}
+
+.hero-review-card--amber .hero-review-avatar {
+    background: linear-gradient(135deg, #fbbf24 0%, #38bdf8 100%);
+}
+
+.hero-review-author-info {
+    min-width: 0;
+    text-align: left;
+}
+
+.hero-review-name {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hero-review-verified {
+    display: inline-flex;
+    color: #38bdf8;
+    flex-shrink: 0;
+}
+
+.hero-review-verified svg {
+    width: 15px;
+    height: 15px;
+}
+
+.hero-review-role {
+    font-size: 0.74rem;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hero-review-rating-pill {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.22rem 0.52rem;
+    border-radius: var(--radius-pill);
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.32);
+    color: #fde68a;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.hero-review-rating-pill svg {
+    width: 12px;
+    height: 12px;
+    color: #fbbf24;
+}
+
+.hero-review-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22rem;
+}
+
+.hero-review-star {
+    width: 16px;
+    height: 16px;
+    color: #fbbf24;
+    filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.4));
+    animation: heroStarTwinkle 3.2s ease-in-out infinite;
+    animation-delay: var(--star-delay, 0s);
+}
+
+.hero-review-text {
+    margin: 0;
+    font-size: 0.855rem;
+    line-height: 1.58;
+    color: #dbeafe;
+    text-align: left;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.hero-review-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.hero-review-module {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.62rem;
+    border-radius: var(--radius-pill);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: #7dd3fc;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.hero-review-card--lime .hero-review-module {
+    background: rgba(132, 204, 22, 0.12);
+    border-color: rgba(163, 230, 53, 0.28);
+    color: #bef264;
+}
+
+.hero-review-card--amber .hero-review-module {
+    background: rgba(251, 191, 36, 0.12);
+    border-color: rgba(251, 191, 36, 0.28);
+    color: #fde68a;
+}
+
+.hero-review-quote-mark {
+    font-family: Georgia, serif;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: rgba(56, 189, 248, 0.35);
+    user-select: none;
+}
+
+@keyframes heroReviewsMarquee {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes heroPulseGlow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(132, 204, 22, 0.65);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(132, 204, 22, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(132, 204, 22, 0);
+    }
+}
+
+@keyframes heroStarTwinkle {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.92;
+    }
+    50% {
+        transform: scale(1.16);
+        opacity: 1;
+        filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.72));
+    }
+}
+
+@media (max-width: 640px) {
+    .hero-review-card {
+        flex: 0 0 295px;
+        width: 295px;
+        padding: 1.05rem 1.1rem;
+    }
+
+    .hero-reviews-meta {
+        font-size: 0.72rem;
+        padding: 0.36rem 0.82rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-reviews-track {
+        animation: none;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: auto;
+    }
+
+    .hero-reviews-pulse,
+    .hero-review-star {
+        animation: none;
     }
 }
