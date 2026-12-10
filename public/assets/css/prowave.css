@@ -41,6 +41,11 @@
     --shadow-md: 0 16px 38px rgba(8, 20, 39, 0.11);
     --shadow-lg: 0 26px 58px rgba(8, 20, 39, 0.16);
 
+    --card-crack-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cg stroke='rgba(8,20,39,0.28)' stroke-width='1.15' fill='none'%3E%3Cpath d='M0 45 L95 110 L185 75 L270 145 L400 95'/%3E%3Cpath d='M95 110 L65 215 L150 265 L230 300'/%3E%3Cpath d='M185 75 L220 0'/%3E%3Cpath d='M270 145 L325 235 L400 260'/%3E%3Cpath d='M185 75 L155 185 L65 215'/%3E%3Cpath d='M155 185 L270 145'/%3E%3Cpath d='M325 235 L220 300'/%3E%3C/g%3E%3Cg fill='rgba(8,20,39,0.045)'%3E%3Cpolygon points='95,110 185,75 155,185'/%3E%3Cpolygon points='185,75 270,145 155,185'/%3E%3Cpolygon points='270,145 400,95 325,235'/%3E%3C/g%3E%3C/svg%3E");
+    --card-crack-glow-1: radial-gradient(circle at 18% 20%, rgba(14, 165, 233, 0.14), transparent 52%);
+    --card-crack-glow-2: radial-gradient(circle at 82% 80%, rgba(132, 204, 22, 0.11), transparent 52%);
+    --card-crack-glow-3: linear-gradient(125deg, rgba(2, 132, 199, 0.08), rgba(99, 102, 241, 0.08), rgba(56, 189, 248, 0.08));
+
     --radius-sm: 8px;
     --radius-md: 14px;
     --radius-lg: 20px;
@@ -78,6 +83,11 @@
     --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.38);
     --shadow-lg: 0 26px 60px rgba(0, 0, 0, 0.5);
+
+    --card-crack-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cg stroke='rgba(255,255,255,0.42)' stroke-width='1.1' fill='none'%3E%3Cpath d='M0 45 L95 110 L185 75 L270 145 L400 95'/%3E%3Cpath d='M95 110 L65 215 L150 265 L230 300'/%3E%3Cpath d='M185 75 L220 0'/%3E%3Cpath d='M270 145 L325 235 L400 260'/%3E%3Cpath d='M185 75 L155 185 L65 215'/%3E%3Cpath d='M155 185 L270 145'/%3E%3Cpath d='M325 235 L220 300'/%3E%3C/g%3E%3Cg fill='rgba(255,255,255,0.06)'%3E%3Cpolygon points='95,110 185,75 155,185'/%3E%3Cpolygon points='185,75 270,145 155,185'/%3E%3Cpolygon points='270,145 400,95 325,235'/%3E%3C/g%3E%3C/svg%3E");
+    --card-crack-glow-1: radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.24), transparent 52%);
+    --card-crack-glow-2: radial-gradient(circle at 82% 80%, rgba(132, 204, 22, 0.18), transparent 52%);
+    --card-crack-glow-3: linear-gradient(125deg, rgba(2, 132, 199, 0.16), rgba(99, 102, 241, 0.18), rgba(56, 189, 248, 0.16));
 }
 
 /* Base Reset & Typography */
@@ -1229,26 +1239,10 @@ p {
     transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
-.service-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--cyan-500), var(--lime-500));
-    opacity: 0.7;
-    transition: opacity var(--transition-base);
-}
-
 .service-card:hover {
     transform: translateY(-5px);
     border-color: rgba(14, 165, 233, 0.45);
     box-shadow: 0 18px 36px rgba(14, 165, 233, 0.12), var(--shadow-md);
-}
-
-.service-card:hover::before {
-    opacity: 1;
 }
 
 .service-card > * {
@@ -1912,17 +1906,6 @@ p {
     box-shadow: var(--shadow-sm);
     overflow: hidden;
     transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
-}
-
-.testimonial-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--cyan-500), var(--lime-500));
-    opacity: 0.65;
 }
 
 .testimonial-card:hover {
@@ -2670,10 +2653,10 @@ html[data-theme="dark"] .cursor-blur-box {
     inset: 0;
     border-radius: inherit;
     background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cg stroke='rgba(255,255,255,0.42)' stroke-width='1.1' fill='none'%3E%3Cpath d='M0 45 L95 110 L185 75 L270 145 L400 95'/%3E%3Cpath d='M95 110 L65 215 L150 265 L230 300'/%3E%3Cpath d='M185 75 L220 0'/%3E%3Cpath d='M270 145 L325 235 L400 260'/%3E%3Cpath d='M185 75 L155 185 L65 215'/%3E%3Cpath d='M155 185 L270 145'/%3E%3Cpath d='M325 235 L220 300'/%3E%3C/g%3E%3Cg fill='rgba(255,255,255,0.06)'%3E%3Cpolygon points='95,110 185,75 155,185'/%3E%3Cpolygon points='185,75 270,145 155,185'/%3E%3Cpolygon points='270,145 400,95 325,235'/%3E%3C/g%3E%3C/svg%3E"),
-        radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.24), transparent 52%),
-        radial-gradient(circle at 82% 80%, rgba(132, 204, 22, 0.18), transparent 52%),
-        linear-gradient(125deg, rgba(2, 132, 199, 0.16), rgba(99, 102, 241, 0.18), rgba(56, 189, 248, 0.16));
+        var(--card-crack-svg),
+        var(--card-crack-glow-1),
+        var(--card-crack-glow-2),
+        var(--card-crack-glow-3);
     background-size: 100% 100%, 220% 220%, 220% 220%, 220% 220%;
     background-position: center, 0% 50%, 0% 50%, 0% 50%;
     opacity: 0;
