@@ -63,7 +63,16 @@
                     <div style="font-family: var(--font-display); font-size: 0.92rem; font-weight: 700; margin-bottom: 0.75rem;">
                         Connect With ProWave
                     </div>
+                    @php
+                        $contactWaDigits = preg_replace('/\D+/', '', (string) config('prowave.contact.phone'));
+                        if (str_starts_with($contactWaDigits, '0')) {
+                            $contactWaDigits = '92' . substr($contactWaDigits, 1);
+                        }
+                    @endphp
                     <div class="social-row" style="margin-top: 0;">
+                        <a href="https://web.whatsapp.com/send?phone={{ $contactWaDigits }}" class="social-btn" style="background-color: var(--navy-900);" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                            <x-icon name="whatsapp" size="18" />
+                        </a>
                         <a href="{{ config('prowave.social.instagram') }}" class="social-btn" style="background-color: var(--navy-900);" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                             <x-icon name="instagram" size="18" />
                         </a>
@@ -79,10 +88,16 @@
 
             {{-- Right Column: Database-Backed Validated Project Inquiry Form --}}
             <div class="form-card">
-                <h2 style="font-size: 1.45rem; margin-bottom: 0.4rem;">Project Inquiry Form</h2>
-                <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.5rem;">
-                    Fill in your project details below. All inquiries are stored securely in our database.
-                </p>
+                <div class="form-card-head">
+                    <span class="form-card-badge">
+                        <span class="form-card-badge-dot" aria-hidden="true"></span>
+                        Fast Response · Within 24h
+                    </span>
+                    <h2>Project Inquiry Form</h2>
+                    <p>
+                        Fill in your project details below. All inquiries are reviewed personally by our engineering team.
+                    </p>
+                </div>
 
                 @if (session('inquiry_success'))
                     <div class="alert alert--success" role="status">
@@ -249,11 +264,15 @@
                             @enderror
                         </div>
 
-                        <div class="form-field form-field--full" style="margin-top: 0.25rem;">
-                            <button type="submit" class="btn btn--primary btn--lg" style="width: 100%;">
-                                Send Inquiry
+                        <div class="form-field form-field--full" style="margin-top: 0.35rem;">
+                            <button type="submit" class="btn btn--lg form-submit-btn">
+                                <span>Send Inquiry</span>
                                 <x-icon name="arrow-right" size="18" />
                             </button>
+                            <p class="form-trust-note">
+                                <x-icon name="shield-check" size="14" />
+                                <span>Your project details are kept strictly confidential.</span>
+                            </p>
                         </div>
                     </div>
                 </form>
