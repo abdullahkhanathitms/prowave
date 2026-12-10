@@ -18,7 +18,16 @@
                     {{ config('prowave.tagline') }}
                 </p>
 
+                @php
+                    $waDigits = preg_replace('/\D+/', '', (string) config('prowave.contact.phone'));
+                    if (str_starts_with($waDigits, '0')) {
+                        $waDigits = '92' . substr($waDigits, 1);
+                    }
+                @endphp
                 <div class="social-row">
+                    <a href="https://web.whatsapp.com/send?phone={{ $waDigits }}" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="ProWave Technologies on WhatsApp">
+                        <x-icon name="whatsapp" size="18" />
+                    </a>
                     <a href="{{ config('prowave.social.instagram') }}" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="ProWave Technologies on Instagram">
                         <x-icon name="instagram" size="18" />
                     </a>

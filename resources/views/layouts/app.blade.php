@@ -46,6 +46,24 @@
 
     <x-footer />
 
+    @php
+        $waFloatDigits = preg_replace('/\D+/', '', (string) config('prowave.contact.phone'));
+        if (str_starts_with($waFloatDigits, '0')) {
+            $waFloatDigits = '92' . substr($waFloatDigits, 1);
+        }
+    @endphp
+    <a href="https://web.whatsapp.com/send?phone={{ $waFloatDigits }}"
+       class="whatsapp-float"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat with ProWave Technologies on WhatsApp">
+        <span class="whatsapp-float-ring" aria-hidden="true"></span>
+        <span class="whatsapp-float-icon" aria-hidden="true">
+            <x-icon name="whatsapp" size="26" />
+        </span>
+        <span class="whatsapp-float-label">Chat with us</span>
+    </a>
+
     <div class="live-modal" id="livePreviewModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="livePreviewTitle">
         <div class="live-modal-backdrop" data-live-close></div>
         <div class="live-modal-dialog">
