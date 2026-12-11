@@ -134,6 +134,8 @@
         </div>
     </section>
 
+    <x-wave-divider color="rgba(255, 255, 255, 0.14)" />
+
     {{-- Trust / Company Introduction --}}
     <section class="section">
         <div class="container split-grid">
@@ -181,6 +183,8 @@
         </div>
     </section>
 
+    <x-wave-divider color="rgba(14, 165, 233, 0.14)" />
+
     {{-- Services Overview (Consistent 2x2 Grid — 4 Core Cards) --}}
     <section class="section section-subtle">
         <div class="container">
@@ -210,6 +214,8 @@
             </div>
         </div>
     </section>
+
+    <x-wave-divider color="rgba(99, 102, 241, 0.12)" />
 
     {{-- Featured Software Projects (Alternating Image & Content Rows) --}}
     <section class="section">
@@ -438,6 +444,8 @@
             </div>
         </div>
     </section>
+
+    <x-wave-divider color="rgba(99, 102, 241, 0.12)" />
 
     {{-- Let's Work Together CTA Section --}}
     <x-cta-banner />

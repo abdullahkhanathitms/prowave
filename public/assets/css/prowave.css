@@ -3702,3 +3702,307 @@ html[data-theme="dark"] .cursor-blur-box {
         background: transparent;
     }
 }
+
+/* ==========================================================================
+   Visual Refresh — fixed gradient, SVG waves & elevated cards
+   ========================================================================== */
+:root {
+    --page-gradient-start: #eef3f9;
+    --page-gradient-end: #e3ecf7;
+    --gradient-brand: linear-gradient(135deg, #0ea5e9 0%, #6366f1 48%, #84cc16 100%);
+    --gradient-brand-horizontal: linear-gradient(90deg, #0ea5e9 0%, #6366f1 52%, #84cc16 100%);
+    --gradient-brand-soft: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(99, 102, 241, 0.10) 52%, rgba(132, 204, 22, 0.12));
+    --gradient-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(244, 249, 255, 0.96));
+}
+
+[data-theme="dark"] {
+    --page-gradient-start: #06101f;
+    --page-gradient-end: #0d1f3c;
+    --gradient-surface: linear-gradient(180deg, rgba(15, 32, 61, 0.98), rgba(9, 23, 45, 0.98));
+}
+
+/* Full-page fixed gradient; content scrolls above it. */
+body.page-gradient {
+    min-height: 100vh;
+    background-color: var(--page-gradient-start);
+    background-image: linear-gradient(135deg, var(--page-gradient-start), var(--page-gradient-end));
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+body.page-gradient .section,
+body.page-gradient .section-subtle,
+body.page-gradient .page-hero,
+body.page-gradient .hero-shell {
+    background-color: transparent;
+    background-image: none;
+}
+
+/* Reusable wave divider */
+.wave-divider {
+    display: block;
+    width: 100%;
+    height: clamp(44px, 6vw, 86px);
+    margin-top: -1px;
+    margin-bottom: -1px;
+    overflow: hidden;
+    line-height: 0;
+    pointer-events: none;
+}
+
+.wave-divider svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.wave-divider--flip {
+    transform: scaleY(-1);
+}
+
+/* Gradient accents */
+.gradient-text,
+.hero-title-accent {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-eyebrow::before {
+    background: var(--gradient-brand-horizontal);
+}
+
+.section-gradient {
+    background-image: var(--gradient-brand-soft);
+}
+
+.bg-attachment-fixed,
+.section-gradient-fixed {
+    background-attachment: fixed;
+}
+
+.hero-canvas {
+    background:
+        radial-gradient(950px 520px at 50% -10%, rgba(14, 165, 233, 0.32), transparent 65%),
+        radial-gradient(560px 360px at 85% 20%, rgba(132, 204, 22, 0.14), transparent 60%),
+        radial-gradient(460px 320px at 12% 78%, rgba(99, 102, 241, 0.16), transparent 62%),
+        linear-gradient(175deg, #061224 0%, #0b2246 48%, #0f3264 100%);
+}
+
+.btn--primary {
+    background: var(--gradient-brand);
+    background-size: 180% 180%;
+    background-position: 0% 50%;
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 12px 30px -12px rgba(14, 165, 233, 0.58), var(--shadow-sm);
+    transition: transform var(--transition-base), background-position var(--transition-base), border-color var(--transition-base), color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.btn--primary:hover {
+    background: var(--gradient-brand);
+    background-size: 180% 180%;
+    background-position: 100% 50%;
+    color: #ffffff;
+    box-shadow: 0 18px 38px -14px rgba(99, 102, 241, 0.50), var(--shadow-md);
+}
+
+[data-theme="dark"] .btn--primary,
+[data-theme="dark"] .btn--primary:hover {
+    background: var(--gradient-brand);
+    background-size: 180% 180%;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .btn--primary:hover {
+    background-position: 100% 50%;
+}
+
+.btn--accent {
+    background: var(--gradient-brand);
+    background-size: 170% 170%;
+    background-position: 0% 50%;
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 14px 30px -14px rgba(14, 165, 233, 0.55);
+    transition: transform var(--transition-base), background-position var(--transition-base), border-color var(--transition-base), color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.btn--accent:hover {
+    background: var(--gradient-brand);
+    background-size: 170% 170%;
+    background-position: 100% 50%;
+    color: #ffffff;
+    box-shadow: 0 18px 38px -14px rgba(99, 102, 241, 0.48);
+}
+
+.form-submit-btn {
+    background: var(--gradient-brand);
+    background-size: 170% 170%;
+    background-position: 0% 50%;
+    border-radius: var(--radius-pill);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-position var(--transition-base), box-shadow 240ms ease, filter 240ms ease;
+}
+
+.form-submit-btn:hover {
+    background-position: 100% 50%;
+}
+
+.form-card::before {
+    background: var(--gradient-brand-horizontal);
+}
+
+/* Modern cards */
+.service-card,
+.feature-card,
+.testimonial-card,
+.project-row,
+.pillar-item,
+.form-card {
+    border-radius: var(--radius-xl);
+    border-color: rgba(14, 165, 233, 0.18);
+}
+
+.service-card {
+    padding: 1.9rem;
+    background-color: var(--bg-card);
+    background-image:
+        radial-gradient(360px 180px at 100% 0%, rgba(14, 165, 233, 0.12), transparent 70%),
+        var(--gradient-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.service-card:hover,
+.feature-card:hover,
+.testimonial-card:hover,
+.project-row:hover,
+.pillar-item:hover {
+    transform: translateY(-6px);
+    border-color: rgba(14, 165, 233, 0.45);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        0 24px 52px -18px rgba(14, 165, 233, 0.32),
+        0 12px 24px -12px rgba(8, 20, 39, 0.22);
+}
+
+.service-icon-box,
+.service-card .service-icon-box,
+.feature-card-icon,
+.testimonial-quote-icon,
+.pillar-icon,
+[data-theme="dark"] .service-icon-box,
+[data-theme="dark"] .feature-card-icon,
+[data-theme="dark"] .testimonial-quote-icon,
+[data-theme="dark"] .pillar-icon {
+    background: var(--gradient-brand);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 10px 22px -12px rgba(14, 165, 233, 0.55);
+}
+
+.service-icon-box {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-md);
+}
+
+.service-title {
+    font-size: 1.22rem;
+    letter-spacing: -0.01em;
+}
+
+.feature-card {
+    padding: 1.85rem;
+    background-color: var(--bg-card);
+    background-image:
+        radial-gradient(320px 160px at 100% 0%, rgba(99, 102, 241, 0.10), transparent 72%),
+        var(--gradient-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.feature-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+}
+
+.testimonial-card {
+    padding: 2rem;
+    background-color: var(--bg-card);
+    background-image:
+        radial-gradient(320px 180px at 100% 0%, rgba(132, 204, 22, 0.10), transparent 72%),
+        var(--gradient-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.testimonial-quote-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+}
+
+.project-row {
+    background-color: var(--bg-card);
+    background-image: var(--gradient-surface);
+    box-shadow: var(--shadow-md);
+}
+
+.project-row .project-title {
+    letter-spacing: -0.02em;
+}
+
+.pillar-item {
+    background-color: var(--bg-subtle);
+    background-image: linear-gradient(135deg, rgba(14, 165, 233, 0.07), rgba(99, 102, 241, 0.05));
+}
+
+.form-card {
+    border: 1px solid rgba(14, 165, 233, 0.18);
+    background-color: var(--bg-card);
+    background-image: var(--gradient-surface);
+    box-shadow: 0 24px 60px -28px rgba(14, 165, 233, 0.30), var(--shadow-md);
+}
+
+[data-theme="dark"] .service-card,
+[data-theme="dark"] .feature-card,
+[data-theme="dark"] .testimonial-card,
+[data-theme="dark"] .project-row,
+[data-theme="dark"] .form-card {
+    border-color: rgba(148, 163, 184, 0.20);
+}
+
+[data-theme="dark"] .service-card,
+[data-theme="dark"] .feature-card,
+[data-theme="dark"] .testimonial-card,
+[data-theme="dark"] .project-row {
+    background-color: var(--bg-card);
+    background-image: var(--gradient-surface);
+}
+
+@media (max-width: 768px) {
+    .service-card,
+    .feature-card,
+    .testimonial-card {
+        padding: 1.45rem;
+    }
+
+    .section-gradient-fixed {
+        background-attachment: scroll;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .service-card:hover,
+    .feature-card:hover,
+    .testimonial-card:hover,
+    .project-row:hover,
+    .pillar-item:hover,
+    .btn--primary:hover,
+    .btn--accent:hover {
+        transform: none;
+    }
+}
