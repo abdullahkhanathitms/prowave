@@ -202,7 +202,31 @@
         </div>
     </section>
 
-    {{-- 7. CTA Section --}}
+    {{-- 7. Meet Our Team --}}
+    @if ($teamMembers->isNotEmpty())
+        <section class="section section-subtle">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <span class="section-eyebrow">Meet Our Team</span>
+                        <h2 class="section-heading section-heading--wide">Engineers &amp; Designers Behind ProWave.</h2>
+                    </div>
+                    <a href="{{ route('team.index') }}" class="btn btn--outline">
+                        Meet Full Team
+                        <x-icon name="arrow-right" size="16" />
+                    </a>
+                </div>
+
+                <div class="team-grid reveal">
+                    @foreach ($teamMembers as $member)
+                        <x-team-card :member="$member" />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- 8. CTA Section --}}
     <x-cta-banner
         heading="Ready to Modernize Your Business Operations?"
         description="Share your requirements with our engineering team and explore a practical software roadmap built around your organization."

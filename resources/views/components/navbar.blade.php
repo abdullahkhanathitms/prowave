@@ -4,6 +4,7 @@
         ['label' => 'About Us', 'route' => 'about', 'active' => request()->routeIs('about')],
         ['label' => 'Services', 'route' => 'services.index', 'active' => request()->routeIs('services.*')],
         ['label' => 'Portfolio', 'route' => 'portfolio.index', 'active' => request()->routeIs('portfolio.*')],
+        ['label' => 'Our Team', 'route' => 'team.index', 'active' => request()->routeIs('team.*')],
         ['label' => 'Our Clients', 'route' => 'clients.index', 'active' => request()->routeIs('clients.*')],
         ['label' => 'Contact', 'route' => 'contact.index', 'active' => request()->routeIs('contact.*')],
     ];

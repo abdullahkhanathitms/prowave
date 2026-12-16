@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\PortfolioProjectController as AdminPortfolioProje
 use App\Http\Controllers\Admin\ProjectCategoryController as AdminProjectCategoryController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\SiteSettingController as AdminSiteSettingController;
+use App\Http\Controllers\Admin\TeamMemberController as AdminTeamMemberController;
 use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ContactController;
@@ -17,6 +18,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\TeamController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -29,6 +31,7 @@ Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio
 Route::get('/portfolio/{project:slug}', [PortfolioController::class, 'show'])->name('portfolio.show');
 
 Route::get('/clients', [ClientController::class, 'index'])->name('clients.index');
+Route::get('/team', [TeamController::class, 'index'])->name('team.index');
 
 Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
@@ -53,6 +56,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('projects', AdminPortfolioProjectController::class)->except(['show']);
         Route::resource('categories', AdminProjectCategoryController::class)->except(['show']);
         Route::resource('clients', AdminClientController::class)->except(['show']);
+        Route::patch('team/{team}/toggle-publish', [AdminTeamMemberController::class, 'togglePublish'])->name('team.toggle-publish');
+        Route::resource('team', AdminTeamMemberController::class)->except(['show']);
         Route::resource('testimonials', AdminTestimonialController::class)->except(['show']);
         Route::resource('faqs', AdminFaqController::class)->except(['show']);
 

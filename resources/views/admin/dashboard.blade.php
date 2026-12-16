@@ -18,6 +18,7 @@
         <div class="adm-hero-actions">
             <a href="{{ route('admin.services.create') }}" class="adm-btn adm-btn-white">+ Add Service</a>
             <a href="{{ route('admin.projects.create') }}" class="adm-btn adm-btn-glass">+ Add Project</a>
+            <a href="{{ route('admin.team.create') }}" class="adm-btn adm-btn-glass">+ Add Team Member</a>
         </div>
     </section>
 

@@ -8,6 +8,7 @@ use App\Models\ContactInquiry;
 use App\Models\Faq;
 use App\Models\PortfolioProject;
 use App\Models\Service;
+use App\Models\TeamMember;
 use App\Models\Testimonial;
 use Illuminate\View\View;
 
@@ -30,6 +31,8 @@ class DashboardController extends Controller
             'inquiries_archived' => ContactInquiry::query()->where('status', 'archived')->count(),
             'testimonials_total' => Testimonial::query()->count(),
             'faqs_total' => Faq::query()->count(),
+            'team_total' => TeamMember::query()->count(),
+            'team_published' => TeamMember::query()->published()->count(),
         ];
 
         $recentInquiries = ContactInquiry::query()

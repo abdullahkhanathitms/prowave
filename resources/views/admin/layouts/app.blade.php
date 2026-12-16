@@ -63,6 +63,9 @@
                 <a href="{{ route('admin.clients.index') }}" class="adm-nav-link {{ request()->routeIs('admin.clients.*') ? 'active' : '' }}">
                     <span class="adm-nav-link-inner"><x-icon name="building-2" size="17" /> Clients</span>
                 </a>
+                <a href="{{ route('admin.team.index') }}" class="adm-nav-link {{ request()->routeIs('admin.team.*') ? 'active' : '' }}">
+                    <span class="adm-nav-link-inner"><x-icon name="users" size="17" /> Team Members</span>
+                </a>
 
                 <div class="adm-nav-label">Homepage &amp; Settings</div>
                 <a href="{{ route('admin.testimonials.index') }}" class="adm-nav-link {{ request()->routeIs('admin.testimonials.*') ? 'active' : '' }}">

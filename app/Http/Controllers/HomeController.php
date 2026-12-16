@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Faq;
 use App\Models\PortfolioProject;
 use App\Models\Service;
+use App\Models\TeamMember;
 use App\Models\Testimonial;
 use Illuminate\View\View;
 
@@ -43,11 +44,19 @@ class HomeController extends Controller
             $faqs = config('prowave.faqs', []);
         }
 
+        $teamMembers = TeamMember::query()
+            ->published()
+            ->featured()
+            ->ordered()
+            ->take(4)
+            ->get();
+
         return view('home.index', compact(
             'featuredProjects',
             'primaryServices',
             'testimonials',
             'faqs',
+            'teamMembers',
         ));
     }
 }

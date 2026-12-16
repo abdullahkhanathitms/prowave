@@ -376,6 +376,33 @@
         </div>
     </section>
 
+    {{-- Meet Our Team --}}
+    @if ($teamMembers->isNotEmpty())
+        <section class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <span class="section-eyebrow">Meet Our Team</span>
+                        <h2 class="section-heading section-heading--wide">The People Building Your Software.</h2>
+                        <p class="section-lead">
+                            Dedicated engineers, designers, and architects focused on reliable, scalable business technology.
+                        </p>
+                    </div>
+                    <a href="{{ route('team.index') }}" class="btn btn--outline">
+                        Meet Full Team
+                        <x-icon name="arrow-right" size="16" />
+                    </a>
+                </div>
+
+                <div class="team-grid reveal">
+                    @foreach ($teamMembers as $member)
+                        <x-team-card :member="$member" />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     {{-- Testimonials (Editable Placeholders) --}}
     <section class="section">
         <div class="container">

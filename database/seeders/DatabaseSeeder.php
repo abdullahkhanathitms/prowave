@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             ServiceSeeder::class,
             TestimonialSeeder::class,
             FaqSeeder::class,
+            TeamMemberSeeder::class,
         ]);
     }
 }

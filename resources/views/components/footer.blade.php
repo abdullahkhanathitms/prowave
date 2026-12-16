@@ -47,6 +47,7 @@
                     <li><a href="{{ route('about') }}">About Us</a></li>
                     <li><a href="{{ route('services.index') }}">Services</a></li>
                     <li><a href="{{ route('portfolio.index') }}">Portfolio</a></li>
+                    <li><a href="{{ route('team.index') }}">Meet Our Team</a></li>
                     <li><a href="{{ route('clients.index') }}">Our Clients</a></li>
                     <li><a href="{{ route('contact.index') }}">Contact</a></li>
                 </ul>
