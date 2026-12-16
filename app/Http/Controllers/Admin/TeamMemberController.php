@@ -25,6 +25,7 @@ class TeamMemberController extends Controller
     public function create(): View
     {
         $member = new TeamMember([
+            'show_details' => false,
             'is_featured' => true,
             'is_published' => true,
             'sort_order' => (TeamMember::query()->max('sort_order') ?? 0) + 1,
@@ -83,14 +84,16 @@ class TeamMemberController extends Controller
      */
     private function validateMember(Request $request, ?int $ignoreId = null): array
     {
+        $showDetails = $request->boolean('show_details');
+
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:150'],
+            'name' => [$showDetails ? 'required' : 'nullable', 'string', 'max:150'],
             'slug' => ['nullable', 'string', 'max:150'],
-            'role' => ['required', 'string', 'max:150'],
+            'role' => [$showDetails ? 'required' : 'nullable', 'string', 'max:150'],
             'department' => ['nullable', 'string', 'max:100'],
             'bio' => ['nullable', 'string', 'max:2000'],
             'image' => ['nullable', 'string', 'max:255'],
-            'image_file' => ['nullable', 'image', 'max:4096'],
+            'image_file' => ['nullable', 'image', 'max:8192'],
             'skills_text' => ['nullable', 'string', 'max:1000'],
             'email' => ['nullable', 'email', 'max:150'],
             'linkedin_url' => ['nullable', 'url', 'max:255'],
@@ -99,11 +102,20 @@ class TeamMemberController extends Controller
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:65535'],
         ]);
 
+        $existingImage = $ignoreId ? TeamMember::query()->find($ignoreId)?->image : null;
+        $resolvedImage = $this->resolveImagePath($request, 'image_file', 'image', 'team', $existingImage);
+
+        if (! $showDetails && ! $resolvedImage) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'image_file' => 'Please upload a post image, or check "Show text details on website" to add a manual profile.',
+            ]);
+        }
+
+        $name = trim((string) ($validated['name'] ?? ''));
+        $role = trim((string) ($validated['role'] ?? ''));
         $slugSource = trim((string) ($validated['slug'] ?? '')) !== ''
             ? $validated['slug']
-            : $validated['name'];
-
-        $existingImage = $ignoreId ? TeamMember::query()->find($ignoreId)?->image : null;
+            : ($name !== '' ? $name : 'team-post');
 
         $skills = collect(preg_split('/[\r\n,]+/', (string) ($validated['skills_text'] ?? '')) ?: [])
             ->map(fn (string $item): string => trim($item))
@@ -112,12 +124,13 @@ class TeamMemberController extends Controller
             ->all();
 
         return [
-            'name' => $validated['name'],
+            'name' => $name !== '' ? $name : null,
             'slug' => $this->uniqueSlug(TeamMember::class, $slugSource, $ignoreId),
-            'role' => $validated['role'],
+            'role' => $role !== '' ? $role : null,
             'department' => ($validated['department'] ?? null) ?: null,
             'bio' => ($validated['bio'] ?? null) ?: null,
-            'image' => $this->resolveImagePath($request, 'image_file', 'image', 'team', $existingImage),
+            'image' => $resolvedImage,
+            'show_details' => $showDetails,
             'skills' => $skills,
             'email' => ($validated['email'] ?? null) ?: null,
             'linkedin_url' => ($validated['linkedin_url'] ?? null) ?: null,

@@ -53,6 +53,7 @@ class TeamMemberModuleTest extends TestCase
                 'bio' => 'Builds fast APIs and database schemas.',
                 'image_file' => $image,
                 'skills_text' => 'Laravel, PHP, MySQL',
+                'show_details' => '1',
                 'is_featured' => '1',
                 'is_published' => '1',
                 'sort_order' => 10,
@@ -89,5 +90,34 @@ class TeamMemberModuleTest extends TestCase
             ->assertRedirect(route('admin.team.index'));
 
         $this->assertDatabaseMissing('team_members', ['id' => $member->id]);
+    }
+
+    public function test_admin_can_add_image_only_team_post_without_name_or_role(): void
+    {
+        $admin = User::query()->where('is_admin', true)->firstOrFail();
+
+        $pngBytes = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=');
+        $image = UploadedFile::fake()->createWithContent('poster.png', $pngBytes);
+
+        $this->actingAs($admin)
+            ->post(route('admin.team.store'), [
+                'image_file' => $image,
+                'is_featured' => '1',
+                'is_published' => '1',
+                'sort_order' => 1,
+            ])
+            ->assertRedirect(route('admin.team.index'));
+
+        $post = TeamMember::query()->latest('id')->firstOrFail();
+        $this->assertFalse($post->show_details);
+        $this->assertNull($post->name);
+        $this->assertNotNull($post->image);
+
+        $this->get(route('team.index'))
+            ->assertOk()
+            ->assertSee('team-card--poster')
+            ->assertSee($post->image);
+
+        @unlink(public_path($post->image));
     }
 }

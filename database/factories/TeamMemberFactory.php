@@ -27,6 +27,7 @@ class TeamMemberFactory extends Factory
             'department' => $this->faker->randomElement(['Engineering', 'Design', 'Leadership']),
             'bio' => $this->faker->sentence(18),
             'image' => null,
+            'show_details' => true,
             'skills' => ['Laravel', 'MySQL', 'REST APIs'],
             'email' => $this->faker->safeEmail(),
             'linkedin_url' => null,

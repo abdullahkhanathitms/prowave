@@ -4094,8 +4094,27 @@ body.page-gradient .hero-shell {
     transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.team-card:hover .team-card-img {
-    transform: scale(1.04);
+.team-card:hover .team-card-img,
+.team-card--poster:hover .team-poster-img {
+    transform: scale(1.03);
+}
+
+.team-card--poster {
+    padding: 0;
+    align-self: start;
+}
+
+.team-poster-media {
+    width: 100%;
+    overflow: hidden;
+    background: var(--bg-subtle);
+}
+
+.team-poster-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .team-card-avatar {

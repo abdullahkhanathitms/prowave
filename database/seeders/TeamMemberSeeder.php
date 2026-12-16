@@ -57,6 +57,7 @@ class TeamMemberSeeder extends Seeder
         ];
 
         foreach ($members as $member) {
+            $member['show_details'] = true;
             TeamMember::query()->updateOrCreate(
                 ['slug' => $member['slug']],
                 $member

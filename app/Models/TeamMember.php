@@ -23,6 +23,7 @@ class TeamMember extends Model
         'department',
         'bio',
         'image',
+        'show_details',
         'skills',
         'email',
         'linkedin_url',
@@ -40,6 +41,7 @@ class TeamMember extends Model
     {
         return [
             'skills' => 'array',
+            'show_details' => 'boolean',
             'is_featured' => 'boolean',
             'is_published' => 'boolean',
         ];
@@ -85,9 +87,14 @@ class TeamMember extends Model
         return asset(ltrim($this->image, '/'));
     }
 
+    public function getDisplayNameAttribute(): string
+    {
+        return $this->name ?: 'Team Post #'.$this->id;
+    }
+
     public function getInitialsAttribute(): string
     {
-        return collect(explode(' ', trim($this->name)))
+        return collect(explode(' ', trim((string) $this->name)))
             ->filter()
             ->map(fn (string $part): string => strtoupper(substr($part, 0, 1)))
             ->take(2)

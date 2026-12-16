@@ -15,9 +15,9 @@
                 <thead>
                     <tr>
                         <th>Order</th>
-                        <th>Member</th>
+                        <th>Member / Post</th>
                         <th>Role / Post</th>
-                        <th>Department</th>
+                        <th>Display Mode</th>
                         <th>Featured</th>
                         <th>Status</th>
                         <th>Actions</th>
@@ -31,25 +31,25 @@
                                 <div style="display: flex; align-items: center; gap: 0.75rem;">
                                     @if ($member->image_url)
                                         <img src="{{ $member->image_url }}"
-                                             alt="{{ $member->name }}"
-                                             style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 1px solid var(--adm-border); flex-shrink: 0;">
+                                             alt="{{ $member->display_name }}"
+                                             style="width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1px solid var(--adm-border); flex-shrink: 0;">
                                     @else
-                                        <span class="adm-avatar" style="width: 42px; height: 42px; font-size: 0.85rem;">{{ $member->initials }}</span>
+                                        <span class="adm-avatar" style="width: 44px; height: 44px; font-size: 0.85rem;">{{ $member->initials }}</span>
                                     @endif
                                     <div>
-                                        <strong>{{ $member->name }}</strong>
-                                        @if ($member->email)
-                                            <div style="font-size: 0.78rem; color: var(--adm-muted);">{{ $member->email }}</div>
+                                        <strong>{{ $member->display_name }}</strong>
+                                        @if ($member->department)
+                                            <div style="font-size: 0.78rem; color: var(--adm-muted);">{{ $member->department }}</div>
                                         @endif
                                     </div>
                                 </div>
                             </td>
-                            <td>{{ $member->role }}</td>
+                            <td>{{ $member->role ?: '—' }}</td>
                             <td>
-                                @if ($member->department)
-                                    <span class="adm-badge adm-badge-info">{{ $member->department }}</span>
+                                @if ($member->show_details)
+                                    <span class="adm-badge adm-badge-info">Full Profile</span>
                                 @else
-                                    <span style="color: var(--adm-muted);">—</span>
+                                    <span class="adm-badge adm-badge-success">Image Only</span>
                                 @endif
                             </td>
                             <td>
