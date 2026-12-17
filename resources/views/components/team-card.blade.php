@@ -2,13 +2,23 @@
 
 @if (!$member->show_details && $member->image_url)
     <article class="team-card team-card--poster" data-team-card data-department="{{ strtolower((string) $member->department) }}">
-        <div class="team-poster-media">
-            <img src="{{ $member->image_url }}"
-                 alt="{{ $member->display_name }}"
-                 class="team-poster-img"
-                 loading="lazy"
-                 decoding="async">
-        </div>
+        <button type="button"
+                class="team-poster-trigger"
+                data-team-lightbox="{{ $member->image_url }}"
+                data-team-title="{{ $member->display_name }}"
+                aria-label="View {{ $member->display_name }}">
+            <div class="team-poster-media">
+                <img src="{{ $member->image_url }}"
+                     alt="{{ $member->display_name }}"
+                     class="team-poster-img"
+                     loading="lazy"
+                     decoding="async">
+                <span class="team-poster-zoom" aria-hidden="true">
+                    <x-icon name="eye" size="15" />
+                    <span>View</span>
+                </span>
+            </div>
+        </button>
     </article>
 @else
     <article class="team-card" data-team-card data-department="{{ strtolower((string) $member->department) }}">

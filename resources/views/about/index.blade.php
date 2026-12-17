@@ -204,23 +204,24 @@
 
     {{-- 7. Meet Our Team --}}
     @if ($teamMembers->isNotEmpty())
-        <section class="section section-subtle">
+        <section class="section team-showcase-section">
             <div class="container">
-                <div class="section-header reveal">
-                    <div>
-                        <span class="section-eyebrow">Meet Our Team</span>
-                        <h2 class="section-heading section-heading--wide">Engineers &amp; Designers Behind ProWave.</h2>
-                    </div>
-                    <a href="{{ route('team.index') }}" class="btn btn--outline">
-                        Meet Full Team
-                        <x-icon name="arrow-right" size="16" />
-                    </a>
+                <div class="section-header section-header--center reveal">
+                    <span class="section-eyebrow">Meet Our Team</span>
+                    <h2 class="section-heading section-heading--wide">Engineers &amp; Designers Behind ProWave.</h2>
                 </div>
 
                 <div class="team-grid reveal">
                     @foreach ($teamMembers as $member)
                         <x-team-card :member="$member" />
                     @endforeach
+                </div>
+
+                <div class="team-section-footer reveal">
+                    <a href="{{ route('team.index') }}" class="btn btn--outline">
+                        Meet Full Team
+                        <x-icon name="arrow-right" size="16" />
+                    </a>
                 </div>
             </div>
         </section>

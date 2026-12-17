@@ -12,7 +12,6 @@ class AboutController extends Controller
         $teamMembers = TeamMember::query()
             ->published()
             ->ordered()
-            ->take(4)
             ->get();
 
         return view('about.index', compact('teamMembers'));

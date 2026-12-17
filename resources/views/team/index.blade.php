@@ -76,7 +76,15 @@
                         cards.forEach(function (card) {
                             var dept = card.getAttribute('data-department') || '';
                             var show = target === 'all' || dept === target;
+                            var wasHidden = card.style.display === 'none';
                             card.style.display = show ? '' : 'none';
+                            if (show && wasHidden && typeof window.gsap !== 'undefined') {
+                                window.gsap.fromTo(
+                                    card,
+                                    { y: 20, opacity: 0, scale: 0.96 },
+                                    { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out', clearProps: 'transform,opacity' }
+                                );
+                            }
                         });
                     });
                 });

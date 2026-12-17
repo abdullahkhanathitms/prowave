@@ -48,7 +48,6 @@ class HomeController extends Controller
             ->published()
             ->featured()
             ->ordered()
-            ->take(4)
             ->get();
 
         return view('home.index', compact(

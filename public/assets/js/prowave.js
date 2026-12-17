@@ -316,8 +316,8 @@
         }
 
         // 2. Smooth card hover animations
-        const cardSelector = '.service-card, .project-card, .project-row, .testimonial-card, .client-card, .client-logo-card, .why-card, .feature-card, .stat-card, .value-card, .process-step, .pillar-item, .faq-item';
-        const cardContainersSelector = '.services-grid, .services-grid-2, .projects-grid, .project-showcase-list, .testimonials-grid, .clients-grid, .clients-logo-grid, .feature-quad, .why-grid, .industries-grid, .process-timeline, .pillar-list, .faq-list';
+        const cardSelector = '.service-card, .project-card, .project-row, .testimonial-card, .client-card, .client-logo-card, .why-card, .feature-card, .stat-card, .value-card, .process-step, .pillar-item, .faq-item, .team-card';
+        const cardContainersSelector = '.services-grid, .services-grid-2, .projects-grid, .project-showcase-list, .testimonials-grid, .clients-grid, .clients-logo-grid, .feature-quad, .why-grid, .industries-grid, .process-timeline, .pillar-list, .faq-list, .team-grid';
         const cards = document.querySelectorAll(cardSelector);
 
         cards.forEach((card) => {
@@ -411,7 +411,7 @@
             revealEls.forEach((el) => el.classList.add('is-visible'));
         }
     } else if ('IntersectionObserver' in window) {
-        const cardFallbackSelector = '.service-card, .project-card, .project-row, .testimonial-card, .client-card, .client-logo-card, .why-card, .feature-card, .stat-card, .value-card, .process-step, .pillar-item, .faq-item';
+        const cardFallbackSelector = '.service-card, .project-card, .project-row, .testimonial-card, .client-card, .client-logo-card, .why-card, .feature-card, .stat-card, .value-card, .process-step, .pillar-item, .faq-item, .team-card';
         const fallbackTargets = new Set([...revealEls, ...document.querySelectorAll(cardFallbackSelector)]);
 
         fallbackTargets.forEach((el) => el.classList.add('reveal'));

@@ -4013,11 +4013,28 @@ body.page-gradient .hero-shell {
    Meet Our Team Module
    ========================================================================== */
 
+.team-showcase-section {
+    position: relative;
+    background:
+        radial-gradient(650px 320px at 12% 15%, rgba(14, 165, 233, 0.08), transparent 65%),
+        radial-gradient(580px 300px at 88% 85%, rgba(132, 204, 22, 0.07), transparent 65%),
+        var(--bg-subtle);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.team-section-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.25rem;
+}
+
 .team-filter-bar {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0.6rem;
-    margin-bottom: 2rem;
+    margin-bottom: 2.25rem;
 }
 
 .team-filter-pill {
@@ -4049,12 +4066,17 @@ body.page-gradient .hero-shell {
 }
 
 .team-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-    gap: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.65rem;
 }
 
 .team-card {
+    position: relative;
+    flex: 1 1 255px;
+    max-width: 315px;
+    width: 100%;
     display: flex;
     flex-direction: column;
     background-color: var(--bg-card);
@@ -4068,10 +4090,25 @@ body.page-gradient .hero-shell {
     transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
 }
 
+.team-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.24) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.team-card:hover::after {
+    transform: translateX(120%);
+}
+
 .team-card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-md);
-    border-color: rgba(14, 165, 233, 0.35);
+    transform: translateY(-7px);
+    box-shadow: 0 22px 46px -16px rgba(14, 165, 233, 0.30), var(--shadow-md);
+    border-color: rgba(14, 165, 233, 0.42);
 }
 
 [data-theme="dark"] .team-card {
@@ -4100,12 +4137,27 @@ body.page-gradient .hero-shell {
 }
 
 .team-card--poster {
+    padding: 0.5rem;
+    align-self: stretch;
+    background: var(--bg-card);
+}
+
+.team-poster-trigger {
+    appearance: none;
+    border: none;
+    background: transparent;
     padding: 0;
-    align-self: start;
+    margin: 0;
+    width: 100%;
+    cursor: pointer;
+    display: block;
+    text-align: left;
 }
 
 .team-poster-media {
+    position: relative;
     width: 100%;
+    border-radius: calc(var(--radius-lg) - 6px);
     overflow: hidden;
     background: var(--bg-subtle);
 }
@@ -4115,6 +4167,110 @@ body.page-gradient .hero-shell {
     height: auto;
     display: block;
     transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.team-poster-zoom {
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.72rem;
+    border-radius: var(--radius-pill);
+    background: rgba(8, 20, 39, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.team-card--poster:hover .team-poster-zoom,
+.team-poster-trigger:focus-visible .team-poster-zoom {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.team-lightbox[hidden] {
+    display: none;
+}
+
+.team-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+}
+
+.team-lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 13, 26, 0.84);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.team-lightbox-dialog {
+    position: relative;
+    z-index: 1;
+    max-width: min(92vw, 680px);
+    max-height: 90vh;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: var(--shadow-lg);
+    animation: teamLightboxPop 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes teamLightboxPop {
+    from {
+        opacity: 0;
+        transform: scale(0.93) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.team-lightbox-img {
+    display: block;
+    max-width: 100%;
+    max-height: 86vh;
+    width: auto;
+    height: auto;
+}
+
+.team-lightbox-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(8, 20, 39, 0.82);
+    color: #ffffff;
+    font-size: 1.5rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background var(--transition-base), transform var(--transition-base);
+}
+
+.team-lightbox-close:hover {
+    background: var(--cyan-600);
+    transform: scale(1.06);
 }
 
 .team-card-avatar {
@@ -4242,8 +4398,12 @@ body.page-gradient .hero-shell {
 
 @media (max-width: 640px) {
     .team-grid {
-        grid-template-columns: 1fr;
         gap: 1.25rem;
+    }
+
+    .team-card {
+        flex: 1 1 100%;
+        max-width: 100%;
     }
 
     .team-card-body {
