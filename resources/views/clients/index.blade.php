@@ -57,10 +57,14 @@
                             </div>
                         @endif
                         <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-inline: 0.25rem;">
-                            <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-primary);">{{ $client->name }}</span>
-                            <span class="badge {{ $client->is_confirmed ? 'badge--lime' : 'badge--neutral' }}">
-                                {{ $client->projects->count() > 0 ? $client->projects->count() . ' Project' . ($client->projects->count() > 1 ? 's' : '') : 'Draft Entry' }}
-                            </span>
+                            <span style="font-size: 0.88rem; font-weight: 700; color: var(--text-primary);">{{ $client->name }}</span>
+                            @if ($client->industry)
+                                <span class="badge {{ $client->is_confirmed ? 'badge--lime' : 'badge--neutral' }}" style="flex-shrink: 0;">
+                                    {{ \Illuminate\Support\Str::limit($client->industry, 18) }}
+                                </span>
+                            @elseif ($client->is_confirmed)
+                                <span class="badge badge--lime" style="flex-shrink: 0;">Client</span>
+                            @endif
                         </div>
                     </button>
                 @endforeach
@@ -72,67 +76,41 @@
                      class="client-detail-drawer"
                      data-client-panel="{{ $client->slug }}"
                      @if (!$loop->first) hidden @endif>
-                    <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.35rem;">
-                        <div>
-                            <div class="project-meta-row" style="margin-bottom: 0.5rem;">
+                    <div class="project-row" style="align-items: center;">
+                        <div class="project-row-media">
+                            <x-device-mockup
+                                :image="$client->logo ?? ''"
+                                :alt="$client->name . ' preview'"
+                                :label="$client->name"
+                            />
+                        </div>
+
+                        <div class="project-row-body">
+                            <div class="project-meta-row" style="margin-bottom: 0.65rem;">
                                 @if ($client->industry)
                                     <span class="badge">{{ $client->industry }}</span>
                                 @endif
-                                @if (!$client->is_confirmed)
-                                    <span class="badge badge--neutral">Editable Client Entry</span>
+                                @if ($client->is_confirmed)
+                                    <span class="badge badge--lime">Client</span>
                                 @endif
                             </div>
-                            <h3 style="font-size: 1.45rem; margin-bottom: 0.35rem;">{{ $client->name }}</h3>
+
+                            <h3 class="project-title">{{ $client->name }}</h3>
+
                             @if ($client->description)
-                                <p style="max-width: 65ch;">{{ $client->description }}</p>
+                                <p class="project-desc">{{ $client->description }}</p>
+                            @endif
+
+                            @if ($client->website_url)
+                                <div class="project-card-footer" style="display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;">
+                                    <a href="{{ $client->website_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
+                                        Visit Website
+                                        <x-icon name="external-link" size="15" />
+                                    </a>
+                                </div>
                             @endif
                         </div>
-
-                        @if ($client->website_url)
-                            <a href="{{ $client->website_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
-                                Visit Website
-                                <x-icon name="external-link" size="15" />
-                            </a>
-                        @endif
                     </div>
-
-                    @if ($client->projects->isNotEmpty())
-                        <h4 style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 1rem;">
-                            Associated Software Projects
-                        </h4>
-                        <div class="project-showcase-list">
-                            @foreach ($client->projects as $project)
-                                <x-project-card
-                                    :project="$project"
-                                    :reversed="$loop->even"
-                                    :image="$client->logo ?? ''"
-                                    ctaLabel="View Project Case Study"
-                                />
-                            @endforeach
-                        </div>
-                    @else
-                        @if ($client->logo)
-                            <div class="project-row" style="align-items: center;">
-                                <div class="project-row-media">
-                                    <x-device-mockup
-                                        :image="$client->logo"
-                                        :alt="$client->name . ' preview'"
-                                        :label="$client->name"
-                                    />
-                                </div>
-                                <div class="project-row-body">
-                                    <h4 style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.5rem;">
-                                        Client Preview
-                                    </h4>
-                                    <p>No published software case study is linked to this client entry yet. Showing the uploaded client preview image.</p>
-                                </div>
-                            </div>
-                        @else
-                            <div style="padding: 1.25rem; border-radius: var(--radius-md); background-color: var(--bg-subtle); border: 1px solid var(--border-subtle);">
-                                <p>No published software case study is linked to this client entry yet.</p>
-                            </div>
-                        @endif
-                    @endif
                 </div>
             @endforeach
         </div>
