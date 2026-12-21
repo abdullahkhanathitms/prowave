@@ -21,6 +21,7 @@ class Client extends Model
         'slug',
         'industry',
         'logo',
+        'image',
         'description',
         'website_url',
         'is_confirmed',

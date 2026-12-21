@@ -72,6 +72,8 @@ class ClientController extends Controller
             'industry' => ['nullable', 'string', 'max:120'],
             'logo' => ['nullable', 'string', 'max:255'],
             'logo_file' => ['nullable', 'image', 'max:4096'],
+            'image' => ['nullable', 'string', 'max:255'],
+            'image_file' => ['nullable', 'image', 'max:4096'],
             'description' => ['nullable', 'string'],
             'website_url' => ['nullable', 'url', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:65535'],
@@ -81,13 +83,14 @@ class ClientController extends Controller
             ? $validated['slug']
             : $validated['name'];
 
-        $existingLogo = $ignoreId ? Client::query()->find($ignoreId)?->logo : null;
+        $existing = $ignoreId ? Client::query()->find($ignoreId) : null;
 
         return [
             'name' => $validated['name'],
             'slug' => $this->uniqueSlug(Client::class, $slugSource, $ignoreId),
             'industry' => $validated['industry'] ?? null,
-            'logo' => $this->resolveImagePath($request, 'logo_file', 'logo', 'clients', $existingLogo),
+            'logo' => $this->resolveImagePath($request, 'logo_file', 'logo', 'clients', $existing?->logo),
+            'image' => $this->resolveImagePath($request, 'image_file', 'image', 'clients', $existing?->image),
             'description' => $validated['description'] ?? null,
             'website_url' => $validated['website_url'] ?? null,
             'is_confirmed' => $request->boolean('is_confirmed'),

@@ -144,11 +144,12 @@
                     <span class="trusted-clients-eyebrow">Trusted Clients &amp; Partners</span>
                 </div>
 
-                <div class="trusted-clients-grid reveal">
+                <div class="trusted-clients-grid">
                     @foreach ($clients as $client)
                         <a href="{{ $client->website_url ?: route('clients.index') . '#client-' . $client->slug }}"
                            @if ($client->website_url) target="_blank" rel="noopener noreferrer" @endif
                            class="trusted-client-tile"
+                           style="--tile-index: {{ $loop->index }};"
                            title="{{ $client->name }}"
                            aria-label="{{ $client->name }}">
                             <img src="{{ asset($client->logo) }}"
@@ -157,13 +158,6 @@
                                  loading="lazy">
                         </a>
                     @endforeach
-                </div>
-
-                <div class="trusted-clients-footer reveal">
-                    <a href="{{ route('clients.index') }}" class="link-arrow">
-                        View All Clients
-                        <x-icon name="arrow-right" size="15" />
-                    </a>
                 </div>
             </div>
         </section>

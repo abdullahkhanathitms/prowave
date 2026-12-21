@@ -36,7 +36,7 @@
                     <span class="section-eyebrow">Client Portfolio</span>
                     <h2 class="section-heading section-heading--wide">Client Organizations &amp; Associated Systems.</h2>
                     <p class="section-lead">
-                        Click a client card to view associated project details and case studies. Logo assets are editable directly via the clients table and <code>public/assets/images/clients/</code>.
+                        Click a client card to view associated project details and case studies. Client pictures and logos are managed from the admin Clients section.
                     </p>
                 </div>
             </div>
@@ -49,8 +49,11 @@
                             data-client-trigger="{{ $client->slug }}"
                             aria-expanded="{{ $loop->first ? 'true' : 'false' }}"
                             aria-controls="client-panel-{{ $client->slug }}">
-                        @if ($client->logo)
-                            <img src="{{ asset($client->logo) }}" alt="{{ $client->name }} logo" class="client-logo-img" loading="lazy">
+                        @php
+                            $clientCardImage = $client->image ?: $client->logo;
+                        @endphp
+                        @if ($clientCardImage)
+                            <img src="{{ asset($clientCardImage) }}" alt="{{ $client->name }} picture" class="client-logo-img" loading="lazy">
                         @else
                             <div class="client-logo-img" style="display: flex; align-items: center; justify-content: center; background: var(--bg-subtle); border: 1px dashed var(--border-strong); color: var(--text-muted); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.04em;">
                                 {{ collect(explode(' ', trim($client->name)))->filter()->take(2)->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))->implode('') }}
@@ -79,7 +82,7 @@
                     <div class="project-row" style="align-items: center;">
                         <div class="project-row-media">
                             <x-device-mockup
-                                :image="$client->logo ?? ''"
+                                :image="$client->image ?: ($client->logo ?? '')"
                                 :alt="$client->name . ' preview'"
                                 :label="$client->name"
                             />

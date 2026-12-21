@@ -97,8 +97,11 @@
                 @if ($project->client)
                     <div class="detail-card reveal">
                         <h2>Client Profile</h2>
-                        @if ($project->client->logo)
-                            <img src="{{ asset($project->client->logo) }}" alt="{{ $project->client->name }} logo" class="client-logo-img" style="margin-bottom: 1rem;">
+                        @php
+                            $clientPicture = $project->client->image ?: $project->client->logo;
+                        @endphp
+                        @if ($clientPicture)
+                            <img src="{{ asset($clientPicture) }}" alt="{{ $project->client->name }} picture" class="client-logo-img" style="margin-bottom: 1rem; object-fit: cover;">
                         @endif
                         <p style="font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem;">{{ $project->client->name }}</p>
                         @if ($project->client->industry)
