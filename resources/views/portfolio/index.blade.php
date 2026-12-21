@@ -52,18 +52,17 @@
             @php
                 $visibleIndex = 0;
             @endphp
-            <div class="project-showcase-list">
+            <div class="project-showcase-list project-showcase-list--grid">
                 @foreach ($projects as $project)
                     @php
                         $hiddenByInitialFilter = $activeCategory !== 'all' && $project->category?->slug !== $activeCategory;
-                        $isReversed = $hiddenByInitialFilter ? false : ($visibleIndex % 2 === 1);
                         if (!$hiddenByInitialFilter) {
                             $visibleIndex++;
                         }
                     @endphp
                     <x-project-card
                         :project="$project"
-                        :reversed="$isReversed"
+                        :reversed="false"
                         :hidden="$hiddenByInitialFilter"
                         headingTag="h2"
                         ctaLabel="View Details"
