@@ -11,7 +11,7 @@
          data-project-category="{{ $project->category?->slug }}">
     <div class="project-row-media">
         <x-device-mockup
-            :image="$image ?: ($project->cover_image ?: $project->client?->logo)"
+            :image="$image !== null ? $image : $project->cover_image"
             :alt="$project->title . ' — ' . ($project->subtitle ?? $project->category?->name)"
             :label="$project->subtitle ?? $project->title"
         />

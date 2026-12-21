@@ -105,7 +105,7 @@
                                 <x-project-card
                                     :project="$project"
                                     :reversed="$loop->even"
-                                    :image="$client->logo ?: $project->cover_image"
+                                    :image="$client->logo ?? ''"
                                     ctaLabel="View Project Case Study"
                                 />
                             @endforeach

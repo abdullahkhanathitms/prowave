@@ -35,7 +35,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
-    <link rel="stylesheet" href="{{ asset('assets/css/prowave.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/prowave.css') }}?v={{ filemtime(public_path('assets/css/prowave.css')) }}">
 </head>
 <body class="page-gradient">
     <x-navbar />
@@ -91,6 +91,6 @@
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-    <script src="{{ asset('assets/js/prowave.js') }}" defer></script>
+    <script src="{{ asset('assets/js/prowave.js') }}?v={{ filemtime(public_path('assets/js/prowave.js')) }}" defer></script>
 </body>
 </html>
