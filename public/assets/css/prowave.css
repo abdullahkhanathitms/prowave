@@ -1931,6 +1931,117 @@ p {
 }
 
 /* ==========================================================================
+   Trusted Clients & Partners Logo Wall (Home Page)
+   ========================================================================== */
+.trusted-clients-section {
+    position: relative;
+    padding-block: 3.75rem 2.75rem;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(238, 243, 249, 0) 100%);
+}
+
+[data-theme="dark"] .trusted-clients-section {
+    background: linear-gradient(180deg, rgba(13, 31, 60, 0.45) 0%, rgba(5, 13, 26, 0) 100%);
+}
+
+.trusted-clients-header {
+    text-align: center;
+    margin-bottom: 2.25rem;
+}
+
+.trusted-clients-eyebrow {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.trusted-clients-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.15rem 1.35rem;
+    max-width: 1120px;
+    margin-inline: auto;
+}
+
+.trusted-client-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 1 196px;
+    height: 92px;
+    padding: 0.9rem 1.45rem;
+    border-radius: 16px;
+    background-color: #ffffff;
+    border: 1px solid rgba(15, 42, 82, 0.08);
+    box-shadow: 0 4px 16px rgba(8, 20, 39, 0.045);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    text-decoration: none;
+}
+
+.trusted-client-tile:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: rgba(14, 165, 233, 0.45);
+    box-shadow: 0 16px 34px -10px rgba(14, 165, 233, 0.22),
+                0 6px 14px -4px rgba(8, 20, 39, 0.08);
+}
+
+[data-theme="dark"] .trusted-client-tile {
+    background-color: rgba(255, 255, 255, 0.96);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .trusted-client-tile:hover {
+    border-color: var(--cyan-400);
+    box-shadow: 0 16px 36px -10px rgba(34, 211, 238, 0.32),
+                0 6px 16px -4px rgba(0, 0, 0, 0.4);
+}
+
+.trusted-client-logo {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trusted-client-tile:hover .trusted-client-logo {
+    transform: scale(1.04);
+}
+
+.trusted-clients-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+@media (max-width: 640px) {
+    .trusted-clients-section {
+        padding-block: 2.75rem 2rem;
+    }
+
+    .trusted-clients-grid {
+        gap: 0.85rem;
+    }
+
+    .trusted-client-tile {
+        flex: 0 1 calc(50% - 0.45rem);
+        height: 78px;
+        padding: 0.7rem 0.95rem;
+        border-radius: 12px;
+    }
+}
+
+/* ==========================================================================
    Clients Logo Grid & Interactive Panel
    ========================================================================== */
 .clients-logo-grid {

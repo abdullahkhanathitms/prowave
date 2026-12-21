@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Client;
 use App\Models\Faq;
 use App\Models\PortfolioProject;
 use App\Models\Service;
@@ -50,12 +51,19 @@ class HomeController extends Controller
             ->ordered()
             ->get();
 
+        $clients = Client::query()
+            ->whereNotNull('logo')
+            ->where('logo', '!=', '')
+            ->ordered()
+            ->get();
+
         return view('home.index', compact(
             'featuredProjects',
             'primaryServices',
             'testimonials',
             'faqs',
             'teamMembers',
+            'clients',
         ));
     }
 }

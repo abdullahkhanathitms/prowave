@@ -136,6 +136,39 @@
 
     <x-wave-divider color="rgba(255, 255, 255, 0.14)" />
 
+    {{-- Trusted Clients & Partners Logo Showcase (managed from Admin → Clients) --}}
+    @if ($clients->isNotEmpty())
+        <section class="trusted-clients-section" aria-label="Trusted Clients and Partners">
+            <div class="container">
+                <div class="trusted-clients-header reveal">
+                    <span class="trusted-clients-eyebrow">Trusted Clients &amp; Partners</span>
+                </div>
+
+                <div class="trusted-clients-grid reveal">
+                    @foreach ($clients as $client)
+                        <a href="{{ $client->website_url ?: route('clients.index') . '#client-' . $client->slug }}"
+                           @if ($client->website_url) target="_blank" rel="noopener noreferrer" @endif
+                           class="trusted-client-tile"
+                           title="{{ $client->name }}"
+                           aria-label="{{ $client->name }}">
+                            <img src="{{ asset($client->logo) }}"
+                                 alt="{{ $client->name }} logo"
+                                 class="trusted-client-logo"
+                                 loading="lazy">
+                        </a>
+                    @endforeach
+                </div>
+
+                <div class="trusted-clients-footer reveal">
+                    <a href="{{ route('clients.index') }}" class="link-arrow">
+                        View All Clients
+                        <x-icon name="arrow-right" size="15" />
+                    </a>
+                </div>
+            </div>
+        </section>
+    @endif
+
     {{-- Trust / Company Introduction --}}
     <section class="section">
         <div class="container split-grid">
