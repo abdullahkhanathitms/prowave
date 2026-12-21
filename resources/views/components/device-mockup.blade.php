@@ -16,7 +16,13 @@
             <span class="mockup-url">{{ $label }}</span>
         </div>
         <div class="mockup-screen">
-            <img src="{{ asset($image) }}" alt="{{ $alt }}" loading="lazy">
+            @if (!empty($image))
+                <img src="{{ asset($image) }}" alt="{{ $alt }}" loading="lazy">
+            @else
+                <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 0.9rem; font-weight: 600;">
+                    {{ $label }}
+                </div>
+            @endif
         </div>
     </div>
     @if ($variant === 'laptop')

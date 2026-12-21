@@ -183,7 +183,29 @@
             clientPanels.forEach((panel) => {
                 const match = panel.getAttribute('data-client-panel') === slug;
                 panel.hidden = !match;
+
+                if (match) {
+                    const panelCards = panel.querySelectorAll('.project-row, .project-card');
+                    panelCards.forEach((card) => {
+                        card.classList.add('is-visible');
+                        if (typeof window.gsap !== 'undefined') {
+                            window.gsap.killTweensOf(card);
+                            window.gsap.fromTo(
+                                card,
+                                { y: 18, opacity: 0 },
+                                { y: 0, opacity: 1, duration: 0.4, ease: 'power2.out', clearProps: 'transform,opacity' }
+                            );
+                        } else {
+                            card.style.opacity = '';
+                            card.style.transform = '';
+                        }
+                    });
+                }
             });
+
+            if (typeof window.ScrollTrigger !== 'undefined') {
+                window.ScrollTrigger.refresh();
+            }
         };
 
         clientTriggers.forEach((btn) => {
@@ -384,7 +406,9 @@
             });
 
             const animatableCards = Array.from(cards).filter(
-                (card) => !card.classList.contains('is-hidden-by-filter') && !card.closest('.services-marquee-track')
+                (card) => !card.classList.contains('is-hidden-by-filter')
+                    && !card.closest('.services-marquee-track')
+                    && !card.closest('[data-client-panel][hidden]')
             );
 
             if (animatableCards.length) {

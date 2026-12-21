@@ -4,13 +4,14 @@
     'headingTag' => 'h3',
     'ctaLabel' => 'View Case Study',
     'hidden' => false,
+    'image' => null,
 ])
 
 <article class="project-row {{ $reversed ? 'project-row--reversed' : '' }} {{ $hidden ? 'is-hidden-by-filter' : '' }}"
          data-project-category="{{ $project->category?->slug }}">
     <div class="project-row-media">
         <x-device-mockup
-            :image="$project->cover_image"
+            :image="$image ?: ($project->cover_image ?: $project->client?->logo)"
             :alt="$project->title . ' — ' . ($project->subtitle ?? $project->category?->name)"
             :label="$project->subtitle ?? $project->title"
         />

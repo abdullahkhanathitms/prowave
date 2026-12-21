@@ -51,6 +51,10 @@
                             aria-controls="client-panel-{{ $client->slug }}">
                         @if ($client->logo)
                             <img src="{{ asset($client->logo) }}" alt="{{ $client->name }} logo" class="client-logo-img" loading="lazy">
+                        @else
+                            <div class="client-logo-img" style="display: flex; align-items: center; justify-content: center; background: var(--bg-subtle); border: 1px dashed var(--border-strong); color: var(--text-muted); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.04em;">
+                                {{ collect(explode(' ', trim($client->name)))->filter()->take(2)->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))->implode('') }}
+                            </div>
                         @endif
                         <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-inline: 0.25rem;">
                             <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-primary);">{{ $client->name }}</span>
@@ -98,13 +102,36 @@
                         </h4>
                         <div class="project-showcase-list">
                             @foreach ($client->projects as $project)
-                                <x-project-card :project="$project" :reversed="$loop->even" ctaLabel="View Project Case Study" />
+                                <x-project-card
+                                    :project="$project"
+                                    :reversed="$loop->even"
+                                    :image="$client->logo ?: $project->cover_image"
+                                    ctaLabel="View Project Case Study"
+                                />
                             @endforeach
                         </div>
                     @else
-                        <div style="padding: 1.25rem; border-radius: var(--radius-md); background-color: var(--bg-subtle); border: 1px solid var(--border-subtle);">
-                            <p>No published software case study is linked to this client entry yet.</p>
-                        </div>
+                        @if ($client->logo)
+                            <div class="project-row" style="align-items: center;">
+                                <div class="project-row-media">
+                                    <x-device-mockup
+                                        :image="$client->logo"
+                                        :alt="$client->name . ' preview'"
+                                        :label="$client->name"
+                                    />
+                                </div>
+                                <div class="project-row-body">
+                                    <h4 style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.5rem;">
+                                        Client Preview
+                                    </h4>
+                                    <p>No published software case study is linked to this client entry yet. Showing the uploaded client preview image.</p>
+                                </div>
+                            </div>
+                        @else
+                            <div style="padding: 1.25rem; border-radius: var(--radius-md); background-color: var(--bg-subtle); border: 1px solid var(--border-subtle);">
+                                <p>No published software case study is linked to this client entry yet.</p>
+                            </div>
+                        @endif
                     @endif
                 </div>
             @endforeach
