@@ -25,6 +25,7 @@
                     image="assets/images/projects/wijdan-erp-dashboard.svg"
                     alt="ProWave Technologies Software Architecture Preview"
                     label="ProWave Engineering · Business Automation"
+                    variant="laptop"
                 />
             </div>
         </div>
@@ -46,7 +47,7 @@
 
             <div class="reveal">
                 <div class="detail-card" style="margin-bottom: 0;">
-                    <h3 style="font-size: 1.2rem; margin-bottom: 1rem;">What Defines Our Engineering Work</h3>
+                    <h3 style="font-size: 1.22rem; margin-bottom: 1rem;">What Defines Our Engineering Work</h3>
                     <ul class="check-list">
                         <li>
                             <span class="check-list-icon"><x-icon name="check-circle" size="18" /></span>
@@ -70,6 +71,8 @@
         </div>
     </section>
 
+    <div class="section-horizon-line" aria-hidden="true"></div>
+
     {{-- 3. Mission & Vision --}}
     <section class="section section-subtle">
         <div class="container">
@@ -78,29 +81,51 @@
                 <h2 class="section-heading section-heading--wide">Our Mission &amp; Vision.</h2>
             </div>
 
-            <div class="grid-2">
-                <article class="detail-card reveal" style="margin-bottom: 0;">
-                    <span class="service-icon-box" style="margin-bottom: 1.15rem;">
-                        <x-icon name="target" size="22" />
-                    </span>
-                    <h2>Our Mission</h2>
-                    <p>
-                        To empower businesses with reliable, custom-engineered software and automation systems that eliminate operational friction, strengthen financial visibility, and support sustainable day-to-day execution.
-                    </p>
+            <div class="grid-2 reveal">
+                <article class="service-card service-card--featured">
+                    <div class="service-card-upper">
+                        <div class="service-card-title-wrap">
+                            <span class="service-badge">Purpose</span>
+                            <h2 class="service-title">
+                                <span class="service-title-lead">Our</span> <span class="service-title-rest">Mission</span>
+                            </h2>
+                        </div>
+                        <span class="service-icon-box" aria-hidden="true">
+                            <x-icon name="target" size="22" />
+                        </span>
+                    </div>
+                    <div class="service-card-horizon" aria-hidden="true"></div>
+                    <div class="service-card-lower">
+                        <p class="service-desc" style="margin-bottom: 0;">
+                            To empower businesses with reliable, custom-engineered software and automation systems that eliminate operational friction, strengthen financial visibility, and support sustainable day-to-day execution.
+                        </p>
+                    </div>
                 </article>
 
-                <article class="detail-card reveal" style="margin-bottom: 0;">
-                    <span class="service-icon-box" style="margin-bottom: 1.15rem;">
-                        <x-icon name="eye" size="22" />
-                    </span>
-                    <h2>Our Vision</h2>
-                    <p>
-                        To be a trusted long-term technology partner for growing enterprises—recognized for engineering clarity, dependable business software, and solutions that turn complex operations into structured digital workflows.
-                    </p>
+                <article class="service-card service-card--featured">
+                    <div class="service-card-upper">
+                        <div class="service-card-title-wrap">
+                            <span class="service-badge">Long-Term Focus</span>
+                            <h2 class="service-title">
+                                <span class="service-title-lead">Our</span> <span class="service-title-rest">Vision</span>
+                            </h2>
+                        </div>
+                        <span class="service-icon-box" aria-hidden="true">
+                            <x-icon name="eye" size="22" />
+                        </span>
+                    </div>
+                    <div class="service-card-horizon" aria-hidden="true"></div>
+                    <div class="service-card-lower">
+                        <p class="service-desc" style="margin-bottom: 0;">
+                            To be a trusted long-term technology partner for growing enterprises—recognized for engineering clarity, dependable business software, and solutions that turn complex operations into structured digital workflows.
+                        </p>
+                    </div>
                 </article>
             </div>
         </div>
     </section>
+
+    <x-wave-divider variant="horizon" />
 
     {{-- 4. Our Core Values --}}
     <section class="section">
@@ -122,7 +147,7 @@
                 ];
             @endphp
 
-            <div class="industries-grid reveal" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+            <div class="industries-grid reveal">
                 @foreach ($values as $value)
                     <article class="feature-card">
                         <span class="feature-card-icon"><x-icon :name="$value['icon']" size="20" /></span>
@@ -134,8 +159,10 @@
         </div>
     </section>
 
+    <x-wave-divider variant="horizon" />
+
     {{-- 5. Why ProWave --}}
-    <section class="section section-subtle">
+    <section class="section section--deep">
         <div class="container">
             <div class="section-header reveal">
                 <div>
@@ -169,8 +196,10 @@
         </div>
     </section>
 
+    <div class="section-horizon-line" aria-hidden="true"></div>
+
     {{-- 6. Our Development Process --}}
-    <section class="section">
+    <section class="section section-subtle">
         <div class="container">
             <div class="section-header section-header--center reveal">
                 <span class="section-eyebrow">Development Process</span>
@@ -188,7 +217,7 @@
                 ];
             @endphp
 
-            <div class="process-timeline reveal">
+            <div class="process-timeline process-timeline--six reveal">
                 @foreach ($aboutSteps as $step)
                     <div class="process-step">
                         <div class="process-node">{{ $step['num'] }}</div>
@@ -201,6 +230,8 @@
             </div>
         </div>
     </section>
+
+    <x-wave-divider variant="horizon" />
 
     {{-- 7. Meet Our Team --}}
     @if ($teamMembers->isNotEmpty())

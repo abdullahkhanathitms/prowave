@@ -1,8 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 110" width="320" height="110" fill="none">
-  <rect x="2" y="2" width="316" height="106" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-  <rect x="20" y="27" width="56" height="56" rx="14" fill="#0D1F3C"/>
-  <circle cx="64" cy="39" r="5" fill="#475569"/>
-  <text x="48" y="62" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF">AM</text>
-  <text x="92" y="51" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#0D1F3C">Al Madina</text>
-  <text x="92" y="73" font-family="Manrope, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#64748B">Logo Placeholder</text>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="320" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1E3D"/>
+      <stop offset="100%" stop-color="#040D1D"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="320" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#84CC16" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="317" height="107" rx="16" fill="url(#bg)" stroke="url(#rim)" stroke-width="1.5"/>
+  <rect x="20" y="27" width="56" height="56" rx="14" fill="#0D274D" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <circle cx="64" cy="39" r="4.5" fill="#38BDF8"/>
+  <text x="48" y="62" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="20" font-weight="800" fill="#F8FAFC">AM</text>
+  <text x="92" y="51" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">Al Madina</text>
+  <text x="92" y="73" font-family="Manrope, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#94A3B8">Commercial Systems</text>
 </svg>

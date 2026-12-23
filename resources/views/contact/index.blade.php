@@ -22,7 +22,7 @@
     <section class="section">
         <div class="container contact-grid">
             {{-- Left Column: Direct Contact Information & Social Links --}}
-            <div>
+            <div class="reveal">
                 <span class="section-eyebrow">Get In Touch</span>
                 <h2 class="section-heading">Speak With Our Engineering Team.</h2>
                 <p style="margin-bottom: 1rem;">
@@ -70,16 +70,16 @@
                         }
                     @endphp
                     <div class="social-row" style="margin-top: 0;">
-                        <a href="https://web.whatsapp.com/send?phone={{ $contactWaDigits }}" class="social-btn" style="background-color: var(--navy-900);" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                        <a href="https://web.whatsapp.com/send?phone={{ $contactWaDigits }}" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
                             <x-icon name="whatsapp" size="18" />
                         </a>
-                        <a href="{{ config('prowave.social.instagram') }}" class="social-btn" style="background-color: var(--navy-900);" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <a href="{{ config('prowave.social.instagram') }}" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                             <x-icon name="instagram" size="18" />
                         </a>
-                        <a href="{{ config('prowave.social.facebook') }}" class="social-btn" style="background-color: var(--navy-900);" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <a href="{{ config('prowave.social.facebook') }}" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                             <x-icon name="facebook" size="18" />
                         </a>
-                        <a href="{{ config('prowave.social.linkedin') }}" class="social-btn" style="background-color: var(--navy-900);" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <a href="{{ config('prowave.social.linkedin') }}" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                             <x-icon name="linkedin" size="18" />
                         </a>
                     </div>
@@ -87,7 +87,7 @@
             </div>
 
             {{-- Right Column: Database-Backed Validated Project Inquiry Form --}}
-            <div class="form-card">
+            <div class="form-card reveal">
                 <div class="form-card-head">
                     <span class="form-card-badge">
                         <span class="form-card-badge-dot" aria-hidden="true"></span>
@@ -101,7 +101,7 @@
 
                 @if (session('inquiry_success'))
                     <div class="alert alert--success" role="status">
-                        <span style="color: var(--lime-600); flex-shrink: 0; margin-top: 2px;">
+                        <span style="color: var(--lime-400); flex-shrink: 0; margin-top: 2px;">
                             <x-icon name="check-circle" size="19" />
                         </span>
                         <span>{{ session('inquiry_success') }}</span>
@@ -265,7 +265,7 @@
                         </div>
 
                         <div class="form-field form-field--full" style="margin-top: 0.35rem;">
-                            <button type="submit" class="btn btn--lg form-submit-btn">
+                            <button type="submit" class="btn btn--primary btn--lg form-submit-btn">
                                 <span>Send Inquiry</span>
                                 <x-icon name="arrow-right" size="18" />
                             </button>

@@ -24,54 +24,72 @@
                     image="assets/images/projects/memon-nimco-erp.svg"
                     alt="ProWave Business Software Solutions Preview"
                     label="ProWave Solutions · Software & Digital Systems"
+                    variant="laptop"
                 />
             </div>
         </div>
     </section>
 
-    @php
-        $allServices = $servicesByCategory->flatten(1)->values();
-        $marqueeHalf = $allServices;
-        if ($allServices->isNotEmpty()) {
-            while ($marqueeHalf->count() < 6) {
-                $marqueeHalf = $marqueeHalf->concat($allServices);
-            }
-        }
-    @endphp
-
-    {{-- Horizontal Marquee of All Services --}}
     <section class="section">
         <div class="container">
-            <div class="section-header reveal">
-                <div>
-                    <span class="section-eyebrow">What We Offer</span>
-                    <h2 class="section-heading section-heading--wide">Explore Our Software &amp; Digital Services.</h2>
-                    <p class="section-lead">
-                        Hover over any service card to pause the marquee and explore its capabilities.
-                    </p>
+            @if ($servicesByCategory->isNotEmpty())
+                <div class="filter-bar" role="group" aria-label="Filter services by discipline">
+                    <button type="button"
+                            class="filter-tab is-active"
+                            data-service-filter="all"
+                            aria-pressed="true">
+                        All Capabilities
+                    </button>
+                    @foreach ($categoryOrder as $categoryName => $categoryDesc)
+                        @if ($servicesByCategory->has($categoryName))
+                            <button type="button"
+                                    class="filter-tab"
+                                    data-service-filter="{{ \Illuminate\Support\Str::slug($categoryName) }}"
+                                    aria-pressed="false">
+                                {{ $categoryName }}
+                            </button>
+                        @endif
+                    @endforeach
                 </div>
-            </div>
-        </div>
 
-        @if ($allServices->isNotEmpty())
-            <div class="services-marquee" aria-label="Services showcase marquee">
-                <div class="services-marquee-track">
-                    @foreach ($marqueeHalf as $service)
-                        <x-service-card :service="$service" ctaLabel="Explore Service" />
-                    @endforeach
-                    @foreach ($marqueeHalf as $service)
-                        <x-service-card :service="$service" ctaLabel="Explore Service" />
-                    @endforeach
-                </div>
-            </div>
-        @else
-            <div class="container">
+                @foreach ($categoryOrder as $categoryName => $categoryDesc)
+                    @if ($servicesByCategory->has($categoryName))
+                        @php
+                            $items = $servicesByCategory->get($categoryName);
+                            $catSlug = \Illuminate\Support\Str::slug($categoryName);
+                        @endphp
+                        <div class="services-category-block reveal" data-service-category-block="{{ $catSlug }}">
+                            <div class="services-category-head">
+                                <div>
+                                    <span class="section-eyebrow">{{ $categoryName }}</span>
+                                    <h2>{{ $categoryName }}</h2>
+                                    <p class="section-lead" style="max-width: 62ch;">{{ $categoryDesc }}</p>
+                                </div>
+                                <a href="{{ route('contact.index') }}" class="btn btn--outline btn--sm">
+                                    Discuss {{ $categoryName }}
+                                    <x-icon name="arrow-right" size="15" />
+                                </a>
+                            </div>
+
+                            <div class="services-grid-2">
+                                @foreach ($items as $service)
+                                    <x-service-card
+                                        :service="$service"
+                                        ctaLabel="Explore Service"
+                                        variant="featured"
+                                    />
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+                @endforeach
+            @else
                 <div class="detail-card" style="text-align: center;">
                     <h3>No Services Published Yet</h3>
                     <p style="margin-top: 0.5rem;">Services added and published from the admin panel will appear here.</p>
                 </div>
-            </div>
-        @endif
+            @endif
+        </div>
     </section>
 
     <x-cta-banner

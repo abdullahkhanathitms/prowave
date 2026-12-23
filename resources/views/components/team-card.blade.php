@@ -21,7 +21,7 @@
         </button>
     </article>
 @else
-    <article class="team-card" data-team-card data-department="{{ strtolower((string) $member->department) }}">
+    <article class="team-card team-card--minimal" data-team-card data-department="{{ strtolower((string) $member->department) }}">
         <div class="team-card-media">
             @if ($member->image_url)
                 <img src="{{ $member->image_url }}"
@@ -49,10 +49,6 @@
                     <h3 class="team-name">{{ $member->name }}</h3>
                 @endif
             </div>
-
-            @if ($member->bio)
-                <p class="team-bio">{{ $member->bio }}</p>
-            @endif
 
             @if (!empty($member->skills))
                 <div class="team-skills" aria-label="Skills">

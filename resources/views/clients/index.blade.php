@@ -24,6 +24,7 @@
                     image="assets/images/projects/clinic-management-dashboard.svg"
                     alt="ProWave Client Software Systems Overview"
                     label="ProWave Client Deployments"
+                    variant="laptop"
                 />
             </div>
         </div>
@@ -36,7 +37,7 @@
                     <span class="section-eyebrow">Client Portfolio</span>
                     <h2 class="section-heading section-heading--wide">Client Organizations &amp; Associated Systems.</h2>
                     <p class="section-lead">
-                        Click a client card to view associated project details and case studies. Client pictures and logos are managed from the admin Clients section.
+                        Click a client card to view details and associated software projects managed through ProWave Technologies.
                     </p>
                 </div>
             </div>
@@ -55,12 +56,12 @@
                         @if ($clientCardImage)
                             <img src="{{ asset($clientCardImage) }}" alt="{{ $client->name }} picture" class="client-logo-img" loading="lazy">
                         @else
-                            <div class="client-logo-img" style="display: flex; align-items: center; justify-content: center; background: var(--bg-subtle); border: 1px dashed var(--border-strong); color: var(--text-muted); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.04em;">
+                            <div class="client-logo-img" style="display: flex; align-items: center; justify-content: center; background: var(--bg-subtle); color: var(--navy-900); font-weight: 800; font-size: 1.25rem; letter-spacing: 0.04em;">
                                 {{ collect(explode(' ', trim($client->name)))->filter()->take(2)->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))->implode('') }}
                             </div>
                         @endif
                         <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-inline: 0.25rem;">
-                            <span style="font-size: 0.88rem; font-weight: 700; color: var(--text-primary);">{{ $client->name }}</span>
+                            <span style="font-size: 0.9rem; font-weight: 700; color: var(--text-primary);">{{ $client->name }}</span>
                             @if ($client->industry)
                                 <span class="badge {{ $client->is_confirmed ? 'badge--lime' : 'badge--neutral' }}" style="flex-shrink: 0;">
                                     {{ \Illuminate\Support\Str::limit($client->industry, 18) }}
@@ -79,7 +80,7 @@
                      class="client-detail-drawer"
                      data-client-panel="{{ $client->slug }}"
                      @if (!$loop->first) hidden @endif>
-                    <div class="project-row" style="align-items: center;">
+                    <div class="project-row project-row--spotlight">
                         <div class="project-row-media">
                             <x-device-mockup
                                 :image="$client->image ?: ($client->logo ?? '')"
@@ -89,7 +90,7 @@
                         </div>
 
                         <div class="project-row-body">
-                            <div class="project-meta-row" style="margin-bottom: 0.65rem;">
+                            <div class="project-meta-row" style="margin-bottom: 0.7rem;">
                                 @if ($client->industry)
                                     <span class="badge">{{ $client->industry }}</span>
                                 @endif
@@ -104,12 +105,30 @@
                                 <p class="project-desc">{{ $client->description }}</p>
                             @endif
 
-                            @if ($client->website_url)
-                                <div class="project-card-footer" style="display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;">
-                                    <a href="{{ $client->website_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
-                                        Visit Website
-                                        <x-icon name="external-link" size="15" />
-                                    </a>
+                            @if ($client->projects->isNotEmpty())
+                                <div class="chip-list">
+                                    @foreach ($client->projects as $associatedProject)
+                                        <a href="{{ route('portfolio.show', $associatedProject->slug) }}" class="tech-chip">
+                                            {{ $associatedProject->title }}
+                                        </a>
+                                    @endforeach
+                                </div>
+                            @endif
+
+                            @if ($client->website_url || $client->projects->isNotEmpty())
+                                <div class="project-card-footer">
+                                    @if ($client->projects->isNotEmpty())
+                                        <a href="{{ route('portfolio.show', $client->projects->first()->slug) }}" class="link-arrow">
+                                            View Case Study
+                                            <x-icon name="arrow-right" size="16" />
+                                        </a>
+                                    @endif
+                                    @if ($client->website_url)
+                                        <a href="{{ $client->website_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
+                                            Visit Website
+                                            <x-icon name="external-link" size="15" />
+                                        </a>
+                                    @endif
                                 </div>
                             @endif
                         </div>

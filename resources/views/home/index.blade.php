@@ -4,166 +4,70 @@
 @section('meta_description', 'ProWave Technologies is a software development company building custom business management systems, ERP platforms, web applications, and digital solutions.')
 
 @section('content')
-    {{-- Hero Banner (Catalis-inspired framed composition) --}}
-    <section class="hero-shell" aria-label="ProWave Technologies Overview">
-        <div class="hero-canvas">
-            <div class="hero-orbits" aria-hidden="true">
-                <span class="hero-orbit hero-orbit--1"></span>
-                <span class="hero-orbit hero-orbit--2"></span>
-                <span class="hero-orbit hero-orbit--3"></span>
-            </div>
+    {{-- 1. Hero / Main Banner --}}
+    <section class="hero-banner" aria-label="ProWave Technologies Overview">
+        <div class="hero-backdrop" aria-hidden="true">
+            <div class="hero-fluted-curtain"></div>
+            <div class="hero-beam hero-beam--left"></div>
+            <div class="hero-beam hero-beam--right"></div>
+            <div class="hero-beam hero-beam--horizon"></div>
+            <div class="hero-vignette"></div>
+        </div>
 
-            <div class="hero-content">
-                <span class="hero-pill">
-                    <span class="hero-pill-dot" aria-hidden="true"></span>
-                    <span>Your Vision. Our Technology.</span>
-                </span>
+        <div class="hero-content">
+            <span class="hero-pill">
+                <span class="hero-pill-dot" aria-hidden="true"></span>
+                <span>Your Vision. Our Technology.</span>
+            </span>
 
-                <h1 class="hero-title">
-                    Technology That Moves Your Business <span class="hero-title-accent">Forward.</span>
-                </h1>
+            <h1 class="hero-title">
+                Technology That Moves Your Business <span class="hero-title-accent">Forward.</span>
+            </h1>
 
-                <p class="hero-subtitle">
-                    We build powerful software, intelligent business management systems and digital experiences that help businesses operate smarter, grow faster and stay ahead.
-                </p>
+            <p class="hero-subtitle">
+                We build intelligent software solutions, custom ERP platforms, web applications, and digital experiences that empower businesses to operate smarter, scale cleanly, and stay ahead.
+            </p>
 
-                <div class="hero-cta-row">
-                    <a href="{{ route('portfolio.index') }}" class="btn btn--white btn--lg">
-                        Explore Our Work
-                        <x-icon name="arrow-right" size="18" />
-                    </a>
-                    <a href="{{ route('contact.index') }}" class="btn btn--ghost-light btn--lg">
-                        Let's Talk
-                    </a>
-                </div>
-            </div>
-
-            {{-- Animated Customer Reviews Marquee --}}
-            @php
-                $heroReviews = [
-                    [
-                        'name' => 'Tariq Mahmood',
-                        'initials' => 'TM',
-                        'role' => 'Managing Director · Al-Madina Traders',
-                        'rating' => '5.0',
-                        'module' => 'Enterprise ERP',
-                        'accent' => 'cyan',
-                        'review' => 'ProWave replaced our manual ledgers with a unified ERP. Daily stock, invoicing, and P&L visibility are now effortless across all branches.',
-                    ],
-                    [
-                        'name' => 'Dr. Ayesha Siddiqui',
-                        'initials' => 'AS',
-                        'role' => 'Medical Director · CarePlus Clinic',
-                        'rating' => '5.0',
-                        'module' => 'Clinic & Stock',
-                        'accent' => 'lime',
-                        'review' => 'Patient queues, prescriptions, and pharmacy batch expiry tracking run smoothly in one place. Our front-desk turnaround time dropped in half.',
-                    ],
-                    [
-                        'name' => 'Bilal Qureshi',
-                        'initials' => 'BQ',
-                        'role' => 'Operations Head · Metro FMCG Distribution',
-                        'rating' => '5.0',
-                        'module' => 'Order Booker',
-                        'accent' => 'cyan',
-                        'review' => 'Our field order bookers sync routes and shop recoveries in real time. Zero missed invoices and complete control over credit limits.',
-                    ],
-                    [
-                        'name' => 'Usman Farooq',
-                        'initials' => 'UF',
-                        'role' => 'Founder · BakeHouse & Mart',
-                        'rating' => '4.9',
-                        'module' => 'POS & Inventory',
-                        'accent' => 'amber',
-                        'review' => 'Fast billing at the counter even during peak hours, with automatic raw-material deduction and clear daily profit reports.',
-                    ],
-                    [
-                        'name' => 'Sanaullah Khan',
-                        'initials' => 'SK',
-                        'role' => 'Finance Lead · Horizon Logistics',
-                        'rating' => '5.0',
-                        'module' => 'HR & Payroll',
-                        'accent' => 'lime',
-                        'review' => 'Attendance, shift allowances, and monthly payroll used to take days. Now everything reconciles accurately in just a few clicks.',
-                    ],
-                    [
-                        'name' => 'Hina Raza',
-                        'initials' => 'HR',
-                        'role' => 'CEO · Vertex Retail Group',
-                        'rating' => '5.0',
-                        'module' => 'Custom Web App',
-                        'accent' => 'cyan',
-                        'review' => 'Their engineering team understood our exact workflow from day one. Reliable post-launch support and rock-solid system performance.',
-                    ],
-                ];
-            @endphp
-
-            <div class="hero-reviews-band" aria-label="Customer Reviews">
-                <div class="hero-reviews-marquee">
-                    <div class="hero-reviews-track">
-                        @for ($loopPass = 0; $loopPass < 2; $loopPass++)
-                            @foreach ($heroReviews as $review)
-                                <article class="hero-review-card hero-review-card--{{ $review['accent'] }}" @if ($loopPass === 1) aria-hidden="true" @endif>
-                                    <div class="hero-review-card-top">
-                                        <div class="hero-review-author-wrap">
-                                            <span class="hero-review-avatar">{{ $review['initials'] }}</span>
-                                            <div class="hero-review-author-info">
-                                                <div class="hero-review-name">
-                                                    <span>{{ $review['name'] }}</span>
-                                                    <span class="hero-review-verified" title="Verified Client">
-                                                        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                                                    </span>
-                                                </div>
-                                                <div class="hero-review-role">{{ $review['role'] }}</div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <p class="hero-review-text">“{{ $review['review'] }}”</p>
-
-                                    <div class="hero-review-footer">
-                                        <span class="hero-review-module">{{ $review['module'] }}</span>
-                                        <span class="hero-review-quote-mark" aria-hidden="true">”</span>
-                                    </div>
-                                </article>
-                            @endforeach
-                        @endfor
-                    </div>
-                </div>
+            <div class="hero-cta-row">
+                <a href="{{ route('contact.index') }}" class="btn btn--primary btn--lg">
+                    Let's Discuss Your Project
+                    <x-icon name="arrow-right" size="18" />
+                </a>
+                <a href="{{ route('portfolio.index') }}" class="btn btn--glass btn--lg">
+                    Explore Our Work
+                </a>
             </div>
         </div>
     </section>
 
-    <x-wave-divider color="rgba(255, 255, 255, 0.14)" />
-
-    {{-- Trusted Clients & Partners Logo Showcase (managed from Admin → Clients) --}}
-    @if ($clients->isNotEmpty())
-        <section class="trusted-clients-section" aria-label="Trusted Clients and Partners">
-            <div class="container">
-                <div class="trusted-clients-header reveal">
-                    <span class="trusted-clients-eyebrow">Trusted Clients &amp; Partners</span>
-                </div>
-
-                <div class="trusted-clients-grid">
-                    @foreach ($clients as $client)
-                        <a href="{{ $client->website_url ?: route('clients.index') . '#client-' . $client->slug }}"
-                           @if ($client->website_url) target="_blank" rel="noopener noreferrer" @endif
-                           class="trusted-client-tile"
-                           style="--tile-index: {{ $loop->index }};"
-                           title="{{ $client->name }}"
-                           aria-label="{{ $client->name }}">
-                            <img src="{{ asset($client->logo) }}"
-                                 alt="{{ $client->name }} logo"
-                                 class="trusted-client-logo"
-                                 loading="lazy">
-                        </a>
+    {{-- Seamlessly Merged Angled Capability Ticker --}}
+    @php
+        $tickerItems = [
+            'Custom Software Engineering',
+            'ERP & Business Systems',
+            'Web Applications',
+            'Mobile App Development',
+            'Business Automation',
+            'Scalable Architecture',
+            'Reliable Support',
+        ];
+    @endphp
+    <div class="brand-ticker-wrap" aria-label="ProWave Core Engineering Capabilities">
+        <div class="brand-ticker-band">
+            <div class="brand-ticker-track">
+                @for ($pass = 0; $pass < 2; $pass++)
+                    @foreach ($tickerItems as $item)
+                        <span class="brand-ticker-item" @if ($pass === 1) aria-hidden="true" @endif>
+                            <span>{{ $item }}</span>
+                            <span class="brand-ticker-star" aria-hidden="true">&#10022;</span>
+                        </span>
                     @endforeach
-                </div>
+                @endfor
             </div>
-        </section>
-    @endif
+        </div>
+    </div>
 
-    {{-- Trust / Company Introduction --}}
+    {{-- 2. About / Company Introduction --}}
     <section class="section">
         <div class="container split-grid">
             <div class="reveal">
@@ -210,9 +114,9 @@
         </div>
     </section>
 
-    <x-wave-divider color="rgba(14, 165, 233, 0.14)" />
+    <div class="section-horizon-line" aria-hidden="true"></div>
 
-    {{-- Services Overview (Consistent 2x2 Grid — 4 Core Cards) --}}
+    {{-- 3. Core Services Overview (4 Main Services in Strict 2x2 Grid) --}}
     <section class="section section-subtle">
         <div class="container">
             <div class="section-header reveal">
@@ -220,7 +124,7 @@
                     <span class="section-eyebrow">What We Build</span>
                     <h2 class="section-heading section-heading--wide">Technology Solutions Built Around Your Business.</h2>
                     <p class="section-lead">
-                        Software engineering sits at the core of everything we deliver—building dependable business systems, web applications, and mobile tools.
+                        Software engineering sits at the core of everything we deliver—building dependable business systems, web applications, mobile tools, and digital experiences.
                     </p>
                 </div>
                 <a href="{{ route('services.index') }}" class="btn btn--outline">
@@ -229,22 +133,17 @@
                 </a>
             </div>
 
-            <div class="services-marquee" aria-label="Our Services">
-                <div class="services-marquee-track">
-                    @foreach ($primaryServices as $service)
-                        <x-service-card :service="$service" />
-                    @endforeach
-                    @foreach ($primaryServices as $service)
-                        <x-service-card :service="$service" />
-                    @endforeach
-                </div>
+            <div class="services-grid-2 reveal">
+                @foreach ($primaryServices->take(4) as $service)
+                    <x-service-card :service="$service" variant="featured" />
+                @endforeach
             </div>
         </div>
     </section>
 
-    <x-wave-divider color="rgba(99, 102, 241, 0.12)" />
+    <div class="section-horizon-line" aria-hidden="true"></div>
 
-    {{-- Featured Software Projects (Alternating Image & Content Rows) --}}
+    {{-- 4. Featured Software Projects (Highest Priority Asymmetrical Showcases) --}}
     <section class="section">
         <div class="container">
             <div class="section-header reveal">
@@ -252,7 +151,7 @@
                     <span class="section-eyebrow">Featured Work</span>
                     <h2 class="section-heading section-heading--wide">Software That Solves Real Business Challenges.</h2>
                     <p class="section-lead">
-                        Explore the digital solutions we've developed to simplify operations, improve productivity and support business growth.
+                        Explore the digital solutions we've developed to simplify operations, improve productivity, and support business growth.
                     </p>
                 </div>
                 <a href="{{ route('portfolio.index') }}" class="btn btn--outline">
@@ -265,7 +164,9 @@
                 @foreach ($featuredProjects as $project)
                     <x-project-card
                         :project="$project"
+                        :spotlight="$loop->first"
                         :reversed="$loop->even"
+                        :indexLabel="str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT)"
                         ctaLabel="View Case Study"
                     />
                 @endforeach
@@ -273,139 +174,111 @@
         </div>
     </section>
 
-    {{-- Why Choose ProWave --}}
-    <section class="section section-subtle">
+    <div class="section-horizon-line" aria-hidden="true"></div>
+
+    {{-- 5. Why Choose ProWave --}}
+    <section class="section section--deep">
         <div class="container">
             <div class="section-header section-header--center reveal">
                 <span class="section-eyebrow">Why Choose ProWave</span>
                 <h2 class="section-heading section-heading--wide">More Than Development. We Build Solutions That Work.</h2>
                 <p class="section-lead">
-                    Great software is measured by how reliably it simplifies daily work for your staff and gives leadership clear visibility.
+                    Great software is measured by how reliably it simplifies daily work for your staff and gives leadership clear operational visibility.
                 </p>
             </div>
 
             <div class="feature-quad reveal">
                 <article class="feature-card">
                     <span class="feature-card-icon"><x-icon name="target" size="22" /></span>
-                    <h3>Business-Focused Development</h3>
-                    <p>Every feature is designed around practical operational workflows, financial accuracy, and staff usability—not unnecessary complexity.</p>
+                    <h3>Business-Focused Solutions</h3>
+                    <p>Every module is designed around practical operational workflows, financial accuracy, and staff usability rather than unnecessary complexity.</p>
                 </article>
                 <article class="feature-card">
                     <span class="feature-card-icon"><x-icon name="code-2" size="22" /></span>
-                    <h3>Custom-Built Solutions</h3>
-                    <p>We engineer tailored systems that match your industry rules, reporting formats, and approval structures instead of forcing rigid templates.</p>
+                    <h3>User-Friendly &amp; Custom-Built</h3>
+                    <p>We craft intuitive, tailored software matching your industry rules, reporting formats, and approval flows instead of forcing rigid templates.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-card-icon"><x-icon name="layers" size="22" /></span>
+                    <h3>Scalable Architecture</h3>
+                    <p>Structured relational databases and clean engineering designed to handle growing branches, SKU catalogs, and user roles smoothly.</p>
                 </article>
                 <article class="feature-card">
                     <span class="feature-card-icon"><x-icon name="headphones" size="22" /></span>
-                    <h3>Reliable Technical Support</h3>
-                    <p>From onboarding and data structure to ongoing updates and issue resolution, our engineering team stays available after launch.</p>
+                    <h3>Collaboration &amp; Ongoing Support</h3>
+                    <p>We collaborate closely from discovery through deployment and remain available for maintenance, updates, and long-term guidance.</p>
                 </article>
-                <article class="feature-card">
-                    <span class="feature-card-icon"><x-icon name="shield-check" size="22" /></span>
-                    <h3>Long-Term Client Partnerships</h3>
-                    <p>We work as a dependable technology partner, continuously enhancing your software as your branches, teams, and product lines expand.</p>
-                </article>
-            </div>
-
-            {{-- Relocated Multi-Panel Software Interface Showcase --}}
-            <div class="platform-showcase-frame reveal" aria-hidden="true">
-                <div class="hero-showcase">
-                    {{-- Left Tilted Panel: Distribution Order Booking --}}
-                    <div class="hero-panel hero-panel--left">
-                        <div class="hero-panel-bar">
-                            <span class="hero-panel-dots"><span></span><span></span><span></span></span>
-                            <span class="hero-panel-tag">Order Booker</span>
-                        </div>
-                        <div class="hero-panel-body">
-                            <div class="hero-ui-title">Route &amp; Recovery</div>
-                            <div class="hero-ui-sub">Distributor &amp; shop balances</div>
-                            <div class="hero-ui-rows">
-                                <div class="hero-ui-row">
-                                    <span>Zone North-A</span>
-                                    <span class="status-pill status-pill--lime">Synced</span>
-                                </div>
-                                <div class="hero-ui-row">
-                                    <span>Shop Ledgers</span>
-                                    <span class="status-pill">Active</span>
-                                </div>
-                                <div class="hero-ui-row">
-                                    <span>Recovery Queue</span>
-                                    <span class="status-pill status-pill--lime">Updated</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- Center Primary Panel: Enterprise ERP Control --}}
-                    <div class="hero-panel hero-panel--center">
-                        <div class="hero-panel-bar">
-                            <span class="hero-panel-dots"><span></span><span></span><span></span></span>
-                            <span class="hero-panel-tag">ProWave Business Management Suite</span>
-                        </div>
-                        <div class="hero-panel-body">
-                            <div class="hero-ui-title">Enterprise Operations Overview</div>
-                            <div class="hero-ui-sub">Inventory, invoicing, payroll &amp; financial ledgers unified in one system</div>
-
-                            <div class="hero-ui-grid">
-                                <div class="hero-ui-tile">
-                                    <div class="hero-ui-tile-label">ERP Core</div>
-                                    <div class="hero-ui-tile-val">Accounts &amp; P&amp;L</div>
-                                </div>
-                                <div class="hero-ui-tile">
-                                    <div class="hero-ui-tile-label">Stock Control</div>
-                                    <div class="hero-ui-tile-val">Multi-Warehouse</div>
-                                </div>
-                                <div class="hero-ui-tile">
-                                    <div class="hero-ui-tile-label">Workforce</div>
-                                    <div class="hero-ui-tile-val">HR &amp; Payroll</div>
-                                </div>
-                            </div>
-
-                            <div class="hero-bars">
-                                <span class="hero-bar hero-bar--navy" style="height: 46%;"></span>
-                                <span class="hero-bar" style="height: 64%;"></span>
-                                <span class="hero-bar hero-bar--navy" style="height: 55%;"></span>
-                                <span class="hero-bar" style="height: 78%;"></span>
-                                <span class="hero-bar hero-bar--navy" style="height: 70%;"></span>
-                                <span class="hero-bar hero-bar--lime" style="height: 92%;"></span>
-                                <span class="hero-bar" style="height: 84%;"></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- Right Tilted Panel: Clinic & Inventory Control --}}
-                    <div class="hero-panel hero-panel--right">
-                        <div class="hero-panel-bar">
-                            <span class="hero-panel-dots"><span></span><span></span><span></span></span>
-                            <span class="hero-panel-tag">Clinic &amp; Stock</span>
-                        </div>
-                        <div class="hero-panel-body">
-                            <div class="hero-ui-title">Workflow Queue</div>
-                            <div class="hero-ui-sub">Patient visits &amp; pharmacy stock</div>
-                            <div class="hero-ui-rows">
-                                <div class="hero-ui-row">
-                                    <span>Patient Records</span>
-                                    <span class="status-pill">Indexed</span>
-                                </div>
-                                <div class="hero-ui-row">
-                                    <span>Batch &amp; Expiry</span>
-                                    <span class="status-pill status-pill--lime">Verified</span>
-                                </div>
-                                <div class="hero-ui-row">
-                                    <span>Purchase Reports</span>
-                                    <span class="status-pill">Ready</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
 
-    {{-- Meet Our Team --}}
+    {{-- 6. Trusted Clients & Partners (Redesigned Liquid Glass Partner Cards — Shifted Lower) --}}
+    @if ($clients->isNotEmpty())
+        <div class="section-horizon-line" aria-hidden="true"></div>
+
+        <section class="section trusted-clients-section" aria-label="Trusted Clients and Partners">
+            <div class="container">
+                <div class="section-header section-header--center reveal">
+                    <span class="section-eyebrow">Trusted Clients &amp; Partners</span>
+                    <h2 class="section-heading section-heading--wide">Businesses Growing With ProWave Systems.</h2>
+                    <p class="section-lead">
+                        Partnering with ambitious commercial enterprises, retail brands, distributors, and clinics.
+                    </p>
+                </div>
+
+                <div class="trusted-glass-grid reveal">
+                    @foreach ($clients as $client)
+                        @php
+                            $clientLogoPath = $client->logo ?: $client->image;
+                            $isCustomLogo = $clientLogoPath && !\Illuminate\Support\Str::startsWith($clientLogoPath, 'assets/images/clients/');
+                            $clientInitials = collect(explode(' ', trim((string) $client->name)))
+                                ->filter()
+                                ->take(2)
+                                ->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))
+                                ->implode('') ?: 'PW';
+                        @endphp
+                        <a href="{{ $client->website_url ?: route('clients.index') . '#client-' . $client->slug }}"
+                           @if ($client->website_url) target="_blank" rel="noopener noreferrer" @endif
+                           class="trusted-glass-card"
+                           title="{{ $client->name }}"
+                           aria-label="{{ $client->name }}">
+                            <div class="trusted-glass-top">
+                                @if ($isCustomLogo)
+                                    <span class="trusted-glass-logo-box">
+                                        <img src="{{ asset($clientLogoPath) }}"
+                                             alt="{{ $client->name }} logo"
+                                             class="trusted-glass-logo-img"
+                                             loading="lazy">
+                                    </span>
+                                @else
+                                    <span class="trusted-glass-monogram" aria-hidden="true">
+                                        <span>{{ $clientInitials }}</span>
+                                    </span>
+                                @endif
+
+                                <span class="trusted-glass-arrow" aria-hidden="true">
+                                    <x-icon name="arrow-right" size="15" />
+                                </span>
+                            </div>
+
+                            <div class="trusted-glass-meta">
+                                <h3 class="trusted-glass-name">{{ $client->name }}</h3>
+                                @if ($client->industry)
+                                    <p class="trusted-glass-industry">{{ $client->industry }}</p>
+                                @endif
+                            </div>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- 7. Meet Our Team (Minimal Cards: Titles & Tags Only) --}}
     @if ($teamMembers->isNotEmpty())
-        <section class="section team-showcase-section">
+        <div class="section-horizon-line" aria-hidden="true"></div>
+
+        <section class="section section-subtle team-showcase-section">
             <div class="container">
                 <div class="section-header section-header--center reveal">
                     <span class="section-eyebrow">Meet Our Team</span>
@@ -431,7 +304,9 @@
         </section>
     @endif
 
-    {{-- Testimonials (Editable Placeholders) --}}
+    <div class="section-horizon-line" aria-hidden="true"></div>
+
+    {{-- 8. Testimonials Carousel With Dots --}}
     <section class="section">
         <div class="container">
             <div class="section-header section-header--center reveal">
@@ -442,30 +317,50 @@
                 </p>
             </div>
 
-            <div class="testimonials-grid reveal">
-                @foreach ($testimonials as $testimonial)
-                    <article class="testimonial-card">
-                        <div>
-                            <div class="testimonial-head" style="margin-bottom: 1.15rem;">
-                                <span class="testimonial-quote-icon">
-                                    <x-icon name="quote" size="18" />
-                                </span>
-                                <span class="badge badge--neutral">{{ $testimonial['tag'] }}</span>
-                            </div>
-                            <p class="testimonial-quote">{{ $testimonial['quote'] }}</p>
-                        </div>
+            <div class="testimonials-carousel reveal" data-testimonial-carousel>
+                <div class="testimonials-viewport">
+                    <div class="testimonials-track" data-carousel-track>
+                        @foreach ($testimonials as $testimonial)
+                            <article class="testimonial-card testimonial-slide" data-carousel-slide>
+                                <div>
+                                    <div class="testimonial-head">
+                                        <span class="testimonial-quote-icon">
+                                            <x-icon name="quote" size="18" />
+                                        </span>
+                                        @if (!empty($testimonial['tag']))
+                                            <span class="badge badge--neutral">{{ $testimonial['tag'] }}</span>
+                                        @endif
+                                    </div>
+                                    <p class="testimonial-quote">{{ $testimonial['quote'] }}</p>
+                                </div>
 
-                        <div class="testimonial-footer">
-                            <span class="testimonial-author">{{ $testimonial['author'] }}</span>
-                            <span class="testimonial-org">{{ $testimonial['organization'] }}</span>
-                        </div>
-                    </article>
-                @endforeach
+                                <div class="testimonial-footer">
+                                    <span class="testimonial-author">{{ $testimonial['author'] }}</span>
+                                    @if (!empty($testimonial['organization']))
+                                        <span class="testimonial-org">{{ $testimonial['organization'] }}</span>
+                                    @endif
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                </div>
+
+                <div class="carousel-controls">
+                    <button type="button" class="carousel-nav-btn" data-carousel-prev aria-label="Previous testimonial">
+                        <x-icon name="arrow-right" size="16" />
+                    </button>
+                    <div class="carousel-dots" data-carousel-dots role="tablist" aria-label="Testimonials slides"></div>
+                    <button type="button" class="carousel-nav-btn" data-carousel-next aria-label="Next testimonial">
+                        <x-icon name="arrow-right" size="16" />
+                    </button>
+                </div>
             </div>
         </div>
     </section>
 
-    {{-- Frequently Asked Questions --}}
+    <div class="section-horizon-line" aria-hidden="true"></div>
+
+    {{-- 9. Frequently Asked Questions (Single Column & Expanded Readability) --}}
     <section class="section section-subtle">
         <div class="container">
             <div class="section-header section-header--center reveal">
@@ -476,7 +371,7 @@
                 </p>
             </div>
 
-            <div class="faq-list reveal" data-faq-accordion>
+            <div class="faq-list faq-list--single reveal" data-faq-accordion>
                 @foreach ($faqs as $faq)
                     <div class="faq-item {{ $loop->first ? 'is-open' : '' }}" data-faq-item>
                         <button type="button"
@@ -486,7 +381,7 @@
                                 aria-controls="faq-answer-{{ $loop->iteration }}">
                             <span>{{ $faq['question'] }}</span>
                             <span class="faq-chevron" aria-hidden="true">
-                                <x-icon name="chevron-down" size="18" />
+                                <x-icon name="chevron-down" size="20" />
                             </span>
                         </button>
                         <div id="faq-answer-{{ $loop->iteration }}" class="faq-panel" data-faq-panel>
@@ -500,8 +395,6 @@
         </div>
     </section>
 
-    <x-wave-divider color="rgba(99, 102, 241, 0.12)" />
-
-    {{-- Let's Work Together CTA Section --}}
+    {{-- 10. Final CTA Section --}}
     <x-cta-banner />
 @endsection

@@ -5,11 +5,11 @@
     'buttonHref' => null,
 ])
 
-<section class="section">
+<section class="cta-section">
     <div class="container">
         <div class="cta-banner reveal">
             <div>
-                <span class="section-eyebrow" style="color: var(--cyan-400);">Let's Work Together</span>
+                <span class="section-eyebrow">Let's Work Together</span>
                 <h2>{{ $heading }}</h2>
                 <p>{{ $description }}</p>
             </div>

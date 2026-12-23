@@ -56,7 +56,7 @@
         </div>
     </section>
 
-    <x-wave-divider color="rgba(99, 102, 241, 0.12)" />
+    <div class="section-horizon-line" aria-hidden="true"></div>
 
     <x-cta-banner />
 

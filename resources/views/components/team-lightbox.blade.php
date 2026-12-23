@@ -4,12 +4,13 @@
         <button type="button" class="team-lightbox-close" data-team-lightbox-close aria-label="Close preview">
             &times;
         </button>
-        <img id="teamLightboxImg" src="" alt="Team Member" class="team-lightbox-img">
+        <img id="teamLightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Team Member" class="team-lightbox-img">
     </div>
 </div>
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        var emptyPixel = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
         var modal = document.getElementById('teamLightboxModal');
         var modalImg = document.getElementById('teamLightboxImg');
         if (!modal || !modalImg) return;
@@ -25,7 +26,7 @@
         function closeLightbox() {
             modal.hidden = true;
             modal.setAttribute('aria-hidden', 'true');
-            modalImg.src = '';
+            modalImg.src = emptyPixel;
             document.body.style.overflow = '';
         }
 

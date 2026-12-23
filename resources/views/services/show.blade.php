@@ -21,12 +21,12 @@
                     {{ $service->full_description }}
                 </p>
 
-                <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                <div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
                     <a href="{{ route('contact.index') }}?service={{ urlencode($service->title) }}" class="btn btn--primary">
                         Request This Service
                         <x-icon name="arrow-right" size="17" />
                     </a>
-                    <a href="{{ route('portfolio.index') }}" class="btn btn--outline">
+                    <a href="{{ route('portfolio.index') }}" class="btn btn--glass">
                         Explore Our Work
                     </a>
                 </div>
@@ -52,7 +52,7 @@
                         <ul class="check-list">
                             @foreach ($service->business_challenges as $challenge)
                                 <li>
-                                    <span class="check-list-icon" style="color: var(--cyan-500);">
+                                    <span class="check-list-icon" style="color: var(--sky-400);">
                                         <x-icon name="alert-circle" size="18" />
                                     </span>
                                     <span>{{ $challenge }}</span>
@@ -120,9 +120,9 @@
                     </div>
                 @endif
 
-                <div class="detail-card reveal" style="background-color: var(--navy-900); color: #ffffff; border-color: rgba(34, 211, 238, 0.25);">
-                    <h2 style="color: #ffffff;">Start With a Free Consultation</h2>
-                    <p style="color: #cbd5e1; margin-bottom: 1.35rem;">
+                <div class="detail-card detail-card--dark reveal">
+                    <h2>Start With a Free Consultation</h2>
+                    <p style="margin-bottom: 1.35rem;">
                         Share your requirements for {{ strtolower($service->title) }} and receive a clear implementation plan.
                     </p>
                     <a href="{{ route('contact.index') }}?service={{ urlencode($service->title) }}" class="btn btn--accent" style="width: 100%;">
@@ -135,6 +135,8 @@
     </section>
 
     @if ($relatedProjects->isNotEmpty())
+        <div class="section-horizon-line" aria-hidden="true"></div>
+
         <section class="section section-subtle">
             <div class="container">
                 <div class="section-header reveal">
@@ -150,7 +152,11 @@
 
                 <div class="project-showcase-list reveal">
                     @foreach ($relatedProjects as $project)
-                        <x-project-card :project="$project" :reversed="$loop->even" />
+                        <x-project-card
+                            :project="$project"
+                            :reversed="$loop->even"
+                            :indexLabel="str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT)"
+                        />
                     @endforeach
                 </div>
             </div>

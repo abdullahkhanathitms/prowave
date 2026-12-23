@@ -24,6 +24,7 @@
                     image="assets/images/projects/hilal-foods-dashboard.svg"
                     alt="ProWave Portfolio Dashboard Showcase"
                     label="ProWave Case Studies · Dynamic Software Showcase"
+                    variant="laptop"
                 />
             </div>
         </div>
@@ -56,16 +57,20 @@
                 @foreach ($projects as $project)
                     @php
                         $hiddenByInitialFilter = $activeCategory !== 'all' && $project->category?->slug !== $activeCategory;
+                        $isSpotlight = false;
                         if (!$hiddenByInitialFilter) {
                             $visibleIndex++;
+                            $isSpotlight = $visibleIndex === 1;
                         }
                     @endphp
                     <x-project-card
                         :project="$project"
+                        :spotlight="$isSpotlight"
                         :reversed="false"
                         :hidden="$hiddenByInitialFilter"
+                        :indexLabel="str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT)"
                         headingTag="h2"
-                        ctaLabel="View Details"
+                        ctaLabel="View Case Study"
                     />
                 @endforeach
             </div>

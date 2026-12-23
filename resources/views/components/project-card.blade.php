@@ -1,23 +1,36 @@
 @props([
     'project',
     'reversed' => false,
+    'spotlight' => false,
+    'indexLabel' => null,
     'headingTag' => 'h3',
     'ctaLabel' => 'View Case Study',
     'hidden' => false,
     'image' => null,
 ])
 
-<article class="project-row {{ $reversed ? 'project-row--reversed' : '' }} {{ $hidden ? 'is-hidden-by-filter' : '' }}"
+@php
+    $mediaImage = $image !== null ? $image : $project->cover_image;
+    $techStack = !empty($project->technology_stack) ? $project->technology_stack : [];
+    $features = !empty($project->features) ? $project->features : [];
+@endphp
+
+<article class="project-row {{ $spotlight ? 'project-row--spotlight' : '' }} {{ $reversed ? 'project-row--reversed' : '' }} {{ $hidden ? 'is-hidden-by-filter' : '' }}"
          data-project-category="{{ $project->category?->slug }}">
     <div class="project-row-media">
         <x-device-mockup
-            :image="$image !== null ? $image : $project->cover_image"
+            :image="$mediaImage"
             :alt="$project->title . ' — ' . ($project->subtitle ?? $project->category?->name)"
             :label="$project->subtitle ?? $project->title"
+            :variant="$spotlight ? 'laptop' : 'browser'"
         />
     </div>
 
     <div class="project-row-body">
+        @if ($indexLabel)
+            <span class="project-index-tag">Case Study {{ $indexLabel }}</span>
+        @endif
+
         <div class="project-meta-row">
             @if ($project->category)
                 <span class="badge">{{ $project->category->name }}</span>
@@ -28,7 +41,7 @@
                 <span class="badge badge--lime">{{ $project->client->name }}</span>
             @endif
             @if ($project->project_url)
-                <span class="badge badge--live">● Live</span>
+                <span class="badge badge--live">Live</span>
             @endif
         </div>
 
@@ -39,15 +52,23 @@
 
         <p class="project-desc">{{ $project->short_description }}</p>
 
-        @if (!empty($project->features))
+        @if (!empty($techStack))
+            <div class="tech-stack-row" aria-label="Technology stack">
+                @foreach (array_slice($techStack, 0, 5) as $tech)
+                    <span class="tech-chip">{{ $tech }}</span>
+                @endforeach
+            </div>
+        @endif
+
+        @if (!empty($features))
             <div class="chip-list">
-                @foreach (array_slice($project->features, 0, 5) as $feature)
+                @foreach (array_slice($features, 0, 4) as $feature)
                     <span class="chip">{{ $feature }}</span>
                 @endforeach
             </div>
         @endif
 
-        <div class="project-card-footer" style="display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;">
+        <div class="project-card-footer">
             <a href="{{ route('portfolio.show', $project->slug) }}" class="link-arrow">
                 {{ $ctaLabel }}
                 <x-icon name="arrow-right" size="16" />

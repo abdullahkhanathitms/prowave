@@ -29,7 +29,7 @@
 
                 <h1 class="page-hero-title">{{ $project->title }}</h1>
                 @if ($project->subtitle)
-                    <p style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--cyan-600); margin-bottom: 0.85rem;">
+                    <p style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--sky-300); margin-bottom: 0.85rem;">
                         {{ $project->subtitle }}
                     </p>
                 @endif
@@ -37,20 +37,20 @@
                     {{ $project->short_description }}
                 </p>
 
-                <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                <div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
                     <a href="{{ route('contact.index') }}" class="btn btn--primary">
                         Build a Similar Solution
                         <x-icon name="arrow-right" size="17" />
                     </a>
                     @if ($project->project_url)
                         <button type="button"
-                                class="btn btn--outline"
+                                class="btn btn--glass"
                                 data-live-preview="{{ $project->project_url }}"
                                 data-live-title="{{ $project->title }}">
                             <x-icon name="eye" size="16" />
                             Live Preview
                         </button>
-                        <a href="{{ $project->project_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+                        <a href="{{ $project->project_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--glass">
                             Visit Live Project
                             <x-icon name="external-link" size="16" />
                         </a>
@@ -69,7 +69,7 @@
         </div>
     </section>
 
-    {{-- 2–5. Overview, Challenge, Solution & Key Features --}}
+    {{-- 2-5. Overview, Challenge, Solution & Key Features --}}
     <section class="section">
         <div class="container detail-grid">
             <div>
@@ -101,7 +101,7 @@
                             $clientPicture = $project->client->image ?: $project->client->logo;
                         @endphp
                         @if ($clientPicture)
-                            <img src="{{ asset($clientPicture) }}" alt="{{ $project->client->name }} picture" class="client-logo-img" style="margin-bottom: 1rem; object-fit: cover;">
+                            <img src="{{ asset($clientPicture) }}" alt="{{ $project->client->name }} picture" class="client-logo-img" style="margin-bottom: 1rem;">
                         @endif
                         <p style="font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem;">{{ $project->client->name }}</p>
                         @if ($project->client->industry)
@@ -127,13 +127,13 @@
                     </div>
                 @endif
 
-                {{-- 7. Technology Stack (shown only when confirmed in DB) --}}
+                {{-- Technology Stack (shown only when confirmed in DB) --}}
                 @if (!empty($project->technology_stack))
                     <div class="detail-card reveal">
-                        <h2>Confirmed Technology Stack</h2>
-                        <div class="chip-list" style="margin-bottom: 0;">
+                        <h2>Technology Stack</h2>
+                        <div class="tech-stack-row" style="margin-bottom: 0;">
                             @foreach ($project->technology_stack as $tech)
-                                <span class="chip">{{ $tech }}</span>
+                                <span class="tech-chip">{{ $tech }}</span>
                             @endforeach
                         </div>
                     </div>
@@ -141,6 +141,8 @@
             </aside>
         </div>
     </section>
+
+    <div class="section-horizon-line" aria-hidden="true"></div>
 
     {{-- 6. Software Screenshots Gallery --}}
     @php
@@ -153,7 +155,7 @@
                     <span class="section-eyebrow">Interface Preview</span>
                     <h2 class="section-heading section-heading--wide">Software Screenshots Gallery.</h2>
                     <p class="section-lead">
-                        Structured screens designed for daily operational clarity. Image paths can be replaced anytime via the project database record.
+                        Structured screens designed for daily operational clarity across desktop and tablet displays.
                     </p>
                 </div>
             </div>
@@ -173,6 +175,8 @@
 
     {{-- 8. Related Projects --}}
     @if ($relatedProjects->isNotEmpty())
+        <x-wave-divider variant="horizon" />
+
         <section class="section">
             <div class="container">
                 <div class="section-header reveal">
@@ -188,7 +192,12 @@
 
                 <div class="project-showcase-list reveal">
                     @foreach ($relatedProjects as $related)
-                        <x-project-card :project="$related" :reversed="$loop->even" ctaLabel="View Details" />
+                        <x-project-card
+                            :project="$related"
+                            :reversed="$loop->even"
+                            :indexLabel="str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT)"
+                            ctaLabel="View Details"
+                        />
                     @endforeach
                 </div>
             </div>

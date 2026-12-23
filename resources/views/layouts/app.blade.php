@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="light">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,14 +17,12 @@
 
     <link rel="icon" type="image/jpeg" href="{{ asset('assets/images/prowave-logo.jpg') }}">
 
-    <!-- Pre-paint Theme Initialization (prevents light/dark flash on navigation) -->
+    <!-- Pre-paint Theme Initialization (defaults to dark atmospheric; respects saved preference) -->
     <script>
         (function () {
             try {
                 var saved = localStorage.getItem('prowave-theme');
-                if (saved === 'dark' || saved === 'light') {
-                    document.documentElement.setAttribute('data-theme', saved);
-                }
+                document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
             } catch (e) {}
         })();
     </script>
@@ -32,9 +30,8 @@
     <!-- Corporate Typography: Plus Jakarta Sans & Manrope -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <link rel="stylesheet" href="{{ asset('assets/css/prowave.css') }}?v={{ filemtime(public_path('assets/css/prowave.css')) }}">
 </head>
 <body class="page-gradient">
@@ -59,7 +56,7 @@
        aria-label="Chat with ProWave Technologies on WhatsApp">
         <span class="whatsapp-float-ring" aria-hidden="true"></span>
         <span class="whatsapp-float-icon" aria-hidden="true">
-            <x-icon name="whatsapp" size="26" />
+            <x-icon name="whatsapp" size="22" />
         </span>
         <span class="whatsapp-float-label">Chat with us</span>
     </a>
@@ -68,12 +65,12 @@
         <div class="live-modal-backdrop" data-live-close></div>
         <div class="live-modal-dialog">
             <div class="live-modal-bar">
-                <div style="display: flex; align-items: center; gap: 0.65rem; min-width: 0;">
-                    <span class="hero-panel-dots"><span></span><span></span><span></span></span>
+                <div style="display: flex; align-items: center; gap: 0.7rem; min-width: 0;">
+                    <span class="live-modal-dots" aria-hidden="true"><span></span><span></span><span></span></span>
                     <strong id="livePreviewTitle" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Live Project Preview</strong>
                 </div>
                 <div style="display: flex; align-items: center; gap: 0.5rem;">
-                    <a id="livePreviewExternal" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
+                    <a id="livePreviewExternal" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--glass btn--sm">
                         Open in New Tab
                         <x-icon name="external-link" size="14" />
                     </a>
@@ -88,7 +85,6 @@
 
     <x-team-lightbox />
 
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
     <script src="{{ asset('assets/js/prowave.js') }}?v={{ filemtime(public_path('assets/js/prowave.js')) }}" defer></script>

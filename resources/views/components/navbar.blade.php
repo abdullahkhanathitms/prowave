@@ -33,7 +33,7 @@
         </nav>
 
         <div class="nav-actions">
-            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Toggle color theme">
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode" aria-pressed="true" title="Toggle color theme">
                 <span class="theme-icon-moon"><x-icon name="moon" size="18" /></span>
                 <span class="theme-icon-sun"><x-icon name="sun" size="18" /></span>
             </button>

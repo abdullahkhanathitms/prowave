@@ -22,10 +22,28 @@ class HomeController extends Controller
             ->take(6)
             ->get();
 
+        $primarySlugs = [
+            'custom-software-development',
+            'erp-development',
+            'web-application-development',
+            'mobile-application-development',
+        ];
+
         $primaryServices = Service::query()
             ->published()
+            ->whereIn('slug', $primarySlugs)
             ->ordered()
+            ->take(4)
             ->get();
+
+        if ($primaryServices->count() < 4) {
+            $primaryServices = Service::query()
+                ->published()
+                ->orderByDesc('is_primary')
+                ->ordered()
+                ->take(4)
+                ->get();
+        }
 
         $testimonials = Testimonial::query()
             ->published()
@@ -52,8 +70,13 @@ class HomeController extends Controller
             ->get();
 
         $clients = Client::query()
-            ->whereNotNull('logo')
-            ->where('logo', '!=', '')
+            ->where(function ($query): void {
+                $query->where(function ($q): void {
+                    $q->whereNotNull('logo')->where('logo', '!=', '');
+                })->orWhere(function ($q): void {
+                    $q->whereNotNull('image')->where('image', '!=', '');
+                });
+            })
             ->ordered()
             ->get();
 
