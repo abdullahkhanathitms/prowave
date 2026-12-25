@@ -1454,6 +1454,12 @@ p {
     background: linear-gradient(90deg, var(--cyan-500), var(--lime-500));
 }
 
+.trusted-marquee-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
 .trusted-marquee-viewport {
     position: relative;
     width: 100%;
@@ -1465,10 +1471,17 @@ p {
 .trusted-marquee-track {
     display: flex;
     align-items: center;
-    gap: 1.35rem;
+    gap: 3rem;
     width: max-content;
-    padding-block: 0.5rem;
-    animation: trustedLogoMarquee 32s linear infinite;
+    padding-block: 0.35rem;
+}
+
+.trusted-marquee-track--right {
+    animation: trustedLogoMarqueeRight 34s linear infinite;
+}
+
+.trusted-marquee-track--left {
+    animation: trustedLogoMarqueeLeft 34s linear infinite;
 }
 
 .trusted-marquee-viewport:hover .trusted-marquee-track {
@@ -1476,44 +1489,41 @@ p {
 }
 
 .trusted-marquee-item {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     flex: 0 0 auto;
-    width: 176px;
-    height: 82px;
-    padding: 0.75rem 1.15rem;
-    border-radius: 14px;
-    background-color: #ffffff;
-    border: 1px solid rgba(15, 42, 82, 0.08);
-    box-shadow: 0 4px 14px rgba(8, 20, 39, 0.05);
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-                border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-                box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
     text-decoration: none;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
 }
 
 .trusted-marquee-item:hover {
-    transform: translateY(-4px) scale(1.03);
-    border-color: rgba(14, 165, 233, 0.5);
-    box-shadow: 0 12px 28px -8px rgba(14, 165, 233, 0.28);
+    transform: scale(1.06);
 }
 
 .trusted-marquee-img {
-    max-width: 100%;
-    max-height: 100%;
+    height: 60px;
     width: auto;
-    height: auto;
+    max-width: 190px;
     object-fit: contain;
     display: block;
 }
 
-@keyframes trustedLogoMarquee {
+@keyframes trustedLogoMarqueeLeft {
     0% {
         transform: translate3d(0, 0, 0);
     }
     100% {
         transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes trustedLogoMarqueeRight {
+    0% {
+        transform: translate3d(-50%, 0, 0);
+    }
+    100% {
+        transform: translate3d(0, 0, 0);
     }
 }
 
@@ -1531,10 +1541,13 @@ p {
         padding-block: 2rem 1.75rem;
     }
 
-    .trusted-marquee-item {
-        width: 142px;
-        height: 68px;
-        padding: 0.6rem 0.85rem;
+    .trusted-marquee-track {
+        gap: 2rem;
+    }
+
+    .trusted-marquee-img {
+        height: 46px;
+        max-width: 150px;
     }
 }
 

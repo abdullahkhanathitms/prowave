@@ -99,9 +99,14 @@
         </div>
     </div>
 
-    {{-- Trusted By Leading Businesses — Scrolling Client Logos (right below capability ticker) --}}
+    {{-- Trusted By Leading Businesses — Dual-Row Opposing Logo Marquee (No Boxes, Natural Size) --}}
     @php
         $marqueeClients = $clients->filter(fn ($c) => !empty($c->logo))->values();
+        $rowOneClients = $marqueeClients->slice(0, 8);
+        $rowTwoClients = $marqueeClients->slice(8, 8);
+        if ($rowTwoClients->isEmpty()) {
+            $rowTwoClients = $marqueeClients->reverse()->values();
+        }
     @endphp
     @if ($marqueeClients->isNotEmpty())
         <section class="trusted-marquee-section" aria-label="Trusted By Leading Businesses">
@@ -113,22 +118,45 @@
                 </div>
             </div>
 
-            <div class="trusted-marquee-viewport">
-                <div class="trusted-marquee-track">
-                    @for ($pass = 0; $pass < 2; $pass++)
-                        @foreach ($marqueeClients as $client)
-                            <a href="{{ $client->website_url ?: route('clients.index') . '#client-' . $client->slug }}"
-                               @if ($client->website_url) target="_blank" rel="noopener noreferrer" @endif
-                               @if ($pass === 1) aria-hidden="true" tabindex="-1" @endif
-                               class="trusted-marquee-item"
-                               title="{{ $client->name }}">
-                                <img src="{{ asset($client->logo) }}"
-                                     alt="{{ $client->name }} logo"
-                                     class="trusted-marquee-img"
-                                     loading="lazy">
-                            </a>
-                        @endforeach
-                    @endfor
+            <div class="trusted-marquee-stack">
+                {{-- Top Row: scrolls Right --}}
+                <div class="trusted-marquee-viewport">
+                    <div class="trusted-marquee-track trusted-marquee-track--right">
+                        @for ($pass = 0; $pass < 2; $pass++)
+                            @foreach ($rowOneClients as $client)
+                                <a href="{{ $client->website_url ?: route('clients.index') . '#client-' . $client->slug }}"
+                                   @if ($client->website_url) target="_blank" rel="noopener noreferrer" @endif
+                                   @if ($pass === 1) aria-hidden="true" tabindex="-1" @endif
+                                   class="trusted-marquee-item"
+                                   title="{{ $client->name }}">
+                                    <img src="{{ asset($client->logo) }}"
+                                         alt="{{ $client->name }} logo"
+                                         class="trusted-marquee-img"
+                                         loading="lazy">
+                                </a>
+                            @endforeach
+                        @endfor
+                    </div>
+                </div>
+
+                {{-- Bottom Row: scrolls Left --}}
+                <div class="trusted-marquee-viewport">
+                    <div class="trusted-marquee-track trusted-marquee-track--left">
+                        @for ($pass = 0; $pass < 2; $pass++)
+                            @foreach ($rowTwoClients as $client)
+                                <a href="{{ $client->website_url ?: route('clients.index') . '#client-' . $client->slug }}"
+                                   @if ($client->website_url) target="_blank" rel="noopener noreferrer" @endif
+                                   @if ($pass === 1) aria-hidden="true" tabindex="-1" @endif
+                                   class="trusted-marquee-item"
+                                   title="{{ $client->name }}">
+                                    <img src="{{ asset($client->logo) }}"
+                                         alt="{{ $client->name }} logo"
+                                         class="trusted-marquee-img"
+                                         loading="lazy">
+                                </a>
+                            @endforeach
+                        @endfor
+                    </div>
                 </div>
             </div>
         </section>
