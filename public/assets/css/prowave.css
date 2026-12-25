@@ -1477,11 +1477,11 @@ p {
 }
 
 .trusted-marquee-track--right {
-    animation: trustedLogoMarqueeRight 16s linear infinite;
+    animation: trustedLogoMarqueeRight 6s linear infinite;
 }
 
 .trusted-marquee-track--left {
-    animation: trustedLogoMarqueeLeft 16s linear infinite;
+    animation: trustedLogoMarqueeLeft 6s linear infinite;
 }
 
 .trusted-marquee-viewport:hover .trusted-marquee-track {
