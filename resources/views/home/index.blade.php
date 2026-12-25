@@ -14,28 +14,60 @@
             <div class="hero-vignette"></div>
         </div>
 
-        <div class="hero-content">
-            <span class="hero-pill">
-                <span class="hero-pill-dot" aria-hidden="true"></span>
-                <span>Your Vision. Our Technology.</span>
-            </span>
+        <div class="container hero-split-grid">
+            <div class="hero-split-copy">
+                <span class="hero-pill">
+                    <span class="hero-pill-dot" aria-hidden="true"></span>
+                    <span>ProWave Technologies &middot; Your Vision. Our Technology.</span>
+                </span>
 
-            <h1 class="hero-title">
-                Technology That Moves Your Business <span class="hero-title-accent">Forward.</span>
-            </h1>
+                <h1 class="hero-title">
+                    Technology That Moves Your Business <span class="hero-title-accent">Forward.</span>
+                </h1>
 
-            <p class="hero-subtitle">
-                We build intelligent software solutions, custom ERP platforms, web applications, and digital experiences that empower businesses to operate smarter, scale cleanly, and stay ahead.
-            </p>
+                <p class="hero-subtitle">
+                    We build intelligent software solutions, custom ERP platforms, web applications, and digital experiences that empower businesses to operate smarter, scale cleanly, and stay ahead.
+                </p>
 
-            <div class="hero-cta-row">
-                <a href="{{ route('contact.index') }}" class="btn btn--primary btn--lg">
-                    Let's Discuss Your Project
-                    <x-icon name="arrow-right" size="18" />
-                </a>
-                <a href="{{ route('portfolio.index') }}" class="btn btn--glass btn--lg">
-                    Explore Our Work
-                </a>
+                <div class="hero-cta-row">
+                    <a href="{{ route('contact.index') }}" class="btn btn--primary btn--lg">
+                        Let's Discuss Your Project
+                        <x-icon name="arrow-right" size="18" />
+                    </a>
+                    <a href="{{ route('portfolio.index') }}" class="btn btn--glass btn--lg">
+                        Explore Our Work
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-services-panel" aria-label="Featured Services">
+                <div class="hero-services-head">
+                    <div class="hero-services-title-wrap">
+                        <span class="hero-services-accent" aria-hidden="true"></span>
+                        <h2 class="hero-services-heading">Featured Services</h2>
+                    </div>
+                    <a href="{{ route('services.index') }}" class="hero-services-all">
+                        Explore all
+                        <x-icon name="arrow-right" size="14" />
+                    </a>
+                </div>
+
+                <div class="hero-services-grid">
+                    @foreach ($primaryServices->take(6) as $service)
+                        <a href="{{ route('services.show', $service->slug) }}" class="hero-service-card">
+                            <div class="hero-service-top">
+                                <span class="hero-service-icon">
+                                    <x-icon :name="$service->icon ?: 'code'" size="18" />
+                                </span>
+                                <span class="hero-service-arrow" aria-hidden="true">
+                                    <x-icon name="arrow-right" size="14" />
+                                </span>
+                            </div>
+                            <h3 class="hero-service-title">{{ $service->title }}</h3>
+                            <p class="hero-service-desc">{{ \Illuminate\Support\Str::limit($service->short_description, 68) }}</p>
+                        </a>
+                    @endforeach
+                </div>
             </div>
         </div>
     </section>
