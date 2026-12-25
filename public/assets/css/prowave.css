@@ -1204,6 +1204,133 @@ p {
 /* ==========================================================================
    Trusted Clients & Partners Showcase (Redesigned Liquid Glass Partner Cards)
    ========================================================================== */
+/* ==========================================================================
+   Trusted By Leading Businesses — Scrolling Logo Marquee (Below Ticker)
+   ========================================================================== */
+.trusted-marquee-section {
+    position: relative;
+    padding-block: 2.5rem 2.25rem;
+    overflow: hidden;
+}
+
+.trusted-marquee-header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+.trusted-marquee-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.trusted-marquee-title span {
+    color: var(--cyan-500);
+    position: relative;
+    display: inline-block;
+}
+
+.trusted-marquee-title span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--cyan-500), var(--lime-500));
+}
+
+.trusted-marquee-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.trusted-marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+    width: max-content;
+    padding-block: 0.5rem;
+    animation: trustedLogoMarquee 32s linear infinite;
+}
+
+.trusted-marquee-viewport:hover .trusted-marquee-track {
+    animation-play-state: paused;
+}
+
+.trusted-marquee-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 176px;
+    height: 82px;
+    padding: 0.75rem 1.15rem;
+    border-radius: 14px;
+    background-color: #ffffff;
+    border: 1px solid rgba(15, 42, 82, 0.08);
+    box-shadow: 0 4px 14px rgba(8, 20, 39, 0.05);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    text-decoration: none;
+}
+
+.trusted-marquee-item:hover {
+    transform: translateY(-4px) scale(1.03);
+    border-color: rgba(14, 165, 233, 0.5);
+    box-shadow: 0 12px 28px -8px rgba(14, 165, 233, 0.28);
+}
+
+.trusted-marquee-img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+@keyframes trustedLogoMarquee {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .trusted-marquee-track {
+        animation: none;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .trusted-marquee-section {
+        padding-block: 2rem 1.75rem;
+    }
+
+    .trusted-marquee-item {
+        width: 142px;
+        height: 68px;
+        padding: 0.6rem 0.85rem;
+    }
+}
+
+/* ==========================================================================
+   Trusted Clients & Partners (Lower Section)
+   ========================================================================== */
 .trusted-clients-section {
     position: relative;
 }
