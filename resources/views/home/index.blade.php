@@ -101,7 +101,9 @@
 
     {{-- Trusted By Leading Businesses — Dual-Row Opposing Logo Marquee (No Boxes, Natural Size) --}}
     @php
-        $marqueeClients = $clients->filter(fn ($c) => !empty($c->logo))->values();
+        $marqueeClients = $clients
+            ->filter(fn ($c) => !empty($c->logo) && file_exists(public_path($c->logo)))
+            ->values();
         $rowOneClients = $marqueeClients->slice(0, 8);
         $rowTwoClients = $marqueeClients->slice(8, 8);
     @endphp
