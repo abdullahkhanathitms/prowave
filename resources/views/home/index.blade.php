@@ -402,8 +402,9 @@
                                             <span>{{ $authorInitials }}</span>
                                         </div>
                                     @endif
-                                    <span class="testimonial-framed-topbar" aria-hidden="true"></span>
                                 </div>
+
+                                <div class="testimonial-framed-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
 
                                 <div class="testimonial-framed-body">
                                     <h3 class="testimonial-framed-name">{{ $testimonial['author'] }}</h3>
@@ -414,8 +415,6 @@
                                         &ldquo;{{ $testimonial['quote'] }}&rdquo;
                                     </blockquote>
                                 </div>
-
-                                <span class="testimonial-framed-bottombar" aria-hidden="true"></span>
                             </article>
                         @endforeach
                     </div>
