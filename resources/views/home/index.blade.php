@@ -219,12 +219,12 @@
                 </a>
             </div>
 
-            <div class="project-showcase-list reveal">
+            <div class="project-showcase-list project-showcase-list--grid reveal">
                 @foreach ($featuredProjects as $project)
                     <x-project-card
                         :project="$project"
-                        :spotlight="$loop->first"
-                        :reversed="$loop->even"
+                        :spotlight="false"
+                        :reversed="false"
                         :indexLabel="str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT)"
                         ctaLabel="View Case Study"
                     />
