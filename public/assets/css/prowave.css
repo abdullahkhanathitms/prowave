@@ -3417,6 +3417,165 @@ p {
     gap: 1.15rem;
 }
 
+/* ==========================================================================
+   2-Column Editorial FAQ Split Layout (Home Page)
+   ========================================================================== */
+.faq-split-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(2rem, 4.5vw, 4.5rem);
+    align-items: start;
+}
+
+.faq-split-intro {
+    position: sticky;
+    top: calc(var(--nav-height) + 2rem);
+}
+
+.faq-support-note {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.35rem;
+    border-radius: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-xs);
+}
+
+.faq-support-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.faq-support-text strong {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    color: var(--text-primary);
+}
+
+.faq-support-text span {
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.faq-editorial-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.faq-editorial-item {
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding-left: 0;
+    transition: border-color 220ms ease, padding-left 220ms ease !important;
+}
+
+.faq-editorial-item.is-open {
+    border-left: 3px solid var(--cyan-500) !important;
+    padding-left: 1.1rem;
+}
+
+.faq-editorial-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 0.25rem;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+}
+
+.faq-editorial-num {
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--cyan-600);
+}
+
+[data-theme="dark"] .faq-editorial-num {
+    color: var(--cyan-400);
+}
+
+.faq-editorial-q {
+    flex: 1;
+    font-family: var(--font-display);
+    font-size: 1.04rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-primary);
+}
+
+.faq-editorial-item.is-open .faq-editorial-q {
+    color: var(--cyan-600);
+}
+
+[data-theme="dark"] .faq-editorial-item.is-open .faq-editorial-q {
+    color: var(--cyan-400);
+}
+
+.faq-editorial-plus {
+    position: relative;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+}
+
+.faq-editorial-plus::before,
+.faq-editorial-plus::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--text-muted);
+    transform: translate(-50%, -50%);
+    transition: transform 220ms ease, background-color 220ms ease, opacity 220ms ease;
+}
+
+.faq-editorial-plus::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.faq-editorial-item.is-open .faq-editorial-plus::before {
+    background: var(--cyan-500);
+}
+
+.faq-editorial-item.is-open .faq-editorial-plus::after {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.faq-editorial-panel-inner {
+    padding: 0 0.25rem 1.35rem 2.35rem;
+}
+
+@media (max-width: 960px) {
+    .faq-split-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .faq-split-intro {
+        position: static;
+    }
+}
+
 .faq-item {
     border-radius: var(--radius-lg);
     background: var(--grad-glass-surface);

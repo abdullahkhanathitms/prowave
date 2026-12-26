@@ -435,32 +435,42 @@
 
     <div class="section-horizon-line" aria-hidden="true"></div>
 
-    {{-- 9. Frequently Asked Questions (Single Column & Expanded Readability) --}}
+    {{-- 9. Frequently Asked Questions (2-Column Editorial Split Layout) --}}
     <section class="section section-subtle">
-        <div class="container">
-            <div class="section-header section-header--center reveal">
+        <div class="container faq-split-layout">
+            <div class="faq-split-intro reveal">
                 <span class="section-eyebrow">Common Questions</span>
-                <h2 class="section-heading section-heading--wide">Frequently Asked Questions</h2>
-                <p class="section-lead">
-                    Find answers to common questions about our software development and digital solutions.
+                <h2 class="section-heading" style="max-width: 16ch;">Frequently Asked Questions</h2>
+                <p class="section-lead" style="margin-bottom: 1.5rem;">
+                    Find answers to common questions about our software development, custom ERP systems, and support process.
                 </p>
+
+                <div class="faq-support-note">
+                    <div class="faq-support-text">
+                        <strong>Still have a specific question?</strong>
+                        <span>Talk directly with our engineering team about your requirements.</span>
+                    </div>
+                    <a href="{{ route('contact.index') }}" class="btn btn--primary btn--sm">
+                        Ask a Question
+                        <x-icon name="arrow-right" size="15" />
+                    </a>
+                </div>
             </div>
 
-            <div class="faq-list faq-list--single reveal" data-faq-accordion>
+            <div class="faq-editorial-list reveal" data-faq-accordion>
                 @foreach ($faqs as $faq)
-                    <div class="faq-item {{ $loop->first ? 'is-open' : '' }}" data-faq-item>
+                    <div class="faq-item faq-editorial-item {{ $loop->first ? 'is-open' : '' }}" data-faq-item>
                         <button type="button"
-                                class="faq-trigger"
+                                class="faq-trigger faq-editorial-trigger"
                                 data-faq-trigger
                                 aria-expanded="{{ $loop->first ? 'true' : 'false' }}"
                                 aria-controls="faq-answer-{{ $loop->iteration }}">
-                            <span>{{ $faq['question'] }}</span>
-                            <span class="faq-chevron" aria-hidden="true">
-                                <x-icon name="chevron-down" size="20" />
-                            </span>
+                            <span class="faq-editorial-num">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                            <span class="faq-editorial-q">{{ $faq['question'] }}</span>
+                            <span class="faq-editorial-plus" aria-hidden="true"></span>
                         </button>
                         <div id="faq-answer-{{ $loop->iteration }}" class="faq-panel" data-faq-panel>
-                            <div class="faq-panel-inner">
+                            <div class="faq-panel-inner faq-editorial-panel-inner">
                                 <p class="faq-answer">{{ $faq['answer'] }}</p>
                             </div>
                         </div>
