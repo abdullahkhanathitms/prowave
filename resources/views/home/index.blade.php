@@ -99,13 +99,14 @@
         </div>
     </div>
 
-    {{-- Trusted By Leading Businesses — Dual-Row Opposing Logo Marquee (No Boxes, Natural Size) --}}
+    {{-- Trusted By Leading Businesses — Seamless Infinite Logo Marquee --}}
     @php
         $marqueeClients = $clients
             ->filter(fn ($c) => !empty($c->logo) && file_exists(public_path($c->logo)))
             ->values();
-        $rowOneClients = $marqueeClients->slice(0, 8);
-        $rowTwoClients = $marqueeClients->slice(8, 8);
+        $marqueeRepeat = $marqueeClients->isNotEmpty()
+            ? max(1, (int) ceil(8 / $marqueeClients->count()))
+            : 1;
     @endphp
     @if ($marqueeClients->isNotEmpty())
         <section class="trusted-marquee-section" aria-label="Trusted By Leading Businesses">
@@ -117,36 +118,15 @@
                 </div>
             </div>
 
-            <div class="trusted-marquee-stack">
-                {{-- Top Row: scrolls Right --}}
-                <div class="trusted-marquee-viewport">
-                    <div class="trusted-marquee-track trusted-marquee-track--right">
-                        @for ($pass = 0; $pass < 2; $pass++)
-                            @foreach ($rowOneClients as $client)
-                                <a href="{{ $client->website_url ?: route('clients.index') . '#client-' . $client->slug }}"
-                                   @if ($client->website_url) target="_blank" rel="noopener noreferrer" @endif
-                                   @if ($pass === 1) aria-hidden="true" tabindex="-1" @endif
-                                   class="trusted-marquee-item"
-                                   title="{{ $client->name }}">
-                                    <img src="{{ asset($client->logo) }}"
-                                         alt="{{ $client->name }} logo"
-                                         class="trusted-marquee-img"
-                                         loading="lazy">
-                                </a>
-                            @endforeach
-                        @endfor
-                    </div>
-                </div>
-
-                {{-- Bottom Row: scrolls Left (only when > 8 logos exist) --}}
-                @if ($rowTwoClients->isNotEmpty())
-                    <div class="trusted-marquee-viewport">
-                        <div class="trusted-marquee-track trusted-marquee-track--left">
-                            @for ($pass = 0; $pass < 2; $pass++)
-                                @foreach ($rowTwoClients as $client)
+            <div class="trusted-marquee-viewport">
+                <div class="trusted-marquee-track">
+                    @for ($pass = 0; $pass < 2; $pass++)
+                        <div class="trusted-marquee-group" @if ($pass === 1) aria-hidden="true" @endif>
+                            @for ($rep = 0; $rep < $marqueeRepeat; $rep++)
+                                @foreach ($marqueeClients as $client)
                                     <a href="{{ $client->website_url ?: route('clients.index') . '#client-' . $client->slug }}"
                                        @if ($client->website_url) target="_blank" rel="noopener noreferrer" @endif
-                                       @if ($pass === 1) aria-hidden="true" tabindex="-1" @endif
+                                       @if ($pass === 1) tabindex="-1" @endif
                                        class="trusted-marquee-item"
                                        title="{{ $client->name }}">
                                         <img src="{{ asset($client->logo) }}"
@@ -157,8 +137,8 @@
                                 @endforeach
                             @endfor
                         </div>
-                    </div>
-                @endif
+                    @endfor
+                </div>
             </div>
         </section>
     @endif

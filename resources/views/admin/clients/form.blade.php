@@ -47,36 +47,30 @@
                 <div class="adm-field">
                     <label class="adm-label" for="logo_file">Upload Logo <span style="font-weight: 400; color: var(--adm-muted);">(small brand mark)</span></label>
                     <input id="logo_file" type="file" name="logo_file" accept="image/*" class="adm-input">
+                    @if ($client->logo)
+                        <div style="margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                            <img src="{{ asset($client->logo) }}" alt="{{ $client->name }} logo" style="max-height: 84px; max-width: 200px; object-fit: contain; border: 1px solid var(--adm-border); border-radius: 8px; padding: 0.45rem; background: #fff;">
+                            <label class="adm-checkbox">
+                                <input type="checkbox" name="remove_logo" value="1">
+                                <span>Remove Logo</span>
+                            </label>
+                        </div>
+                    @endif
                 </div>
-
-                <div class="adm-field">
-                    <label class="adm-label" for="logo">Or Logo Path</label>
-                    <input id="logo" type="text" name="logo" value="{{ old('logo', $client->logo) }}" class="adm-input">
-                </div>
-
-                @if ($client->logo)
-                    <div class="adm-field adm-col-span-2">
-                        <label class="adm-label">Current Logo</label>
-                        <img src="{{ asset($client->logo) }}" alt="{{ $client->name }} logo" style="max-height: 90px; max-width: 220px; object-fit: contain; border: 1px solid var(--adm-border); border-radius: 8px; padding: 0.5rem; background: #fff;">
-                    </div>
-                @endif
 
                 <div class="adm-field">
                     <label class="adm-label" for="image_file">Upload Client Picture <span style="font-weight: 400; color: var(--adm-muted);">(shown on client profile)</span></label>
                     <input id="image_file" type="file" name="image_file" accept="image/*" class="adm-input">
+                    @if ($client->image)
+                        <div style="margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                            <img src="{{ asset($client->image) }}" alt="{{ $client->name }} picture" style="max-height: 140px; max-width: 240px; object-fit: cover; border: 1px solid var(--adm-border); border-radius: 8px;">
+                            <label class="adm-checkbox">
+                                <input type="checkbox" name="remove_image" value="1">
+                                <span>Remove Client Picture</span>
+                            </label>
+                        </div>
+                    @endif
                 </div>
-
-                <div class="adm-field">
-                    <label class="adm-label" for="image">Or Picture Path</label>
-                    <input id="image" type="text" name="image" value="{{ old('image', $client->image) }}" class="adm-input">
-                </div>
-
-                @if ($client->image)
-                    <div class="adm-field adm-col-span-2">
-                        <label class="adm-label">Current Client Picture</label>
-                        <img src="{{ asset($client->image) }}" alt="{{ $client->name }} picture" style="max-height: 160px; max-width: 260px; object-fit: cover; border: 1px solid var(--adm-border); border-radius: 8px;">
-                    </div>
-                @endif
 
                 <div class="adm-field">
                     <label class="adm-label" for="sort_order">Sort Order</label>

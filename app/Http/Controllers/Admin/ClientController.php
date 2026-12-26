@@ -85,12 +85,20 @@ class ClientController extends Controller
 
         $existing = $ignoreId ? Client::query()->find($ignoreId) : null;
 
+        $logo = $request->hasFile('logo_file')
+            ? $this->resolveImagePath($request, 'logo_file', 'logo', 'clients', $existing?->logo)
+            : ($request->boolean('remove_logo') ? null : $existing?->logo);
+
+        $image = $request->hasFile('image_file')
+            ? $this->resolveImagePath($request, 'image_file', 'image', 'clients', $existing?->image)
+            : ($request->boolean('remove_image') ? null : $existing?->image);
+
         return [
             'name' => $validated['name'],
             'slug' => $this->uniqueSlug(Client::class, $slugSource, $ignoreId),
             'industry' => $validated['industry'] ?? null,
-            'logo' => $this->resolveImagePath($request, 'logo_file', 'logo', 'clients', $existing?->logo),
-            'image' => $this->resolveImagePath($request, 'image_file', 'image', 'clients', $existing?->image),
+            'logo' => $logo,
+            'image' => $image,
             'description' => $validated['description'] ?? null,
             'website_url' => $validated['website_url'] ?? null,
             'is_confirmed' => $request->boolean('is_confirmed'),
