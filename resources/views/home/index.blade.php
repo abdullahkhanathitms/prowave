@@ -386,12 +386,14 @@
                                     ->take(2)
                                     ->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))
                                     ->implode('') ?: 'PW';
+                                $testimonialAvatar = $testimonial['avatar'] ?? $testimonial['image'] ?? null;
+                                $hasAvatarFile = !empty($testimonialAvatar) && file_exists(public_path($testimonialAvatar));
                                 $isAccentAlt = $loop->iteration % 2 === 0;
                             @endphp
                             <article class="testimonial-framed {{ $isAccentAlt ? 'testimonial-framed--alt' : '' }} testimonial-slide" data-carousel-slide>
                                 <div class="testimonial-framed-avatar-wrap">
-                                    @if (!empty($testimonial['avatar'] ?? $testimonial['image'] ?? null))
-                                        <img src="{{ asset($testimonial['avatar'] ?? $testimonial['image']) }}"
+                                    @if ($hasAvatarFile)
+                                        <img src="{{ asset($testimonialAvatar) }}"
                                              alt="{{ $testimonial['author'] }}"
                                              class="testimonial-framed-avatar-img"
                                              loading="lazy">

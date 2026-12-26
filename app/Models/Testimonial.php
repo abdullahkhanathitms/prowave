@@ -16,6 +16,7 @@ class Testimonial extends Model
     protected $fillable = [
         'quote',
         'author',
+        'avatar',
         'organization',
         'tag',
         'is_published',

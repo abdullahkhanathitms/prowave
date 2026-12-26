@@ -12,6 +12,7 @@
         <div class="adm-card-body">
             <form method="POST"
                   action="{{ $isEdit ? route('admin.testimonials.update', $testimonial) : route('admin.testimonials.store') }}"
+                  enctype="multipart/form-data"
                   class="adm-form-grid">
                 @csrf
                 @if ($isEdit)
@@ -19,27 +20,26 @@
                 @endif
 
                 <div class="adm-field">
-                    <label class="adm-label" for="author">Author Name *</label>
+                    <label class="adm-label" for="author">Client Name *</label>
                     <input id="author" type="text" name="author" value="{{ old('author', $testimonial->author) }}" class="adm-input" required>
                 </div>
 
                 <div class="adm-field">
-                    <label class="adm-label" for="organization">Organization / Role</label>
-                    <input id="organization" type="text" name="organization" value="{{ old('organization', $testimonial->organization) }}" class="adm-input">
-                </div>
-
-                <div class="adm-field">
-                    <label class="adm-label" for="tag">Tag (optional)</label>
-                    <input id="tag" type="text" name="tag" value="{{ old('tag', $testimonial->tag) }}" class="adm-input" placeholder="e.g. ERP Implementation">
-                </div>
-
-                <div class="adm-field">
-                    <label class="adm-label" for="sort_order">Sort Order</label>
-                    <input id="sort_order" type="number" name="sort_order" min="0" value="{{ old('sort_order', $testimonial->sort_order ?? 0) }}" class="adm-input">
+                    <label class="adm-label" for="avatar_file">Client Photo</label>
+                    <input id="avatar_file" type="file" name="avatar_file" accept="image/*" class="adm-input">
+                    @if ($testimonial->avatar)
+                        <div style="margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                            <img src="{{ asset($testimonial->avatar) }}" alt="{{ $testimonial->author }}" style="max-height: 90px; max-width: 120px; object-fit: cover; border: 1px solid var(--adm-border); border-radius: 6px;">
+                            <label class="adm-checkbox">
+                                <input type="checkbox" name="remove_avatar" value="1">
+                                <span>Remove Photo</span>
+                            </label>
+                        </div>
+                    @endif
                 </div>
 
                 <div class="adm-field adm-col-span-2">
-                    <label class="adm-label" for="quote">Testimonial Quote *</label>
+                    <label class="adm-label" for="quote">Review *</label>
                     <textarea id="quote" name="quote" class="adm-textarea" required>{{ old('quote', $testimonial->quote) }}</textarea>
                 </div>
 
