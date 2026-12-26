@@ -182,33 +182,6 @@
 
     <div class="section-horizon-line" aria-hidden="true"></div>
 
-    {{-- 3. Core Services Overview (4 Main Services in Strict 2x2 Grid) --}}
-    <section class="section section-subtle">
-        <div class="container">
-            <div class="section-header reveal">
-                <div>
-                    <span class="section-eyebrow">What We Build</span>
-                    <h2 class="section-heading section-heading--wide">Technology Solutions Built Around Your Business.</h2>
-                    <p class="section-lead">
-                        Software engineering sits at the core of everything we deliver—building dependable business systems, web applications, mobile tools, and digital experiences.
-                    </p>
-                </div>
-                <a href="{{ route('services.index') }}" class="btn btn--outline">
-                    Explore All Services
-                    <x-icon name="arrow-right" size="16" />
-                </a>
-            </div>
-
-            <div class="services-grid-2 reveal">
-                @foreach ($primaryServices->take(4) as $service)
-                    <x-service-card :service="$service" variant="featured" />
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    <div class="section-horizon-line" aria-hidden="true"></div>
-
     {{-- 4. Featured Software Projects (Highest Priority Asymmetrical Showcases) --}}
     <section class="section">
         <div class="container">
