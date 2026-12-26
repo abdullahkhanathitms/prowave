@@ -386,26 +386,34 @@
                                     ->take(2)
                                     ->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))
                                     ->implode('') ?: 'PW';
+                                $isAccentAlt = $loop->iteration % 2 === 0;
                             @endphp
-                            <article class="testimonial-spotlight testimonial-slide" data-carousel-slide>
-                                <div class="testimonial-spotlight-mark" aria-hidden="true">&ldquo;</div>
-
-                                <blockquote class="testimonial-spotlight-quote">
-                                    {{ $testimonial['quote'] }}
-                                </blockquote>
-
-                                <div class="testimonial-spotlight-meta">
-                                    <span class="testimonial-spotlight-avatar" aria-hidden="true">{{ $authorInitials }}</span>
-                                    <div class="testimonial-spotlight-author-wrap">
-                                        <span class="testimonial-author">{{ $testimonial['author'] }}</span>
-                                        @if (!empty($testimonial['organization']))
-                                            <span class="testimonial-org">{{ $testimonial['organization'] }}</span>
-                                        @endif
-                                    </div>
-                                    @if (!empty($testimonial['tag']))
-                                        <span class="testimonial-spotlight-tag">{{ $testimonial['tag'] }}</span>
+                            <article class="testimonial-framed {{ $isAccentAlt ? 'testimonial-framed--alt' : '' }} testimonial-slide" data-carousel-slide>
+                                <div class="testimonial-framed-avatar-wrap">
+                                    @if (!empty($testimonial['avatar'] ?? $testimonial['image'] ?? null))
+                                        <img src="{{ asset($testimonial['avatar'] ?? $testimonial['image']) }}"
+                                             alt="{{ $testimonial['author'] }}"
+                                             class="testimonial-framed-avatar-img"
+                                             loading="lazy">
+                                    @else
+                                        <div class="testimonial-framed-avatar-fallback" aria-hidden="true">
+                                            <span>{{ $authorInitials }}</span>
+                                        </div>
                                     @endif
+                                    <span class="testimonial-framed-topbar" aria-hidden="true"></span>
                                 </div>
+
+                                <div class="testimonial-framed-body">
+                                    <h3 class="testimonial-framed-name">{{ $testimonial['author'] }}</h3>
+                                    @if (!empty($testimonial['organization']))
+                                        <p class="testimonial-framed-role">{{ $testimonial['organization'] }}</p>
+                                    @endif
+                                    <blockquote class="testimonial-framed-quote">
+                                        &ldquo;{{ $testimonial['quote'] }}&rdquo;
+                                    </blockquote>
+                                </div>
+
+                                <span class="testimonial-framed-bottombar" aria-hidden="true"></span>
                             </article>
                         @endforeach
                     </div>
