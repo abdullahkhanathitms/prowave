@@ -38,13 +38,32 @@
                         Explore Our Work
                     </a>
                 </div>
+
+                <div class="hero-trust-strip" aria-label="ProWave Engineering Standards">
+                    <div class="hero-trust-item">
+                        <span class="hero-trust-dot" aria-hidden="true"></span>
+                        <span>100% Custom Built</span>
+                    </div>
+                    <div class="hero-trust-item">
+                        <span class="hero-trust-dot" aria-hidden="true"></span>
+                        <span>Enterprise ERP &amp; POS</span>
+                    </div>
+                    <div class="hero-trust-item">
+                        <span class="hero-trust-dot" aria-hidden="true"></span>
+                        <span>Dedicated Support</span>
+                    </div>
+                </div>
             </div>
 
             <div class="hero-services-panel" aria-label="Featured Services">
+                <div class="hero-services-glow" aria-hidden="true"></div>
                 <div class="hero-services-head">
                     <div class="hero-services-title-wrap">
+                        <span class="hero-services-dots" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </span>
                         <span class="hero-services-accent" aria-hidden="true"></span>
-                        <h2 class="hero-services-heading">Featured Services</h2>
+                        <h2 class="hero-services-heading">ProWave Solutions</h2>
                     </div>
                     <a href="{{ route('services.index') }}" class="hero-services-all">
                         Explore all
@@ -59,6 +78,7 @@
                                 <span class="hero-service-icon">
                                     <x-icon :name="$service->icon ?: 'code'" size="18" />
                                 </span>
+                                <span class="hero-service-num">0{{ $loop->iteration }}</span>
                                 <span class="hero-service-arrow" aria-hidden="true">
                                     <x-icon name="arrow-right" size="14" />
                                 </span>
