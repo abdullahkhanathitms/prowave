@@ -380,23 +380,30 @@
                 <div class="testimonials-viewport">
                     <div class="testimonials-track" data-carousel-track>
                         @foreach ($testimonials as $testimonial)
-                            <article class="testimonial-card testimonial-slide" data-carousel-slide>
-                                <div>
-                                    <div class="testimonial-head">
-                                        <span class="testimonial-quote-icon">
-                                            <x-icon name="quote" size="18" />
-                                        </span>
-                                        @if (!empty($testimonial['tag']))
-                                            <span class="badge badge--neutral">{{ $testimonial['tag'] }}</span>
+                            @php
+                                $authorInitials = collect(explode(' ', trim((string) ($testimonial['author'] ?? 'PW'))))
+                                    ->filter()
+                                    ->take(2)
+                                    ->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))
+                                    ->implode('') ?: 'PW';
+                            @endphp
+                            <article class="testimonial-spotlight testimonial-slide" data-carousel-slide>
+                                <div class="testimonial-spotlight-mark" aria-hidden="true">&ldquo;</div>
+
+                                <blockquote class="testimonial-spotlight-quote">
+                                    {{ $testimonial['quote'] }}
+                                </blockquote>
+
+                                <div class="testimonial-spotlight-meta">
+                                    <span class="testimonial-spotlight-avatar" aria-hidden="true">{{ $authorInitials }}</span>
+                                    <div class="testimonial-spotlight-author-wrap">
+                                        <span class="testimonial-author">{{ $testimonial['author'] }}</span>
+                                        @if (!empty($testimonial['organization']))
+                                            <span class="testimonial-org">{{ $testimonial['organization'] }}</span>
                                         @endif
                                     </div>
-                                    <p class="testimonial-quote">{{ $testimonial['quote'] }}</p>
-                                </div>
-
-                                <div class="testimonial-footer">
-                                    <span class="testimonial-author">{{ $testimonial['author'] }}</span>
-                                    @if (!empty($testimonial['organization']))
-                                        <span class="testimonial-org">{{ $testimonial['organization'] }}</span>
+                                    @if (!empty($testimonial['tag']))
+                                        <span class="testimonial-spotlight-tag">{{ $testimonial['tag'] }}</span>
                                     @endif
                                 </div>
                             </article>

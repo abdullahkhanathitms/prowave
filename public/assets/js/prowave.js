@@ -298,7 +298,7 @@
         let currentPage = 0;
         let autoTimer = null;
 
-        const getPerView = () => (window.innerWidth > 960 ? 2 : 1);
+        const getPerView = () => 1;
         const getTotalPages = () => Math.max(1, Math.ceil(slides.length / getPerView()));
 
         const renderDots = () => {
