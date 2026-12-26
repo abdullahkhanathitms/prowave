@@ -99,14 +99,11 @@
         </div>
     </div>
 
-    {{-- Trusted By Leading Businesses — Seamless Infinite Logo Marquee --}}
+    {{-- Trusted By Leading Businesses — Clean 6-per-row Logo Grid (No Duplicates) --}}
     @php
         $marqueeClients = $clients
             ->filter(fn ($c) => !empty($c->logo) && file_exists(public_path($c->logo)))
             ->values();
-        $marqueeRepeat = $marqueeClients->isNotEmpty()
-            ? max(1, (int) ceil(8 / $marqueeClients->count()))
-            : 1;
     @endphp
     @if ($marqueeClients->isNotEmpty())
         <section class="trusted-marquee-section" aria-label="Trusted By Leading Businesses">
@@ -116,28 +113,19 @@
                         Trusted By <span>Leading Businesses</span>
                     </h2>
                 </div>
-            </div>
 
-            <div class="trusted-marquee-viewport">
-                <div class="trusted-marquee-track">
-                    @for ($pass = 0; $pass < 2; $pass++)
-                        <div class="trusted-marquee-group" @if ($pass === 1) aria-hidden="true" @endif>
-                            @for ($rep = 0; $rep < $marqueeRepeat; $rep++)
-                                @foreach ($marqueeClients as $client)
-                                    <a href="{{ $client->website_url ?: route('clients.index') . '#client-' . $client->slug }}"
-                                       @if ($client->website_url) target="_blank" rel="noopener noreferrer" @endif
-                                       @if ($pass === 1) tabindex="-1" @endif
-                                       class="trusted-marquee-item"
-                                       title="{{ $client->name }}">
-                                        <img src="{{ asset($client->logo) }}"
-                                             alt="{{ $client->name }} logo"
-                                             class="trusted-marquee-img"
-                                             loading="lazy">
-                                    </a>
-                                @endforeach
-                            @endfor
-                        </div>
-                    @endfor
+                <div class="trusted-logos-row reveal">
+                    @foreach ($marqueeClients as $client)
+                        <a href="{{ $client->website_url ?: route('clients.index') . '#client-' . $client->slug }}"
+                           @if ($client->website_url) target="_blank" rel="noopener noreferrer" @endif
+                           class="trusted-marquee-item"
+                           title="{{ $client->name }}">
+                            <img src="{{ asset($client->logo) }}"
+                                 alt="{{ $client->name }} logo"
+                                 class="trusted-marquee-img"
+                                 loading="lazy">
+                        </a>
+                    @endforeach
                 </div>
             </div>
         </section>
