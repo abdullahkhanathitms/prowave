@@ -1454,28 +1454,35 @@ p {
     background: linear-gradient(90deg, var(--cyan-500), var(--lime-500));
 }
 
-.trusted-logos-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 2.5rem 3.5rem;
-    max-width: 1240px;
-    margin-inline: auto;
-    will-change: transform;
-    animation: trustedLogoGlide 7s ease-in-out infinite alternate;
+.trusted-marquee-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
-.trusted-logos-row:hover {
+.trusted-logos-row {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 3.75rem;
+    width: max-content;
+    padding-block: 0.4rem;
+    will-change: transform;
+    animation: trustedLogoMarquee 16s linear infinite;
+}
+
+.trusted-marquee-viewport:hover .trusted-logos-row {
     animation-play-state: paused;
 }
 
-@keyframes trustedLogoGlide {
+@keyframes trustedLogoMarquee {
     0% {
-        transform: translate3d(-48px, 0, 0);
+        transform: translate3d(100vw, 0, 0);
     }
     100% {
-        transform: translate3d(48px, 0, 0);
+        transform: translate3d(-100%, 0, 0);
     }
 }
 
@@ -1483,7 +1490,7 @@ p {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex: 0 1 calc((100% - 17.5rem) / 6);
+    flex: 0 0 auto;
     min-width: 185px;
     text-decoration: none;
     transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
@@ -1504,17 +1511,10 @@ p {
 @media (prefers-reduced-motion: reduce) {
     .trusted-logos-row {
         animation: none;
-    }
-}
-
-@media (max-width: 960px) {
-    .trusted-logos-row {
-        gap: 2rem 2.5rem;
-    }
-
-    .trusted-marquee-item {
-        flex: 0 1 calc((100% - 5rem) / 3);
-        min-width: 150px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
     }
 }
 
@@ -1524,12 +1524,12 @@ p {
     }
 
     .trusted-logos-row {
-        gap: 1.5rem 2rem;
+        gap: 2.25rem;
+        animation-duration: 12s;
     }
 
     .trusted-marquee-item {
-        flex: 0 1 calc((100% - 2rem) / 2);
-        min-width: 130px;
+        min-width: 135px;
     }
 
     .trusted-marquee-img {

@@ -114,18 +114,20 @@
                     </h2>
                 </div>
 
-                <div class="trusted-logos-row reveal">
-                    @foreach ($marqueeClients as $client)
-                        <a href="{{ $client->website_url ?: route('clients.index') . '#client-' . $client->slug }}"
-                           @if ($client->website_url) target="_blank" rel="noopener noreferrer" @endif
-                           class="trusted-marquee-item"
-                           title="{{ $client->name }}">
-                            <img src="{{ asset($client->logo) }}"
-                                 alt="{{ $client->name }} logo"
-                                 class="trusted-marquee-img"
-                                 loading="lazy">
-                        </a>
-                    @endforeach
+                <div class="trusted-marquee-viewport">
+                    <div class="trusted-logos-row">
+                        @foreach ($marqueeClients as $client)
+                            <a href="{{ $client->website_url ?: route('clients.index') . '#client-' . $client->slug }}"
+                               @if ($client->website_url) target="_blank" rel="noopener noreferrer" @endif
+                               class="trusted-marquee-item"
+                               title="{{ $client->name }}">
+                                <img src="{{ asset($client->logo) }}"
+                                     alt="{{ $client->name }} logo"
+                                     class="trusted-marquee-img"
+                                     loading="lazy">
+                            </a>
+                        @endforeach
+                    </div>
                 </div>
             </div>
         </section>
