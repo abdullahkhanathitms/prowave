@@ -56,7 +56,7 @@
                         @if ($clientCardImage)
                             <img src="{{ asset($clientCardImage) }}" alt="{{ $client->name }} picture" class="client-logo-img" loading="lazy">
                         @else
-                            <div class="client-logo-img" style="display: flex; align-items: center; justify-content: center; background: var(--bg-subtle); color: var(--navy-900); font-weight: 800; font-size: 1.25rem; letter-spacing: 0.04em;">
+                            <div class="client-logo-img client-logo-fallback">
                                 {{ collect(explode(' ', trim($client->name)))->filter()->take(2)->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))->implode('') }}
                             </div>
                         @endif

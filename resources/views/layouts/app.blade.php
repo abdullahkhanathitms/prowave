@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,24 +17,46 @@
 
     <link rel="icon" type="image/jpeg" href="{{ asset('assets/images/prowave-logo.jpg') }}">
 
-    <!-- Pre-paint Theme Initialization (defaults to dark atmospheric; respects saved preference) -->
+    <!-- Pre-paint Theme Initialization (defaults to Light Mode; persists user preference) -->
     <script>
         (function () {
             try {
                 var saved = localStorage.getItem('prowave-theme');
-                document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+                document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
             } catch (e) {}
         })();
     </script>
 
-    <!-- Corporate Typography: Plus Jakarta Sans & Manrope -->
+    <noscript>
+        <style>.pw-preloader{display:none!important;}</style>
+    </noscript>
+
+    <!-- Corporate Typography: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('assets/css/prowave.css') }}?v={{ filemtime(public_path('assets/css/prowave.css')) }}">
 </head>
 <body class="page-gradient">
+    <!-- Branded Initial Preloader -->
+    <div id="pwPreloader" class="pw-preloader" role="status" aria-live="polite" aria-label="Loading ProWave Technologies">
+        <div class="pw-preloader-inner">
+            <div class="pw-preloader-brand">
+                <span class="pw-preloader-logo-wrap">
+                    <img src="{{ asset('assets/images/prowave-logo.jpg') }}" alt="ProWave Technologies" width="52" height="52">
+                </span>
+                <div class="pw-preloader-text">
+                    <span class="pw-preloader-name">ProWave</span>
+                    <span class="pw-preloader-sub">Technologies</span>
+                </div>
+            </div>
+            <div class="pw-preloader-track" aria-hidden="true">
+                <span class="pw-preloader-bar"></span>
+            </div>
+        </div>
+    </div>
+
     <x-navbar />
 
     <main id="main-content">
@@ -54,9 +76,8 @@
        target="_blank"
        rel="noopener noreferrer"
        aria-label="Chat with ProWave Technologies on WhatsApp">
-        <span class="whatsapp-float-ring" aria-hidden="true"></span>
         <span class="whatsapp-float-icon" aria-hidden="true">
-            <x-icon name="whatsapp" size="22" />
+            <x-icon name="whatsapp" size="20" />
         </span>
         <span class="whatsapp-float-label">Chat with us</span>
     </a>

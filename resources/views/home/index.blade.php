@@ -4,21 +4,19 @@
 @section('meta_description', 'ProWave Technologies is a software development company building custom business management systems, ERP platforms, web applications, and digital solutions.')
 
 @section('content')
-    {{-- 1. Hero / Main Banner --}}
+    {{-- 1. Hero Banner (Moneypex-inspired SaaS Split + Preserved Light-Adapted Architectural Pattern + 2x2 Cards) --}}
     <section class="hero-banner" aria-label="ProWave Technologies Overview">
         <div class="hero-backdrop" aria-hidden="true">
             <div class="hero-fluted-curtain"></div>
             <div class="hero-beam hero-beam--left"></div>
             <div class="hero-beam hero-beam--right"></div>
-            <div class="hero-beam hero-beam--horizon"></div>
-            <div class="hero-vignette"></div>
         </div>
 
         <div class="container hero-split-grid">
             <div class="hero-split-copy">
                 <span class="hero-pill">
                     <span class="hero-pill-dot" aria-hidden="true"></span>
-                    <span>ProWave Technologies &middot; Your Vision. Our Technology.</span>
+                    <span>Your Vision. Our Technology.</span>
                 </span>
 
                 <h1 class="hero-title">
@@ -31,60 +29,56 @@
 
                 <div class="hero-cta-row">
                     <a href="{{ route('contact.index') }}" class="btn btn--primary btn--lg">
-                        Let's Discuss Your Project
+                        <span>Let's Discuss Your Project</span>
                         <x-icon name="arrow-right" size="18" />
                     </a>
-                    <a href="{{ route('portfolio.index') }}" class="btn btn--glass btn--lg">
-                        Explore Our Work
+                    <a href="{{ route('portfolio.index') }}" class="btn btn--outline btn--lg">
+                        <span>Explore Our Work</span>
                     </a>
                 </div>
 
                 <div class="hero-trust-strip" aria-label="ProWave Engineering Standards">
                     <div class="hero-trust-item">
-                        <span class="hero-trust-dot" aria-hidden="true"></span>
+                        <x-icon name="check" size="15" />
                         <span>100% Custom Built</span>
                     </div>
                     <div class="hero-trust-item">
-                        <span class="hero-trust-dot" aria-hidden="true"></span>
+                        <x-icon name="check" size="15" />
                         <span>Enterprise ERP &amp; POS</span>
                     </div>
                     <div class="hero-trust-item">
-                        <span class="hero-trust-dot" aria-hidden="true"></span>
+                        <x-icon name="check" size="15" />
                         <span>Dedicated Support</span>
                     </div>
                 </div>
             </div>
 
-            <div class="hero-services-panel" aria-label="Featured Services">
-                <div class="hero-services-glow" aria-hidden="true"></div>
+            {{-- Right Column: ProWave Solutions 2x2 Grid Panel --}}
+            <div class="hero-services-panel" aria-label="Core Solutions">
                 <div class="hero-services-head">
                     <div class="hero-services-title-wrap">
-                        <span class="hero-services-dots" aria-hidden="true">
-                            <span></span><span></span><span></span>
-                        </span>
                         <span class="hero-services-accent" aria-hidden="true"></span>
                         <h2 class="hero-services-heading">ProWave Solutions</h2>
                     </div>
                     <a href="{{ route('services.index') }}" class="hero-services-all">
-                        Explore all
+                        <span>Explore all</span>
                         <x-icon name="arrow-right" size="14" />
                     </a>
                 </div>
 
                 <div class="hero-services-grid">
-                    @foreach ($primaryServices->take(6) as $service)
+                    @foreach ($primaryServices->take(4) as $service)
                         <a href="{{ route('services.show', $service->slug) }}" class="hero-service-card">
                             <div class="hero-service-top">
                                 <span class="hero-service-icon">
-                                    <x-icon :name="$service->icon ?: 'code'" size="18" />
+                                    <x-icon :name="$service->icon ?: 'code-2'" size="19" />
                                 </span>
-                                <span class="hero-service-num">0{{ $loop->iteration }}</span>
                                 <span class="hero-service-arrow" aria-hidden="true">
                                     <x-icon name="arrow-right" size="14" />
                                 </span>
                             </div>
                             <h3 class="hero-service-title">{{ $service->title }}</h3>
-                            <p class="hero-service-desc">{{ \Illuminate\Support\Str::limit($service->short_description, 68) }}</p>
+                            <p class="hero-service-desc">{{ \Illuminate\Support\Str::limit($service->short_description, 74) }}</p>
                         </a>
                     @endforeach
                 </div>
@@ -92,7 +86,7 @@
         </div>
     </section>
 
-    {{-- Seamlessly Merged Angled Capability Ticker --}}
+    {{-- 2. Refined Integrated Capability Ribbon --}}
     @php
         $tickerItems = [
             'Custom Software Engineering',
@@ -111,7 +105,9 @@
                     @foreach ($tickerItems as $item)
                         <span class="brand-ticker-item" @if ($pass === 1) aria-hidden="true" @endif>
                             <span>{{ $item }}</span>
-                            <span class="brand-ticker-star" aria-hidden="true">&#10022;</span>
+                            <span class="brand-ticker-star" aria-hidden="true">
+                                <x-icon name="sparkles" size="13" />
+                            </span>
                         </span>
                     @endforeach
                 @endfor
@@ -119,7 +115,7 @@
         </div>
     </div>
 
-    {{-- Trusted By Leading Businesses — Clean 6-per-row Logo Grid (No Duplicates) --}}
+    {{-- 3. Trusted By Leading Businesses Logo Bar --}}
     @php
         $marqueeClients = $clients
             ->filter(fn ($c) => !empty($c->logo) && file_exists(public_path($c->logo)))
@@ -153,8 +149,8 @@
         </section>
     @endif
 
-    {{-- 2. About / Company Introduction --}}
-    <section class="section">
+    {{-- 4. Company Introduction / Who We Are --}}
+    <section class="section section-subtle">
         <div class="container split-grid">
             <div class="reveal">
                 <span class="section-eyebrow">Who We Are</span>
@@ -162,7 +158,7 @@
                 <p class="section-lead" style="margin-bottom: 1.15rem;">
                     ProWave Technologies is a software development company specializing in custom software engineering, enterprise management systems, and practical business automation.
                 </p>
-                <p style="margin-bottom: 0.5rem;">
+                <p style="margin-bottom: 0.6rem;">
                     We partner closely with growing enterprises, distributors, retailers, healthcare clinics, and manufacturers to replace manual spreadsheets and disconnected tools with dependable software built around how their teams actually work.
                 </p>
 
@@ -184,7 +180,7 @@
                 </div>
 
                 <a href="{{ route('about') }}" class="btn btn--primary">
-                    Discover ProWave
+                    <span>Discover ProWave</span>
                     <x-icon name="arrow-right" size="17" />
                 </a>
             </div>
@@ -200,10 +196,82 @@
         </div>
     </section>
 
-    <div class="section-horizon-line" aria-hidden="true"></div>
-
-    {{-- 4. Featured Software Projects (Highest Priority Asymmetrical Showcases) --}}
+    {{-- 5. What We Build / Full Service Capabilities --}}
+    @php
+        $capabilitiesOverview = [
+            [
+                'icon' => 'layers',
+                'title' => 'Enterprise ERP, POS & Business Systems',
+                'desc' => 'Integrated inventory, billing, customer ledgers, procurement, and financial reporting tailored around daily operations.',
+                'href' => route('services.index') . '#software-development',
+                'tag' => 'Core Systems',
+            ],
+            [
+                'icon' => 'globe',
+                'title' => 'Web Applications & Mobile Platforms',
+                'desc' => 'High-speed web portals, corporate websites, e-commerce stores, API integrations, and field order-booker mobile apps.',
+                'href' => route('services.index') . '#web-application-development',
+                'tag' => 'Web & Mobile',
+            ],
+            [
+                'icon' => 'figma',
+                'title' => 'UI/UX Design & Brand Identity',
+                'desc' => 'Clean dashboard interfaces, structured user journeys, graphic design systems, and cohesive visual identity.',
+                'href' => route('services.index') . '#design-branding',
+                'tag' => 'Product Design',
+            ],
+            [
+                'icon' => 'server',
+                'title' => 'Digital Growth & Technical Care',
+                'desc' => 'Search visibility, managed hosting environments, database performance care, and dependable ongoing technical support.',
+                'href' => route('services.index') . '#technical-support',
+                'tag' => 'Growth & Support',
+            ],
+        ];
+    @endphp
     <section class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div>
+                    <span class="section-eyebrow">What We Build</span>
+                    <h2 class="section-heading section-heading--wide">Complete Digital &amp; Software Solutions Built Around Your Business.</h2>
+                    <p class="section-lead">
+                        Structured software capabilities designed to eliminate manual bottlenecks and give leadership clear operational control.
+                    </p>
+                </div>
+                <a href="{{ route('services.index') }}" class="btn btn--outline">
+                    <span>View All Services</span>
+                    <x-icon name="arrow-right" size="16" />
+                </a>
+            </div>
+
+            <div class="services-grid-2 reveal">
+                @foreach ($capabilitiesOverview as $cap)
+                    <article class="service-card service-card--featured">
+                        <div class="service-card-upper">
+                            <span class="service-icon-box" aria-hidden="true">
+                                <x-icon :name="$cap['icon']" size="21" />
+                            </span>
+                            <span class="service-cat-tag">{{ $cap['tag'] }}</span>
+                        </div>
+                        <div class="service-card-lower">
+                            <div>
+                                <h3 class="service-title">{{ $cap['title'] }}</h3>
+                                <p class="service-desc">{{ $cap['desc'] }}</p>
+                            </div>
+                            <a href="{{ $cap['href'] }}" class="link-arrow">
+                                <span>Explore Capabilities</span>
+                                <x-icon name="arrow-right" size="15" />
+                            </a>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 6. Featured Projects / Portfolio Showcase (Alternating Layout + High-Priority Previews) --}}
+    <section class="section section-subtle">
         <div class="container">
             <div class="section-header reveal">
                 <div>
@@ -214,17 +282,17 @@
                     </p>
                 </div>
                 <a href="{{ route('portfolio.index') }}" class="btn btn--outline">
-                    View Full Portfolio
+                    <span>View Full Portfolio</span>
                     <x-icon name="arrow-right" size="16" />
                 </a>
             </div>
 
-            <div class="project-showcase-list project-showcase-list--grid reveal">
+            <div class="project-showcase-list reveal">
                 @foreach ($featuredProjects as $project)
                     <x-project-card
                         :project="$project"
                         :spotlight="false"
-                        :reversed="false"
+                        :reversed="$loop->even"
                         :indexLabel="str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT)"
                         ctaLabel="View Case Study"
                     />
@@ -233,10 +301,28 @@
         </div>
     </section>
 
-    <div class="section-horizon-line" aria-hidden="true"></div>
-
-    {{-- 5. Why Choose ProWave --}}
-    <section class="section section--deep">
+    {{-- 7. Why Choose ProWave (Moneypex-inspired Alternating Feature Split) --}}
+    @php
+        $whyRows = [
+            [
+                'title' => 'Business-Focused Solutions',
+                'desc' => 'Every module is engineered around practical operational workflows, financial accuracy, and daily usability rather than unnecessary complexity.',
+            ],
+            [
+                'title' => 'User-Friendly & Custom-Built',
+                'desc' => 'Intuitive software tailored directly to your industry rules, reporting formats, and approval flows instead of forcing rigid templates.',
+            ],
+            [
+                'title' => 'Scalable Architecture',
+                'desc' => 'Structured relational databases and clean engineering built to handle growing branches, SKU catalogs, and user roles smoothly.',
+            ],
+            [
+                'title' => 'Collaboration & Ongoing Support',
+                'desc' => 'We work closely with your team from discovery through deployment and remain available for updates, maintenance, and technical care.',
+            ],
+        ];
+    @endphp
+    <section class="section">
         <div class="container">
             <div class="section-header section-header--center reveal">
                 <span class="section-eyebrow">Why Choose ProWave</span>
@@ -246,98 +332,73 @@
                 </p>
             </div>
 
-            <div class="feature-quad reveal">
-                <article class="feature-card">
-                    <span class="feature-card-icon"><x-icon name="target" size="22" /></span>
-                    <h3>Business-Focused Solutions</h3>
-                    <p>Every module is designed around practical operational workflows, financial accuracy, and staff usability rather than unnecessary complexity.</p>
-                </article>
-                <article class="feature-card">
-                    <span class="feature-card-icon"><x-icon name="code-2" size="22" /></span>
-                    <h3>User-Friendly &amp; Custom-Built</h3>
-                    <p>We craft intuitive, tailored software matching your industry rules, reporting formats, and approval flows instead of forcing rigid templates.</p>
-                </article>
-                <article class="feature-card">
-                    <span class="feature-card-icon"><x-icon name="layers" size="22" /></span>
-                    <h3>Scalable Architecture</h3>
-                    <p>Structured relational databases and clean engineering designed to handle growing branches, SKU catalogs, and user roles smoothly.</p>
-                </article>
-                <article class="feature-card">
-                    <span class="feature-card-icon"><x-icon name="headphones" size="22" /></span>
-                    <h3>Collaboration &amp; Ongoing Support</h3>
-                    <p>We collaborate closely from discovery through deployment and remain available for maintenance, updates, and long-term guidance.</p>
-                </article>
+            <div class="split-grid why-split-layout">
+                <div class="why-list-col reveal">
+                    <div class="why-checklist">
+                        @foreach ($whyRows as $row)
+                            <div class="why-check-row">
+                                <span class="why-check-badge" aria-hidden="true">
+                                    <x-icon name="check" size="15" />
+                                </span>
+                                <div>
+                                    <h3>{{ $row['title'] }}</h3>
+                                    <p>{{ $row['desc'] }}</p>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <div style="margin-top: 1.65rem;">
+                        <a href="{{ route('contact.index') }}" class="btn btn--primary">
+                            <span>Discuss Your Requirements</span>
+                            <x-icon name="arrow-right" size="16" />
+                        </a>
+                    </div>
+                </div>
+
+                <div data-slide-right>
+                    <x-device-mockup
+                        image="assets/images/projects/wijdan-erp-dashboard.svg"
+                        alt="ProWave Custom ERP Architecture Dashboard Preview"
+                        label="ProWave Architecture · Unified Operations"
+                        variant="laptop"
+                    />
+                </div>
             </div>
         </div>
     </section>
 
-    {{-- 6. Trusted Clients & Partners (Redesigned Liquid Glass Partner Cards — Shifted Lower) --}}
-    @if ($clients->isNotEmpty())
-        <div class="section-horizon-line" aria-hidden="true"></div>
-
-        <section class="section trusted-clients-section" aria-label="Trusted Clients and Partners">
-            <div class="container">
-                <div class="section-header section-header--center reveal">
-                    <span class="section-eyebrow">Trusted Clients &amp; Partners</span>
-                    <h2 class="section-heading section-heading--wide">Businesses Growing With ProWave Systems.</h2>
-                    <p class="section-lead">
-                        Partnering with ambitious commercial enterprises, retail brands, distributors, and clinics.
-                    </p>
-                </div>
-
-                <div class="trusted-glass-grid reveal">
-                    @foreach ($clients as $client)
-                        @php
-                            $clientLogoPath = $client->logo ?: $client->image;
-                            $isCustomLogo = $clientLogoPath && !\Illuminate\Support\Str::startsWith($clientLogoPath, 'assets/images/clients/');
-                            $clientInitials = collect(explode(' ', trim((string) $client->name)))
-                                ->filter()
-                                ->take(2)
-                                ->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))
-                                ->implode('') ?: 'PW';
-                        @endphp
-                        <a href="{{ $client->website_url ?: route('clients.index') . '#client-' . $client->slug }}"
-                           @if ($client->website_url) target="_blank" rel="noopener noreferrer" @endif
-                           class="trusted-glass-card"
-                           title="{{ $client->name }}"
-                           aria-label="{{ $client->name }}">
-                            <div class="trusted-glass-top">
-                                @if ($isCustomLogo)
-                                    <span class="trusted-glass-logo-box">
-                                        <img src="{{ asset($clientLogoPath) }}"
-                                             alt="{{ $client->name }} logo"
-                                             class="trusted-glass-logo-img"
-                                             loading="lazy">
-                                    </span>
-                                @else
-                                    <span class="trusted-glass-monogram" aria-hidden="true">
-                                        <span>{{ $clientInitials }}</span>
-                                    </span>
-                                @endif
-
-                                <span class="trusted-glass-arrow" aria-hidden="true">
-                                    <x-icon name="arrow-right" size="15" />
-                                </span>
-                            </div>
-
-                            <div class="trusted-glass-meta">
-                                <h3 class="trusted-glass-name">{{ $client->name }}</h3>
-                                @if ($client->industry)
-                                    <p class="trusted-glass-industry">{{ $client->industry }}</p>
-                                @endif
-                            </div>
-                        </a>
-                    @endforeach
-                </div>
+    {{-- 8. Technology & Engineering Expertise Strip --}}
+    @php
+        $techCapabilities = [
+            ['icon' => 'code-2', 'name' => 'Laravel & PHP Systems', 'detail' => 'Structured MVC engineering & secure server logic'],
+            ['icon' => 'database', 'name' => 'MySQL & Relational Data', 'detail' => 'Consistent ledgers, stock accuracy & fast queries'],
+            ['icon' => 'smartphone', 'name' => 'Flutter & Responsive UI', 'detail' => 'Field order-booker apps & cross-device portals'],
+            ['icon' => 'plug', 'name' => 'REST APIs & Integrations', 'detail' => 'Connecting branches, web storefronts & external tools'],
+        ];
+    @endphp
+    <section class="section section-subtle">
+        <div class="container">
+            <div class="section-header section-header--center reveal">
+                <span class="section-eyebrow">Technology &amp; Expertise</span>
+                <h2 class="section-heading section-heading--wide">Built on Proven Engineering Foundations.</h2>
             </div>
-        </section>
-    @endif
 
-    {{-- 7. Meet Our Team (Minimal Cards: Titles & Tags Only) --}}
+            <div class="feature-quad reveal">
+                @foreach ($techCapabilities as $tech)
+                    <article class="feature-card">
+                        <span class="feature-card-icon"><x-icon :name="$tech['icon']" size="21" /></span>
+                        <h3>{{ $tech['name'] }}</h3>
+                        <p>{{ $tech['detail'] }}</p>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 9. Meet Our Team --}}
     @if ($teamMembers->isNotEmpty())
-        <div class="section-horizon-line" aria-hidden="true"></div>
-
-        <section class="section section-subtle team-showcase-section">
+        <section class="section team-showcase-section">
             <div class="container">
                 <div class="section-header section-header--center reveal">
                     <span class="section-eyebrow">Meet Our Team</span>
@@ -355,7 +416,7 @@
 
                 <div class="team-section-footer reveal">
                     <a href="{{ route('team.index') }}" class="btn btn--outline">
-                        Meet Full Team
+                        <span>Meet Full Team</span>
                         <x-icon name="arrow-right" size="16" />
                     </a>
                 </div>
@@ -363,10 +424,8 @@
         </section>
     @endif
 
-    <div class="section-horizon-line" aria-hidden="true"></div>
-
-    {{-- 8. Testimonials Carousel With Dots --}}
-    <section class="section">
+    {{-- 10. Client Testimonials Carousel --}}
+    <section class="section section-subtle">
         <div class="container">
             <div class="section-header section-header--center reveal">
                 <span class="section-eyebrow">Client Feedback</span>
@@ -388,9 +447,8 @@
                                     ->implode('') ?: 'PW';
                                 $testimonialAvatar = $testimonial['avatar'] ?? $testimonial['image'] ?? null;
                                 $hasAvatarFile = !empty($testimonialAvatar) && file_exists(public_path($testimonialAvatar));
-                                $isAccentAlt = $loop->iteration % 2 === 0;
                             @endphp
-                            <article class="testimonial-framed {{ $isAccentAlt ? 'testimonial-framed--alt' : '' }} testimonial-slide" data-carousel-slide>
+                            <article class="testimonial-framed testimonial-slide" data-carousel-slide>
                                 <div class="testimonial-framed-avatar-wrap">
                                     @if ($hasAvatarFile)
                                         <img src="{{ asset($testimonialAvatar) }}"
@@ -404,7 +462,11 @@
                                     @endif
                                 </div>
 
-                                <div class="testimonial-framed-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                                <div class="testimonial-framed-stars" aria-label="5 out of 5 stars">
+                                    @for ($star = 0; $star < 5; $star++)
+                                        <x-icon name="star" size="15" />
+                                    @endfor
+                                </div>
 
                                 <div class="testimonial-framed-body">
                                     <h3 class="testimonial-framed-name">{{ $testimonial['author'] }}</h3>
@@ -433,10 +495,8 @@
         </div>
     </section>
 
-    <div class="section-horizon-line" aria-hidden="true"></div>
-
-    {{-- 9. Frequently Asked Questions (2-Column Editorial Split Layout) --}}
-    <section class="section section-subtle">
+    {{-- 11. Frequently Asked Questions (2-Column Editorial Split) --}}
+    <section class="section">
         <div class="container faq-split-layout">
             <div class="faq-split-intro reveal">
                 <span class="section-eyebrow">Common Questions</span>
@@ -451,7 +511,7 @@
                         <span>Talk directly with our engineering team about your requirements.</span>
                     </div>
                     <a href="{{ route('contact.index') }}" class="btn btn--primary btn--sm">
-                        Ask a Question
+                        <span>Ask a Question</span>
                         <x-icon name="arrow-right" size="15" />
                     </a>
                 </div>
@@ -480,6 +540,6 @@
         </div>
     </section>
 
-    {{-- 10. Final CTA Section --}}
+    {{-- 12. Call-to-Action Section --}}
     <x-cta-banner />
 @endsection

@@ -84,41 +84,35 @@
             <div class="grid-2 reveal">
                 <article class="service-card service-card--featured">
                     <div class="service-card-upper">
-                        <div class="service-card-title-wrap">
-                            <span class="service-badge">Purpose</span>
-                            <h2 class="service-title">
-                                <span class="service-title-lead">Our</span> <span class="service-title-rest">Mission</span>
-                            </h2>
-                        </div>
                         <span class="service-icon-box" aria-hidden="true">
-                            <x-icon name="target" size="22" />
+                            <x-icon name="target" size="21" />
                         </span>
+                        <span class="service-badge">Purpose</span>
                     </div>
-                    <div class="service-card-horizon" aria-hidden="true"></div>
                     <div class="service-card-lower">
-                        <p class="service-desc" style="margin-bottom: 0;">
-                            To empower businesses with reliable, custom-engineered software and automation systems that eliminate operational friction, strengthen financial visibility, and support sustainable day-to-day execution.
-                        </p>
+                        <div>
+                            <h2 class="service-title">Our Mission</h2>
+                            <p class="service-desc" style="margin-bottom: 0;">
+                                To empower businesses with reliable, custom-engineered software and automation systems that eliminate operational friction, strengthen financial visibility, and support sustainable day-to-day execution.
+                            </p>
+                        </div>
                     </div>
                 </article>
 
                 <article class="service-card service-card--featured">
                     <div class="service-card-upper">
-                        <div class="service-card-title-wrap">
-                            <span class="service-badge">Long-Term Focus</span>
-                            <h2 class="service-title">
-                                <span class="service-title-lead">Our</span> <span class="service-title-rest">Vision</span>
-                            </h2>
-                        </div>
                         <span class="service-icon-box" aria-hidden="true">
-                            <x-icon name="eye" size="22" />
+                            <x-icon name="eye" size="21" />
                         </span>
+                        <span class="service-badge">Long-Term Focus</span>
                     </div>
-                    <div class="service-card-horizon" aria-hidden="true"></div>
                     <div class="service-card-lower">
-                        <p class="service-desc" style="margin-bottom: 0;">
-                            To be a trusted long-term technology partner for growing enterprises—recognized for engineering clarity, dependable business software, and solutions that turn complex operations into structured digital workflows.
-                        </p>
+                        <div>
+                            <h2 class="service-title">Our Vision</h2>
+                            <p class="service-desc" style="margin-bottom: 0;">
+                                To be a trusted long-term technology partner for growing enterprises—recognized for engineering clarity, dependable business software, and solutions that turn complex operations into structured digital workflows.
+                            </p>
+                        </div>
                     </div>
                 </article>
             </div>
@@ -159,8 +153,6 @@
         </div>
     </section>
 
-    <x-wave-divider variant="horizon" />
-
     {{-- 5. Why ProWave --}}
     <section class="section section--deep">
         <div class="container">
@@ -196,8 +188,6 @@
         </div>
     </section>
 
-    <div class="section-horizon-line" aria-hidden="true"></div>
-
     {{-- 6. Our Development Process --}}
     <section class="section section-subtle">
         <div class="container">
@@ -230,8 +220,6 @@
             </div>
         </div>
     </section>
-
-    <x-wave-divider variant="horizon" />
 
     {{-- 7. Meet Our Team --}}
     @if ($teamMembers->isNotEmpty())

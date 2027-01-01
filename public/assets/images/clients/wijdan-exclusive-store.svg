@@ -1,19 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 110" width="320" height="110" fill="none">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="320" y2="110" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0B1E3D"/>
-      <stop offset="100%" stop-color="#040D1D"/>
-    </linearGradient>
-    <linearGradient id="rim" x1="0" y1="0" x2="320" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.25"/>
-      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#84CC16" stop-opacity="0.35"/>
-    </linearGradient>
-  </defs>
-  <rect x="1.5" y="1.5" width="317" height="107" rx="16" fill="url(#bg)" stroke="url(#rim)" stroke-width="1.5"/>
-  <rect x="20" y="27" width="56" height="56" rx="14" fill="#0D274D" stroke="#38BDF8" stroke-opacity="0.45"/>
-  <circle cx="64" cy="39" r="4.5" fill="#A3E635"/>
-  <text x="48" y="62" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="20" font-weight="800" fill="#F8FAFC">WE</text>
-  <text x="92" y="51" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">Wijdan Exclusive</text>
-  <text x="92" y="73" font-family="Manrope, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#94A3B8">Retail ERP &amp; HR</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" width="320" height="96" fill="none">
+  <rect x="1" y="1" width="318" height="94" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="18" y="21" width="54" height="54" rx="12" fill="#0F172A"/>
+  <circle cx="60" cy="33" r="4" fill="#0EA5E9"/>
+  <text x="45" y="55" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="19" font-weight="800" fill="#FFFFFF">WE</text>
+  <text x="86" y="45" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Wijdan Exclusive</text>
+  <text x="86" y="65" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="500" fill="#64748B">Retail ERP &amp; HR</text>
 </svg>

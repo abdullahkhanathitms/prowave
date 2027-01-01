@@ -14,26 +14,26 @@
 
 <article class="service-card {{ $variantClass }}">
     <div class="service-card-upper">
-        <div class="service-card-title-wrap">
-            @if ($service->is_primary)
-                <span class="service-badge">Core Engineering</span>
-            @endif
-            <h3 class="service-title">{{ $service->title }}</h3>
-        </div>
-
         <span class="service-icon-box" aria-hidden="true">
-            <x-icon :name="$service->icon" size="22" />
+            <x-icon :name="$service->icon ?: 'code-2'" size="21" />
         </span>
+
+        @if ($service->is_primary)
+            <span class="service-badge">Core Engineering</span>
+        @elseif ($service->category)
+            <span class="service-cat-tag">{{ $service->category }}</span>
+        @endif
     </div>
 
-    <div class="service-card-horizon" aria-hidden="true"></div>
-
     <div class="service-card-lower">
-        <p class="service-desc">{{ $service->short_description }}</p>
+        <div>
+            <h3 class="service-title">{{ $service->title }}</h3>
+            <p class="service-desc">{{ $service->short_description }}</p>
+        </div>
 
         <a href="{{ route('services.show', $service->slug) }}" class="link-arrow">
-            {{ $ctaLabel }}
-            <x-icon name="arrow-right" size="16" />
+            <span>{{ $ctaLabel }}</span>
+            <x-icon name="arrow-right" size="15" />
         </a>
     </div>
 </article>

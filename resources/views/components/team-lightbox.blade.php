@@ -2,7 +2,7 @@
     <div class="team-lightbox-backdrop" data-team-lightbox-close></div>
     <div class="team-lightbox-dialog">
         <button type="button" class="team-lightbox-close" data-team-lightbox-close aria-label="Close preview">
-            &times;
+            <x-icon name="x" size="18" />
         </button>
         <img id="teamLightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Team Member" class="team-lightbox-img">
     </div>

@@ -58,7 +58,7 @@
                             $items = $servicesByCategory->get($categoryName);
                             $catSlug = \Illuminate\Support\Str::slug($categoryName);
                         @endphp
-                        <div class="services-category-block reveal" data-service-category-block="{{ $catSlug }}">
+                        <div id="{{ $catSlug }}" class="services-category-block reveal" data-service-category-block="{{ $catSlug }}">
                             <div class="services-category-head">
                                 <div>
                                     <span class="section-eyebrow">{{ $categoryName }}</span>

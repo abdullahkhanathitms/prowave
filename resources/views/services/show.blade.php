@@ -26,7 +26,7 @@
                         Request This Service
                         <x-icon name="arrow-right" size="17" />
                     </a>
-                    <a href="{{ route('portfolio.index') }}" class="btn btn--glass">
+                    <a href="{{ route('portfolio.index') }}" class="btn btn--outline">
                         Explore Our Work
                     </a>
                 </div>
@@ -52,7 +52,7 @@
                         <ul class="check-list">
                             @foreach ($service->business_challenges as $challenge)
                                 <li>
-                                    <span class="check-list-icon" style="color: var(--sky-400);">
+                                    <span class="check-list-icon check-list-icon--accent">
                                         <x-icon name="alert-circle" size="18" />
                                     </span>
                                     <span>{{ $challenge }}</span>

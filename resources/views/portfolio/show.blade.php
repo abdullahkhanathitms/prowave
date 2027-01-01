@@ -29,7 +29,7 @@
 
                 <h1 class="page-hero-title">{{ $project->title }}</h1>
                 @if ($project->subtitle)
-                    <p style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--sky-300); margin-bottom: 0.85rem;">
+                    <p class="page-hero-subaccent">
                         {{ $project->subtitle }}
                     </p>
                 @endif
@@ -44,13 +44,13 @@
                     </a>
                     @if ($project->project_url)
                         <button type="button"
-                                class="btn btn--glass"
+                                class="btn btn--outline"
                                 data-live-preview="{{ $project->project_url }}"
                                 data-live-title="{{ $project->title }}">
                             <x-icon name="eye" size="16" />
                             Live Preview
                         </button>
-                        <a href="{{ $project->project_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--glass">
+                        <a href="{{ $project->project_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
                             Visit Live Project
                             <x-icon name="external-link" size="16" />
                         </a>

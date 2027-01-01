@@ -8,15 +8,18 @@
 <section class="cta-section">
     <div class="container">
         <div class="cta-banner reveal">
-            <div>
+            <div class="cta-banner-copy">
                 <span class="section-eyebrow">Let's Work Together</span>
                 <h2>{{ $heading }}</h2>
                 <p>{{ $description }}</p>
             </div>
-            <div>
-                <a href="{{ $buttonHref ?? route('contact.index') }}" class="btn btn--accent btn--lg">
-                    {{ $buttonText }}
-                    <x-icon name="arrow-right" size="18" />
+            <div class="cta-banner-actions">
+                <a href="{{ $buttonHref ?? route('contact.index') }}" class="btn btn--primary btn--lg">
+                    <span>{{ $buttonText }}</span>
+                    <x-icon name="arrow-right" size="17" />
+                </a>
+                <a href="{{ route('portfolio.index') }}" class="btn btn--outline btn--lg">
+                    <span>Explore Our Work</span>
                 </a>
             </div>
         </div>
