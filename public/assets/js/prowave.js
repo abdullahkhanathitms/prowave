@@ -6,8 +6,11 @@
 
     const THEME_KEY = 'prowave-theme';
 
-    const applyTheme = (theme) => {
+    const applyTheme = (theme, instant = false) => {
         const normalized = theme === 'dark' ? 'dark' : 'light';
+        if (instant) {
+            root.classList.add('is-theme-switching');
+        }
         root.setAttribute('data-theme', normalized);
         try {
             localStorage.setItem(THEME_KEY, normalized);
@@ -20,6 +23,15 @@
                 normalized === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
             );
         });
+
+        if (instant) {
+            void root.offsetHeight;
+            window.requestAnimationFrame(() => {
+                window.requestAnimationFrame(() => {
+                    root.classList.remove('is-theme-switching');
+                });
+            });
+        }
     };
 
     let savedTheme = null;
@@ -31,7 +43,7 @@
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
         btn.addEventListener('click', () => {
             const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            applyTheme(next);
+            applyTheme(next, true);
         });
     });
 
@@ -495,7 +507,7 @@
         }
 
         const cardSelector = '.service-card, .project-row, .testimonial-card, .trusted-glass-card, .client-logo-card, .feature-card, .process-step, .pillar-item, .why-check-row, .faq-item, .team-card';
-        const cardContainersSelector = '.services-bento-grid, .services-grid-2, .services-grid-3, .project-showcase-list, .testimonials-grid, .testimonials-carousel, .trusted-glass-grid, .clients-logo-grid, .feature-quad, .industries-grid, .process-timeline, .pillar-list, .why-checklist, .faq-list, .team-grid';
+        const cardContainersSelector = '.services-bento-grid, .services-grid-2, .services-grid-3, .project-showcase-list, .testimonials-grid, .testimonials-carousel, .trusted-glass-grid, .clients-logo-grid, .feature-quad, .industries-grid, .process-timeline, .pillar-list, .why-checklist, .faq-list, .faq-editorial-list, .team-grid';
 
         if (typeof window.ScrollTrigger !== 'undefined') {
             document.querySelectorAll('[data-slide-right]').forEach((el) => {

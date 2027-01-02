@@ -525,9 +525,10 @@
                                 data-faq-trigger
                                 aria-expanded="{{ $loop->first ? 'true' : 'false' }}"
                                 aria-controls="faq-answer-{{ $loop->iteration }}">
-                            <span class="faq-editorial-num">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                             <span class="faq-editorial-q">{{ $faq['question'] }}</span>
-                            <span class="faq-editorial-plus" aria-hidden="true"></span>
+                            <span class="faq-editorial-chevron" aria-hidden="true">
+                                <x-icon name="chevron-down" size="18" />
+                            </span>
                         </button>
                         <div id="faq-answer-{{ $loop->iteration }}" class="faq-panel" data-faq-panel>
                             <div class="faq-panel-inner faq-editorial-panel-inner">
